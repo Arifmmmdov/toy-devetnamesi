@@ -527,7 +527,7 @@ const show=L=>{$("bf").hidden=true;const b=$("bl");b.textContent="";const mk=(p,
 const AY=["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"];
 const hush=()=>{if(snd){snd.pause();snd=null}};
 const hear=async(g,id,v)=>{if(snd){hush();v.textContent="Səsini dinlə";return}if(!id){v.textContent="Nümunədə səs yoxdur";return}
- const au=snd=new Audio;v.textContent="Səs açılır";const bar=document.createElement("i");
+ const au=snd=new Audio("data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==");au.play().catch(()=>{});v.textContent="Səs açılır";const bar=document.createElement("i");
  try{if(!g.src){const j=await call({action:"voice",key:$("key").value,id}),u=Uint8Array.from(atob(j.data),c=>c.charCodeAt(0));g.src=URL.createObjectURL(new Blob([u],{type:j.mime}))}if(snd!=au)return;
   if(ac&&ac.state=="running")music(false);au.src=g.src;v.textContent="Dayandır";v.append(bar);au.ontimeupdate=()=>{if(isFinite(au.duration))bar.style.width=au.currentTime/au.duration*100+"%"};au.onended=()=>{if(snd==au)snd=null;v.textContent="Səsini dinlə"};await au.play()}
  catch(e){if(snd==au){snd=null;v.textContent=e.name=="NotAllowedError"?"Yenidən basın":"Səs açılmadı, yenidən basın"}}};
