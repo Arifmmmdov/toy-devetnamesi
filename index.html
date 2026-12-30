@@ -34,7 +34,10 @@ section{padding:76px 26px}
 <style>
 #track{height:350vh;height:350svh}
 #cover{position:fixed;inset:0;z-index:6;background:#120506;overflow:hidden;pointer-events:none}
-#cover.nogl{background:#120506 url(rug.jpg) 50%/cover}
+#flat{display:none;position:absolute;inset:0}#cover.nogl #flat{display:block}
+#flat i{position:absolute;inset:0;background:url(rug.jpg) 50%/cover}
+#flat u{position:absolute;left:0;right:0;height:64px;background:linear-gradient(#2a0d10,#7a3530 35%,#a05a48 50%,#5a2422 75%,#1a0608);box-shadow:0 18px 40px #000}
+#flat b{position:absolute;left:50%;top:50%;width:min(62vw,340px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#4a0d18;border:7px solid #1c2a44;outline:3px solid #e8cf9a;display:grid;place-content:center;text-align:center;color:#f7e6c4;font:italic 600 min(11vw,58px)/1 var(--serif)}
 #cover canvas{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
 #ask{position:absolute;inset:26% 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 24px}
 #ask p.g{margin-bottom:6px}
@@ -47,7 +50,7 @@ section{padding:76px 26px}
 #pin{height:170vh;height:170svh}
 </style>
 <div id="cover">
-  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="gl" aria-hidden="true"></canvas><div id="flat" aria-hidden="true"><i></i><u></u><b></b></div>
   <div id="ask"><p id="dear">Toyumuza dəvətlisiniz</p><div class="s" data-n="both">Nicat və Mahizər</div><p class="cue">Xalçanı sərmək üçün sürüşdürün</p><svg viewBox="0 0 26 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 2v38M4 31l9 9 9-9"/></svg></div>
 </div>
 <div id="track" aria-hidden="true"></div>
@@ -368,10 +371,11 @@ const step=()=>{const H=$("track").offsetHeight,vh=innerHeight,y=scrollY,aim=y/H
  const e=cl(cur/.66),wv=cl((cur-.68)/.22),x=cl((cur-1)*H/(vh*.7)),k=x*x*(3-2*x);
  $("ask").style.opacity=cl(1-e/.13);
  if(x<1&&ready&&(e+wv!=last||lw!=innerWidth*1e4+innerHeight)){weave=wv;draw(e);last=e+wv;lw=innerWidth*1e4+innerHeight}
+ if(cov.classList.contains("nogl")){const f=$("flat"),q=8+92*e;f.children[0].style.clipPath=`inset(0 0 ${100-q}% 0)`;f.children[1].style.cssText=`top:calc(${q}% - 32px);opacity:${cl((1-e)*12)}`;f.children[2].style.opacity=wv;f.style.transform=`scale(${1+k*1.6})`}
  cov.style.visibility=x>=1?"hidden":"visible";cov.style.opacity=1-cl((x-.25)/.75);cv.style.transform=`scale(${1+k*2.2})`;ph.style.transform=x<1?`scale(${1.16-.16*k})`:"";
  if(cur!=aim)requestAnimationFrame(step);else run=false};
 const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
-im.onload=()=>{try{gl&&setup(im)}catch(e){console.error(e);ready=false}if(!ready){cov.classList.add("nogl");cv.hidden=true}last=-1;kick()};im.src="rug.jpg";
+im.onload=()=>{try{gl&&setup(im)}catch(e){console.error(e);ready=false}if(!ready){cov.classList.add("nogl");cv.hidden=true;$("flat").children[2].innerText=W.a+"\nvə\n"+W.b}last=-1;kick()};im.src="rug.jpg";
 addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);kick();
 // brauzer səsə yalnız ilk toxunuşdan sonra icazə verir
 addEventListener("click",e=>{if(!ac&&!e.target.closest("#mus,#yaz,#book,a"))music(true)});
