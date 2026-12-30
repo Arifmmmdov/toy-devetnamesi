@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toy paneli: Nicat və Mahizər</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2c0a10">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Noto+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--wine:#2c0a10;--silk:#f4e4d2;--ink:#3b0d15;--red:#8f1d2c;--brass:#d9a85c;--serif:"Cormorant",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--silk);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.06;margin:0;text-wrap:balance}p{margin:0}
+button,.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:0;border-radius:3px;background:#e6cbb6;color:var(--ink);font:600 15px/1.2 "Noto Sans",sans-serif;text-decoration:none;cursor:pointer}
+button:hover,.b:hover{background:#dcb99f}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.in{max-width:1040px;margin:auto;padding-inline:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{background:var(--wine);color:var(--silk);padding:34px 0 40px}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:center}
+#top h2{font-size:clamp(36px,6vw,50px)}
+#top label{display:block;margin:20px 0 8px}
+#n{display:block;width:100%;min-height:64px;padding:14px 0;border:0;border-bottom:2px solid var(--brass);border-radius:0;background:none;color:#fff;font:500 30px/1.25 var(--serif);resize:none;overflow:hidden}
+#n:focus{outline:0;border-color:#fff}#n::placeholder{color:#a57f74}
+#hs{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:18px 0 0}
+#hs label{position:relative;margin:0}#hs input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#hs span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;box-shadow:inset 0 0 0 1px #8a5a50}
+#hs input:checked+span{background:var(--silk);color:var(--ink);box-shadow:none;font-weight:600}#hs input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+#go{background:var(--brass);width:100%;min-height:54px;margin-top:20px;font-size:16px}#go:hover{background:#ecc07a}
+#pv{position:relative;aspect-ratio:3/4;overflow:hidden;background:url(../rug.jpg) 50% 48%/cover;display:grid;align-items:end}
+#pv div{background:rgba(28,6,9,.9);padding:22px 18px 24px;text-align:center}
+#pv b{display:block;font:500 27px/1.12 var(--serif);color:var(--brass);overflow-wrap:anywhere}
+#pv p{font-size:14px;margin:6px 0}#pv i{font:italic 500 30px/1.1 var(--serif)}
+@media(max-width:760px){#top .in{grid-template-columns:minmax(0,1fr);gap:28px}#pv{aspect-ratio:auto;height:250px}}
+</style>
+<style>
+#pl{padding-block:34px 44px}#pl h1{font-size:clamp(36px,6vw,50px)}#pl>p{margin-top:8px}
+#pl ul{list-style:none;margin:22px 0 0;padding:0}
+#pl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:20px 0;border-top:1px solid #d9b8a2}
+#pl h2{font-size:27px;font-weight:600}#pl li p{margin-top:3px;color:#6d3d36}
+#pl .a{display:flex;flex-wrap:wrap;gap:8px}#pl .c{background:var(--red);color:#fff}#pl .c:hover{background:#a92638}
+@media(max-width:700px){#pl li{grid-template-columns:minmax(0,1fr)}}
+#no{min-height:100svh;display:grid;align-content:center;gap:12px}#no h1{font-size:40px}
+#own{border-top:1px solid #d9b8a2;padding:26px 0 0;margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+</style>
+<div id="no" class="in" hidden><h1>Bu səhifə bəy və gəlin üçündür</h1><p>Paneli sizə göndərilən tam linklə açın.</p></div>
+<div id="pg" hidden><section id="pl" class="in"><h1>Nicat və Mahizər, toy paneli</h1><p>Lazım olan hər link buradadır. Kopyalayıb göndərmək kifayətdir.</p><ul id="rows"></ul></section>
+<header id="top"><div class="in"><form id="f"><h2>Adlı dəvət linki</h2>
+<label for="n">Adı yazın və Enter basın. Siyahını birdən yapışdırsanız, hər sətir bir qonaq olur.</label>
+<textarea id="n" rows="1" enterkeyhint="done" placeholder="Elvin Məmmədov" autocomplete="off"></textarea>
+<fieldset id="hs" aria-label="Müraciət"><label><input type="radio" name="h" id="h0" value="" checked><span>Hörmətli</span></label><label><input type="radio" name="h" id="h1" value="e"><span>Əziz</span></label><label><input type="radio" name="h" id="h2" value="x"><span>Yalnız ad</span></label></fieldset>
+<button id="go">Link yarat</button></form>
+<div id="pv" aria-hidden="true"><div><b id="pn"></b><p>toyumuza dəvətlisiniz</p><i>Nicat və Mahizər</i></div></div></div></header>
+
+<style>
+#ls{padding-block:34px 70px}
+#hd{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:8px}#hd h2{font-size:34px}
+#q{width:100%;min-height:48px;padding:10px 0;margin-bottom:6px;border:0;border-bottom:1px solid #a8796a;border-radius:0;background:none;color:var(--ink);font:16px "Noto Sans",sans-serif}
+#g{list-style:none;margin:0;padding:0}
+#g li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:16px 0;border-bottom:1px solid #d9b8a2}
+#g .nm{font:600 24px/1.2 var(--serif);overflow-wrap:anywhere}
+#g .u{font-size:14px;overflow-wrap:anywhere;color:#7a4a42}
+#g .a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#g .c{background:var(--red);color:#fff}#g .c:hover{background:#a92638}
+#g .s{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;padding-right:6px}#g .s input{width:20px;height:20px;accent-color:var(--red);margin:0}
+#g li.new{animation:nw 1.8s}@keyframes nw{from{background:#ecc98f}}
+#em{padding:30px 0;font:500 25px/1.35 var(--serif)}
+#ms{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);padding:10px 18px;border-radius:3px;background:var(--wine);color:#fff}
+#ms button{background:none;color:var(--brass);padding:6px}
+@media(max-width:700px){#g li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="ls"><div id="hd"><div><h2>Qonaqlar</h2><p id="st"></p></div><button id="all">Bütün linkləri kopyala</button></div>
+<input id="q" type="search" placeholder="Siyahıda ad axtar" aria-label="Siyahıda ad axtar"><ul id="g"></ul><p id="em" hidden></p><div id="own"><p>Bu paneli yalnız bəy və gəlinə göndərin. Linki olan hər kəs xoş sözləri oxuya bilər.</p><button id="pc">Panelin linkini kopyala</button></div></main></div>
+<div id="ms" role="status" hidden><span id="mt"></span><button id="un" hidden>Geri qaytar</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),BASE=new URL("../",location.href.split(/[?#]/)[0]).href;
+let G=[],site={base:BASE,live:true},fresh=new Set,loaded=false;
+const TO={"ə":"e_","ı":"i_","ö":"o_","ü":"u_","ş":"s_","ç":"c_","ğ":"g_","İ":"I_","Ə":"E_","Ö":"O_","Ü":"U_","Ş":"S_","Ç":"C_","Ğ":"G_"};
+const enc=s=>encodeURIComponent([...s.replace(/_/g," ").replace(/\s+/g," ").trim()].map(c=>c==" "?"-":c=="-"?"--":TO[c]||c).join(""));
+const link=g=>site.base+"?q="+enc(g.name)+(g.h?"&h="+g.h:""),call=g=>(({"":"Hörmətli ",e:"Əziz ",x:""})[g.h]??"")+g.name;
+const text=g=>`${call(g)}, sizi toyumuza dəvət edirik. Dəvətnaməniz: ${link(g)}`;
+const local=()=>{try{localStorage.setItem("guests",JSON.stringify(G))}catch(e){}};
+let mt;const say=(t,undo)=>{$("mt").textContent=t;$("un").hidden=!undo;$("un").onclick=()=>{undo();$("ms").hidden=true};$("ms").hidden=false;clearTimeout(mt);mt=setTimeout(()=>$("ms").hidden=true,undo?7000:2600)};
+const put=async g=>{G=[g,...G.filter(x=>x.id!=g.id)].sort((a,b)=>b.t-a.t);draw();local()};
+const del=async g=>{G=G.filter(x=>x.id!=g.id);draw();local();say(g.name+" silindi",()=>put(g))};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m)}catch(e){say("Kopyalamaq alınmadı. Linki basıb saxlayaraq seçin.")}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const draw=()=>{const q=$("q").value.trim().toLocaleLowerCase("az"),L=G.filter(g=>g.name.toLocaleLowerCase("az").includes(q));$("g").textContent="";
+ for(const g of L){const li=el("li",fresh.has(g.id)?"new":""),d=el("div");d.append(el("div","nm",call(g)),el("div","u",link(g)));
+  const a=el("div","a"),c=el("button","c","Linki kopyala"),w=el("a","b","WhatsApp"),o=el("a","b","Bax"),s=el("label","s"),i=el("input"),x=el("button","","Sil");
+  c.onclick=()=>copy(link(g),g.name+" üçün link kopyalandı");w.href="https://wa.me/?text="+encodeURIComponent(text(g));o.href=link(g);w.target=o.target="_blank";w.rel=o.rel="noopener";o.hidden=!site.live;
+  i.type="checkbox";i.checked=!!g.sent;i.onchange=()=>put({...g,sent:i.checked});s.append(i,"Göndərildi");x.setAttribute("aria-label",g.name+": sil");x.onclick=()=>del(g);a.append(c,w,o,s,x);li.append(d,a);$("g").append(li)}
+ fresh.clear();$("st").textContent=G.length?`${G.length} qonaq, ${G.filter(g=>g.sent).length} nəfərə göndərilib. Siyahı yalnız bu cihazda saxlanır.`:"";$("q").hidden=G.length<6;$("all").hidden=!G.length;
+ $("em").hidden=!!L.length;$("em").textContent=!loaded?"Siyahı açılır":G.length?"Bu adda qonaq tapılmadı.":"Hələ qonaq yoxdur. Yuxarıda ilk adı yazın, linki burada görünəcək."};
+const h=()=>document.querySelector("[name=h]:checked").value;
+const pv=()=>{const n=$("n").value.split("\n").find(x=>x.trim())||"Elvin Məmmədov";$("pn").textContent=call({name:n.trim(),h:h()});$("n").style.height="auto";$("n").style.height=Math.min(260,$("n").scrollHeight+2)+"px"};
+$("n").oninput=$("hs").onchange=pv;
+$("n").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("f").requestSubmit()}};
+$("f").onsubmit=e=>{e.preventDefault();if(!loaded)return say("Siyahı açılır, bir saniyə gözləyin");
+ const names=$("n").value.split(/\n/).map(x=>x.replace(/_/g," ").replace(/\s+/g," ").trim().slice(0,60)).filter(Boolean);if(!names.length)return $("n").focus();
+ const t=Date.now(),k=h();let add=0,dup=0;names.forEach((name,i)=>{if(G.some(g=>g.name.toLocaleLowerCase("az")==name.toLocaleLowerCase("az")&&g.h==k)){dup++;return}const g={id:"g"+(t-i).toString(36)+Math.random().toString(36).slice(2,7),name,h:k,t:t-i,sent:false};fresh.add(g.id);add++;const keep=new Set(fresh);put(g);keep.forEach(x=>fresh.add(x))});
+ draw();$("n").value="";pv();$("n").focus();say(add?(add>1?add+" link hazırdır":names[0]+" üçün link hazırdır")+(dup?`, ${dup} ad artıq var idi`:""):"Bu ad artıq siyahıdadır")};
+$("q").oninput=draw;$("all").onclick=()=>copy(G.map(g=>g.name+": "+link(g)).join("\n"),G.length+" link kopyalandı");
+pv();draw();
+try{G=JSON.parse(localStorage.getItem("guests"))||[]}catch(e){}loaded=true;draw();
+
+// açar sözlər linkin # hissəsindən gəlir, serverə və koda düşmür
+let K={};try{K=JSON.parse(localStorage.getItem("panel"))||{}}catch(e){}
+const H=new URLSearchParams(location.hash.slice(1));if(H.get("k")&&H.get("d")){K={k:H.get("k"),d:H.get("d")};try{localStorage.setItem("panel",JSON.stringify(K))}catch(e){}}
+$("pg").hidden=!K.k;$("no").hidden=!!K.k;
+if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeURIComponent(K.k),al="https://photos.app.goo.gl/hWDDY4vue1a3YA9P7";
+ for(const[t,p,u,m,msg]of[["Ümumi dəvət","Hamıya göndərilən link, qonağın adı yazılmır.",BASE,"Dəvət linki kopyalandı","Sizi toyumuza dəvət edirik. Dəvətnaməniz: "+BASE],
+  ["DJ üçün mahnı siyahısı","DJ-yə göndərin. Açar söz soruşulmadan açılır.",dj,"DJ linki kopyalandı","Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı siyahıdan çıxır."],
+  ["Xatirə dəftəri","Kim gəlir, kim nə yazıb. Yalnız sizin üçündür.",bk],
+  ["Foto albom","Qonaqlar toy şəkillərini bura yığır.",al,"Albom linki kopyalandı","Toy şəkillərini bu albomda paylaşaq: "+al]]){
+  const li=el("li"),d=el("div"),a=el("div","a"),o=el("a",m?"b":"b c","Aç");d.append(el("h2","",t),el("p","",p));o.href=u;o.target="_blank";o.rel="noopener";
+  if(m){const c=el("button","c","Kopyala"),w=el("a","b","WhatsApp");c.onclick=()=>copy(u,m);w.href="https://wa.me/?text="+encodeURIComponent(msg);w.target="_blank";w.rel="noopener";a.append(c,w)}a.append(o);li.append(d,a);$("rows").append(li)}
+ $("pc").onclick=()=>copy(BASE+"panel/#"+new URLSearchParams(K),"Panelin linki kopyalandı");pv()}
+}
+</script>
+</body>
+</html>

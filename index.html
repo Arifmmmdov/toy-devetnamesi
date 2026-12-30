@@ -467,12 +467,16 @@ const show=L=>{$("bf").hidden=true;const b=$("bl");b.textContent="";const add=(p
  const s=add(b,"div");s.className="sum";for(const[v,l]of[[L.filter(r=>r.answer=="Gəlir").reduce((a,r)=>a+(+r.count||0),0),"nəfər gəlir"],[L.filter(r=>r.wish).length,"xoş söz"]]){const d=add(s,"div");add(d,"b",v);d.append(l)}
  if(!L.length)add(b,"p","Hələ heç kim yazmayıb. İlk xoş söz gələn kimi burada görünəcək.");
  for(const r of L){const a=add(b,"article");if(r.wish)add(a,"q",r.wish);add(a,"p",`${r.name}, ${r.answer=="Gəlir"?`${r.count} nəfər gəlir`:r.answer=="Təbrik"?"təbrik göndərib":"gələ bilmir"}`);if(/^https:\/\//.test(r.voice||"")){const v=add(a,"a","Səsli təbriki dinlə");v.href=r.voice;v.target="_blank";v.rel="noopener"}}};
-const route=v=>{const h=typeof v=="string"?v:location.hash,on=h=="#xatire"||h=="#dj";$("book").hidden=h!="#xatire";$("dj").hidden=h!="#dj";if(h=="#dj")load();document.body.classList.toggle("shut",on)};
+const route=v=>{const h=(typeof v=="string"?v:location.hash).split("=")[0],on=h=="#xatire"||h=="#dj";$("book").hidden=h!="#xatire";$("dj").hidden=h!="#dj";if(h=="#dj")load();document.body.classList.toggle("shut",on)};
 addEventListener("hashchange",route);route();
 $("bx").onclick=$("dx").onclick=()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}route("")};
 $("bf").onsubmit=async e=>{e.preventDefault();$("be").textContent="Açılır";
  if(!W.api){$("be").textContent="";show([{name:"Nümunə qonaq",answer:"Gəlir",count:2,wish:"Sevginiz hər gün bir az da böyüsün. Ömür boyu xoşbəxt olun!"},{name:"Nümunə dost",answer:"Gələ bilmir",count:0,wish:"Uzaqda olsam da, ürəyim sizinlədir. Ağ günlərə çıxın!"}]);return}
  try{const j=await call({action:"list",key:$("key").value});$("be").textContent="";show(j.rows)}catch(x){$("be").textContent=x.message=="key"?"Açar söz düz gəlmir. Yenidən yazın.":"Dəftər açılmadı. Bir az sonra yenidən cəhd edin."}};
+
+// paneldən gələn linkdə açar söz var: birbaşa açılır
+const auto=()=>{const[h,k]=location.hash.split("=");if(!k)return;if(h=="#dj"&&$("db").hidden){$("dk").value=decodeURIComponent(k);$("df").requestSubmit()}if(h=="#xatire"&&!$("bf").hidden){$("key").value=decodeURIComponent(k);$("bf").requestSubmit()}};
+addEventListener("hashchange",auto);auto();
 
 // səhifə yenilənsə, yazılanlar qalsın
 const hot=window.claude&&window.claude.hot;if(hot){hot.snapshot&&hot.snapshot(()=>({w:$("who").value,s:$("wish").value,n,no:$("no").checked,y:scrollY}));const back=d=>{if(!d)return;if(d.w)$("who").value=d.w;if(d.s)$("wish").value=d.s;if(d.n)cnt(d.n);if(d.no){$("no").checked=true;ans()}if(d.y)scrollTo(0,d.y)};hot.ready?hot.ready(back):back(hot.data)}
