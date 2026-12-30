@@ -45,11 +45,16 @@ button:hover,.b:hover{background:#dcb99f}
 #pl h2{font-size:27px;font-weight:600}#pl li p{margin-top:3px;color:#6d3d36}
 #pl .a{display:flex;flex-wrap:wrap;gap:8px}#pl .c{background:var(--red);color:#fff}#pl .c:hover{background:#a92638}
 @media(max-width:700px){#pl li{grid-template-columns:minmax(0,1fr)}}
+#al{padding:20px 0;border-top:1px solid #d9b8a2}#al p{margin-top:3px;color:#6d3d36}#al .a{margin-top:16px}
+#al ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:22px}
+#al li{display:block;border:0;padding:0 0 0 44px;position:relative;counter-increment:s}#al li::before{content:counter(s);position:absolute;left:0;top:-4px;font:600 34px/1 var(--serif);font-feature-settings:"lnum";color:var(--red)}
+#al input{width:100%;max-width:460px;min-height:50px;margin:8px 0 10px;padding:10px 14px;border:1px solid #a8796a;border-radius:3px;background:#fff;color:var(--ink);font:16px "Noto Sans",sans-serif;display:block}
+#al .er{color:var(--red);font-weight:600;min-height:1.6em}
 #no{min-height:100svh;display:grid;align-content:center;gap:12px}#no h1{font-size:40px}
 #own{border-top:1px solid #d9b8a2;padding:26px 0 0;margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
 </style>
 <div id="no" class="in" hidden><h1>Bu səhifə bəy və gəlin üçündür</h1><p>Paneli sizə göndərilən tam linklə açın.</p></div>
-<div id="pg" hidden><section id="pl" class="in"><h1>Nicat və Mahizər, toy paneli</h1><p>Lazım olan hər link buradadır. Kopyalayıb göndərmək kifayətdir.</p><ul id="rows"></ul></section>
+<div id="pg" hidden><section id="pl" class="in"><h1>Nicat və Mahizər, toy paneli</h1><p>Lazım olan hər link buradadır. Kopyalayıb göndərmək kifayətdir.</p><ul id="rows"></ul><div id="al"></div></section>
 <header id="top"><div class="in"><form id="f"><h2>Adlı dəvət linki</h2>
 <label for="n">Adı yazın və Enter basın. Siyahını birdən yapışdırsanız, hər sətir bir qonaq olur.</label>
 <textarea id="n" rows="1" enterkeyhint="done" placeholder="Elvin Məmmədov" autocomplete="off"></textarea>
@@ -114,13 +119,28 @@ try{G=JSON.parse(localStorage.getItem("guests"))||[]}catch(e){}loaded=true;draw(
 let K={};try{K=JSON.parse(localStorage.getItem("panel"))||{}}catch(e){}
 const H=new URLSearchParams(location.hash.slice(1));if(H.get("k")&&H.get("d")){K={k:H.get("k"),d:H.get("d")};try{localStorage.setItem("panel",JSON.stringify(K))}catch(e){}}
 $("pg").hidden=!K.k;$("no").hidden=!!K.k;
-if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeURIComponent(K.k),al="https://photos.app.goo.gl/hWDDY4vue1a3YA9P7";
+if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeURIComponent(K.k);
  for(const[t,p,u,m,msg]of[["Ümumi dəvət","Hamıya göndərilən link, qonağın adı yazılmır.",BASE,"Dəvət linki kopyalandı","Sizi toyumuza dəvət edirik. Dəvətnaməniz: "+BASE],
   ["DJ üçün mahnı siyahısı","DJ-yə göndərin. Açar söz soruşulmadan açılır.",dj,"DJ linki kopyalandı","Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı siyahıdan çıxır."],
-  ["Xatirə dəftəri","Qonaqların xoş sözləri və səsli təbrikləri. Yalnız sizin üçündür.",bk],
-  ["Foto albom","Qonaqlar toy şəkillərini bura yığır.",al,"Albom linki kopyalandı","Toy şəkillərini bu albomda paylaşaq: "+al]]){
+  ["Xatirə dəftəri","Hər təbrik xalçanıza bir naxış toxuyur. Yalnız sizin üçündür.",bk]]){
   const li=el("li"),d=el("div"),a=el("div","a"),o=el("a",m?"b":"b c","Aç");d.append(el("h2","",t),el("p","",p));o.href=u;o.target="_blank";o.rel="noopener";
   if(m){const c=el("button","c","Kopyala"),w=el("a","b","WhatsApp");c.onclick=()=>copy(u,m);w.href="https://wa.me/?text="+encodeURIComponent(msg);w.target="_blank";w.rel="noopener";a.append(c,w)}a.append(o);li.append(d,a);$("rows").append(li)}
+
+ // foto albom: e-poçtla qeydiyyat, sonra dəvətnamədə görünür
+ const API="https://script.google.com/macros/s/AKfycbwExQ56ItbbNOnPx4JThf3q4hlUfmzBMIP1gdBRNkNJ5vU_bKKX2-srkvjE7TjLRjy9Ig/exec",ask=async o=>{const j=await(await fetch(API,{method:"POST",body:new URLSearchParams({...o,key:K.k})})).json();if(!j.ok)throw Error(j.error);return j};
+ const A=$("al"),head=(p)=>{A.textContent="";A.append(el("h2","","Foto albom"),el("p","",p))};
+ const have=j=>{head("Qeydiyyatdadır və dəvətnamədə görünür. Hesab: "+j.mail);const a=el("div","a"),c=el("button","c","Kopyala"),w=el("a","b","WhatsApp"),o=el("a","b","Aç"),e=el("button","","Dəyiş"),x=el("button","","Dəvətnamədən çıxar");
+  c.onclick=()=>copy(j.url,"Albom linki kopyalandı");w.href="https://wa.me/?text="+encodeURIComponent("Toy şəkillərini bu albomda paylaşaq: "+j.url);o.href=j.url;w.target=o.target="_blank";w.rel=o.rel="noopener";e.onclick=()=>form(j);
+  x.onclick=async()=>{x.disabled=true;try{await ask({action:"albumset",url:""});form({});say("Albom dəvətnamədən çıxarıldı",async()=>{try{have(await ask({action:"albumset",url:j.url,mail:j.mail}))}catch(e){say("Geri qaytarılmadı, linki yenidən əlavə edin.")}})}catch(e){x.disabled=false;say("Alınmadı. İnterneti yoxlayıb yenidən basın.")}};a.append(c,w,o,e,x);A.append(a)};
+ const form=j=>{head("Google hesabınızla ümumi albom yaradın. Qeydiyyatdan keçən kimi dəvətnamədə görünəcək.");const f=el("form"),l=el("ol"),s1=el("li"),s2=el("li"),s3=el("li"),m=el("input"),u=el("input"),g=el("button","","Google Photos-u aç"),k=el("button","c","Dəvətnaməyə əlavə et"),er=el("p","er");
+  f.noValidate=true;er.setAttribute("role","alert");m.type="email";m.autocomplete="email";m.placeholder="ad@gmail.com";m.id="am";m.value=j.mail||"";u.type="url";u.inputMode="url";u.id="au";u.autocomplete="off";u.placeholder="https://photos.app.goo.gl/...";u.value=j.url||"";g.type="button";
+  const lb=(i,t)=>{const b=el("label","",t);b.htmlFor=i.id;return b};s1.append(lb(m,"Google e-poçtunuz"),m,g);s2.append(el("div","","Orada yeni albom yaradın. Paylaş (Share) bölməsində link yaradın və Əməkdaşlıq (Collaborate) seçimini açın ki, qonaqlar da şəkil əlavə edə bilsin."));s3.append(lb(u,"Albomun linkini bura yapışdırın"),u,k,er);
+  const okm=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
+  g.onclick=()=>{if(!okm()){er.textContent="Əvvəlcə e-poçtunuzu düzgün yazın.";m.focus();return}er.textContent="";open("https://accounts.google.com/AccountChooser?Email="+encodeURIComponent(m.value.trim())+"&continue="+encodeURIComponent("https://photos.google.com/albums"),"_blank","noopener")};
+  f.onsubmit=async e=>{e.preventDefault();const v=(u.value.match(/https:\/\/(?:photos\.app\.goo\.gl\/[\w-]{8,}|photos\.google\.com\/share\/[\w-]{10,}(?:\?key=[\w-]+)?)/)||[])[0];if(!okm()){er.textContent="E-poçtunuzu düzgün yazın.";m.focus();return}if(!v){er.textContent="Bu, Google Photos albomunun paylaşma linkinə oxşamır.";u.focus();return}
+   k.disabled=true;k.textContent="Əlavə olunur";try{have(await ask({action:"albumset",url:v,mail:m.value.trim()}));say("Albom dəvətnamədə görünür")}catch(x){er.textContent=x.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Əlavə olunmadı. İnterneti yoxlayıb yenidən basın.";k.disabled=false;k.textContent="Dəvətnaməyə əlavə et"}};
+  l.append(s1,s2,s3);f.append(l);if(j.url){const b=el("button","","Ləğv et");b.type="button";b.onclick=()=>have(j);const a=el("div","a");a.append(b);f.append(a)}A.append(f)};
+ const get=async()=>{head("Albom yoxlanır");try{const j=await ask({action:"album"});j.url?have(j):form(j)}catch(e){head(e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Albom yoxlanmadı.");const b=el("button","","Yenidən yoxla"),a=el("div","a");b.onclick=get;a.append(b);A.append(a)}};get();
  $("pc").onclick=()=>copy(BASE+"panel/#"+new URLSearchParams(K),"Panelin linki kopyalandı");pv()}
 }
 </script>

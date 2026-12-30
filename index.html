@@ -198,7 +198,7 @@ section{padding:76px 26px}
 #album{background:var(--silk);color:#3b0d15}#album p{margin-top:14px}
 #album .btn{margin-top:26px;background:var(--red);color:#fff}#album .btn:hover{background:#a92638}
 </style>
-<section id="album" data-x="album" hidden><div class="in"><h2>Toydan şəkilləriniz</h2><p>Çəkdiyiniz şəkil və videoları ümumi albomda paylaşın, başqalarının çəkdiklərinə də baxın.</p><a class="btn" id="gp" target="_blank" rel="noopener" href="https://photos.app.goo.gl/hWDDY4vue1a3YA9P7">Google Photos albomunu aç</a><p style="font-size:15px">Baxmaq üçün link kifayətdir. Şəkil əlavə etmək üçün Google hesabınızla daxil olub alboma qoşulun, öz şəklinizi istənilən vaxt silə bilərsiniz.</p></div></section>
+<section id="album" data-x="album" hidden><div class="in"><h2 id="ah"></h2><p id="ap"></p><a class="btn" id="gp" target="_blank" rel="noopener" href="#">Google Photos albomunu aç</a><p style="font-size:15px">Baxmaq üçün link kifayətdir. Şəkil əlavə etmək üçün Google hesabınızla daxil olub alboma qoşulun, öz şəklinizi istənilən vaxt silə bilərsiniz.</p></div></section>
 
 <style>
 #end{position:relative;text-align:center;padding:84px 24px 110px;background:var(--deep)}
@@ -239,14 +239,43 @@ section{padding:76px 26px}
 <div id="db" hidden><p style="margin-top:12px">"Qoş" mahnını YouTube-da açır və siyahıdan çıxarır.</p><ol class="sl" id="dl"></ol><p class="em" id="dn" hidden>Siyahı boşdur. Qonaqlar mahnı əlavə edəndə burada görünəcək.</p><h3 id="dh" hidden>Çalınanlar</h3><ol class="sl" id="dp"></ol></div></div></div>
 
 <style>
-#book{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--silk);color:#3b0d15;color-scheme:light;padding:26px 24px 80px}
-#book .in{max-width:680px}
-#book .x{margin:0 0 34px auto;background:none;color:#3b0d15;width:auto;padding:8px 0}
-#book input{width:100%;min-height:54px;margin:26px 0 12px;padding:10px 14px;border:1px solid #a8796a;border-radius:3px;background:#fff;color:#3b0d15;font:16px "Noto Sans",sans-serif}
-#book .sum{display:flex;gap:34px;margin:26px 0 12px}#book .sum b{display:block;font:500 54px/1 var(--serif);font-feature-settings:"lnum";color:var(--red)}
-#book article{padding:26px 0;border-top:1px solid #d9b8a2}
-#book article q{display:block;quotes:none;font:500 25px/1.36 var(--serif);white-space:pre-line;overflow-wrap:anywhere}
-#book article p{margin-top:12px;font-size:15px}
+#book{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--wine);color:var(--silk);padding:22px 24px 80px}
+#book .in{max-width:1000px}
+#book .x{margin:0 0 20px auto;background:none;color:var(--dim);width:auto;padding:8px 0}
+#bf input{width:100%;min-height:54px;margin:26px 0 12px;padding:10px 14px;border:0;border-radius:3px;background:#4a1a20;color:#fff;font:16px "Noto Sans",sans-serif}
+#bl>p{margin-top:12px;color:var(--dim);max-width:34em}
+#bl .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:34px;align-items:start}
+#loom{position:relative;padding:0 9px}
+#loom .beam{position:relative;z-index:1;height:20px;margin:0 -9px;border-radius:10px;background:linear-gradient(#a8703f,#6d3f20 45%,#3d2010);box-shadow:0 6px 12px rgba(0,0,0,.45)}
+#loom .warp{padding-top:52px;background:repeating-linear-gradient(90deg,#d9bf9c 0 1.5px,transparent 1.5px 6px)}
+#loom .wv{position:relative;display:flex;flex-direction:column-reverse;padding:0 18px 18px}
+#loom .wv::before,#loom .wv::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:var(--bd) 0 100%/18px}
+#loom .wv::before{left:0}#loom .wv::after{right:0}
+#loom .bt{position:absolute;left:18px;right:18px;bottom:0;height:18px;background:var(--bd) 0 0/18px}
+#loom .rw{display:grid}
+#loom .rw button{position:relative;display:block;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;animation:kn .5s both}
+#loom canvas,#pg canvas{display:block;width:100%;height:auto}
+#loom .rw button:hover{filter:brightness(1.18)}
+#loom .rw button[aria-current=true]{z-index:1;outline:3px solid #fff3dc;box-shadow:0 0 0 7px rgba(28,6,9,.55)}
+@keyframes kn{from{opacity:0;clip-path:inset(100% 0 0)}to{opacity:1;clip-path:inset(-14px)}}
+#loom .fr{height:26px;background:repeating-linear-gradient(90deg,#e6d2b2 0 2px,transparent 2px 6px);clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,90% 75%,84% 100%,78% 72%,70% 100%,62% 76%,54% 100%,46% 72%,38% 100%,30% 78%,22% 100%,14% 72%,6% 100%,0 74%)}
+#bk{position:sticky;top:20px;perspective:1700px;scroll-margin-top:16px}
+#bk .st{position:relative;border-radius:3px 9px 9px 3px;box-shadow:5px 5px 0 #d9c3a5,6px 6px 0 #a98d6d,10px 10px 0 #d9c3a5,11px 11px 0 #a98d6d,18px 26px 50px rgba(0,0,0,.5)}
+#pg,#bk .leaf{height:min(560px,76vh);height:min(560px,76svh);padding:32px 30px 24px 38px;border-radius:3px 9px 9px 3px;background:linear-gradient(90deg,#d8c09e,#f6e8d3 26px,#fcf3e5 60px);color:#3b0d15;display:flex;flex-direction:column}
+#bk .leaf{position:absolute;inset:0;z-index:2;transform-origin:0 50%;backface-visibility:hidden;animation:lf .7s cubic-bezier(.45,.05,.35,1) both}
+#bk .leaf.r{animation-direction:reverse}
+@keyframes lf{to{transform:rotateY(-105deg);filter:brightness(.72)}}
+#pg .m,.leaf .m{width:112px;flex:none;box-shadow:0 0 0 4px #fcf3e5,0 0 0 5px #b98d5c}
+#pg .q,.leaf .q{flex:1;overflow:auto;margin:22px 0 16px;display:flex;font:500 34px/1.28 var(--serif);white-space:pre-line;overflow-wrap:anywhere;scrollbar-width:thin}
+.q>span{margin:auto 0}.q.mid{font-size:25px!important}.q.lng{font-size:19px!important}
+#pg .by,.leaf .by{font:italic 600 27px/1.15 var(--serif);color:var(--red);overflow-wrap:anywhere}
+#pg .dt,.leaf .dt{font-size:14px;color:#7a4a42;margin-top:4px}
+#pg .vb,.leaf .vb{position:relative;overflow:hidden;align-self:flex-start;min-height:46px;margin:0 0 16px;padding:8px 20px;border:0;border-radius:3px;background:var(--red);color:#fff;font:600 15px "Noto Sans",sans-serif;cursor:pointer}
+.vb i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--brass)}
+#bk .nv{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}
+#bk .nv button{min-height:48px;padding:8px 18px;border:0;border-radius:3px;background:#4a1a20;color:var(--silk);font:600 15px "Noto Sans",sans-serif;cursor:pointer}#bk .nv button:hover{background:#642730}#bk .nv button:disabled{opacity:.35;cursor:default}
+#bk .nv span{font-feature-settings:"lnum","tnum"}
+@media(max-width:800px){#bl .two{grid-template-columns:minmax(0,1fr);gap:40px}#bk{position:relative;top:0}#pg,#bk .leaf{padding:26px 22px 20px 32px}}
 </style>
 <div id="book" hidden role="dialog" aria-label="Xatirə dəftəri"><div class="in"><button class="btn x" id="bx">Dəvətnaməyə qayıt</button><h2>Xatirə dəftəri</h2>
 <form id="bf"><p style="margin-top:12px">Qonaqların xoş sözlərini oxumaq üçün açar sözü yazın.</p><input id="key" type="password" autocomplete="current-password" aria-label="Açar söz"><button class="btn">Dəftəri aç</button><p id="be" role="alert" style="margin-top:14px"></p></form><div id="bl"></div></div></div>
@@ -277,10 +306,11 @@ $("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=
 const strip="<u><s>"+[..."0123456789"].map(n=>`<i>${n}</i>`).join("")+"</s></u>";
 const roll=(e,v)=>{if(e.children.length!=v.length)e.innerHTML=strip.repeat(v.length);[...v].forEach((c,i)=>e.children[i].firstChild.style.transform=`translateY(${-c*10}%)`)};
 let off=0,mode="";const now=()=>Date.now()+off,END=+T+W.hours*36e5,bday=t=>Math.floor((t+144e5)/864e5);
+let AL=W.api?"":"https://photos.app.goo.gl/hWDDY4vue1a3YA9P7";
 const setMode=m=>{mode=m;document.body.dataset.mode=m;const wed=m=="live"||m=="after";
  $("cdt").hidden=m=="pre";$("cdt").textContent={day:"Bu gün toyumuzdur!",live:"Toy başladı!",after:"Birlikdə ilk günlərimiz"}[m]||"";$("lab").textContent=m=="after"?"gündür ailəyik":m=="live"?"dəqiqədir şənlənirik":m=="day"?"saat qalıb":"gün qalıb";
- $("row").hidden=wed;$("oH").parentNode.hidden=m=="day";$("again").hidden=m!="live";$("album").hidden=m=="pre";$("djs").hidden=m=="after";$("wx").hidden=wed||!$("wx").dataset.ok;
- if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. Çəkdiyiniz şəkilləri və xoş sözlərinizi aşağıda paylaşa bilərsiniz."}else{$("hi").textContent=hiT;$("wt").textContent=wtT}};
+ $("row").hidden=wed;$("oH").parentNode.hidden=m=="day";$("again").hidden=m!="live";$("album").hidden=!AL;$("gp").href=AL||"#";$("ah").textContent=m=="pre"?"Toy albomu":"Toydan şəkilləriniz";$("ap").textContent=m=="pre"?"Toyda çəkdiyiniz şəkil və videolar bu ümumi albomda toplanacaq. İndidən qoşula bilərsiniz.":"Çəkdiyiniz şəkil və videoları ümumi albomda paylaşın, başqalarının çəkdiklərinə də baxın.";$("djs").hidden=m=="after";$("wx").hidden=wed||!$("wx").dataset.ok;
+ if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. "+(AL?"Çəkdiyiniz şəkilləri və xoş sözlərinizi":"Xoş sözlərinizi")+" aşağıda paylaşa bilərsiniz."}else{$("hi").textContent=hiT;$("wt").textContent=wtT}};
 const tick=()=>{const n=now(),d=T-n,s=Math.max(0,Math.ceil(d/1e3)),p=n=>String(n).padStart(2,"0"),m=d>0?(bday(n)==bday(+T)?"day":"pre"):n<END?"live":"after";
  if(m!=mode){const was=mode;setMode(m);if(m=="live"&&(was=="day"||was=="pre"))party()}
  roll($("oD"),String(m=="after"?Math.max(1,bday(n)-bday(+T)):m=="live"?Math.floor(-d/6e4)+1:m=="day"?s/3600|0:s/86400|0));roll($("oH"),p((s/3600|0)%24));roll($("oM"),p((s/60|0)%60));roll($("oS"),p(s%60))};
@@ -459,17 +489,57 @@ const db=document.createElement("button");db.textContent="DJ səhifəsi";db.oncl
  const X={story:"Hekayə",quiz:"Oyun",song:"DJ siyahısı",voice:"Səsli təbrik",album:"Foto albom",wx:"Hava proqnozu"};
  for(const k in X){const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.checked=true;i.id="x-"+k;i.onchange=()=>{const e=k=="wx"?$("wx"):document.querySelector(`[data-x=${k}]`);e.style.display=i.checked?"":"none"};l.append(i,X[k]);$("pc").append(l)}}
 
-// bəy və gəlinin xatirə dəftəri
-const show=L=>{$("bf").hidden=true;const b=$("bl");b.textContent="";const add=(p,t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p.append(e);return e};
- const s=add(b,"div");s.className="sum";for(const[v,l]of[[L.filter(r=>r.wish).length,"xoş söz"],[L.filter(r=>r.voice).length,"səsli təbrik"]]){const d=add(s,"div");add(d,"b",v);d.append(l)}
- if(!L.length)add(b,"p","Hələ heç kim yazmayıb. İlk xoş söz gələn kimi burada görünəcək.");
- for(const r of L){const a=add(b,"article");if(r.wish)add(a,"q",r.wish);add(a,"p",r.name);if(/^https:\/\//.test(r.voice||"")){const v=add(a,"a","Səsli təbriki dinlə");v.href=r.voice;v.target="_blank";v.rel="noopener"}}};
+// bəy və gəlinin xatirə dəftəri: hər təbrik dəzgahdakı xalçaya bir naxış toxuyur, naxış dəftərin səhifəsini açır
+const MOT=[
+ "......a|.....aa|....aaa|..aaabb|..abbbb|.aabbcc|aaabbcc",
+ ".aaa...|a...a..|a.a.a.a|a.aaa.a|.a...aa|..aaaab|....abc",
+ "......a|.....aa|....aba|...abca|..abcaa|.abcaab|abcaabc",
+ "....c.c|....ccc|.....cc|...aaaa|..aaaaa|.aaabba|.aabbcb|.aabcbc|.aabbcb|.aaabba|..aaaaa|...aaaa|.....aa",
+ "......b|.....bb|....bba|...bbcb|..bbabb|.bbbbba|..bbcbb|.bbbbba|bbabbcb|.bbbbba|......a|.....aa|...cccc",
+ ".aa....|aaca...|..aa...|..aaa..|.aaaaa.|aaabba.|aabbaa.|.aaaa..|..b.b..|..b.b..|.bb.bb.|.......|ccccccc",
+ "......a|...a.aa|..aa.ab|..aaabb|..aabbc|...aabb|....aaa|......b|..b...b|...bb.b|....bbb|......b|.....bb",
+ ".......|..aa...|.aaaa..|aaabaa.|aabbbaa|aabcbba|aaabbcb|.aaabbb|..aaabb|...aaab|....aaa|.....aa|......a",
+ "........aaa..|.......a...a.|.......a..aa.|......aa.....|.....aaaa....|....aabbaa...|...aabccbaa..|...abccccba..|...abcbbcba..|...aabccbaa..|....aabbaa...|.....aaaa....|......aa....."
+].map(t=>{let q=t.split("|").map(x=>x.length==7?x+[...x.slice(0,6)].reverse().join(""):x);if(q.length==7)q=[...q,...q.slice(0,6).reverse()];return q});
+const INK=[["#8a1c28","#e8cf9a","#1d2b47","#f4e4d2"],["#1d2b47","#d08a45","#f4e4d2","#b23a43"],["#bd883f","#6d1420","#1d2b47","#f8ead6"],["#4a5738","#e8cf9a","#8a1c28","#f4e4d2"]];
+const hsh=t=>[...t].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
+const knots=(w,h,k,at)=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=w*k;c.height=h*k;for(let j=0;j<h;j++)for(let i=0;i<w;i++){x.fillStyle=at(i,j);x.fillRect(i*k,j*k,k,k);const v=(i*73+j*151+i*j*7)%10;x.fillStyle=v<5?`rgba(0,0,0,${v*.022})`:`rgba(255,240,210,${(v-5)*.02})`;x.fillRect(i*k,j*k,k,k);x.fillStyle="rgba(0,0,0,.2)";x.fillRect(i*k,j*k+k-1,k,1);x.fillRect(i*k,j*k,1,k)}return c};
+const tile=(g,k)=>{const m=MOT[g.m],p=INK[g.p];return knots(17,17,k,(i,j)=>{const ch=(m[j-2]||"")[i-2]||".",e=Math.min(i,j,16-i,16-j);return ch!="."?p["abc".indexOf(ch)+1]:e==0&&(i+j)%2?p[1]:p[0]})};
+let bs=[],bi=0,snd=null;
+const show=L=>{$("bf").hidden=true;const b=$("bl");b.textContent="";const mk=(p,t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.append(e);return e};
+ bs=[...L].reverse().filter(r=>r.wish||r.voice);const N=bs.length,C=N>120?9:N>40?7:N>4?5:4,V=bs.filter(r=>r.voice).length,W1=bs.filter(r=>r.wish).length;
+ bs.forEach((r,i)=>{r.m=hsh(r.name+i)%MOT.length;if(i&&r.m==bs[i-1].m)r.m=(r.m+1)%MOT.length;r.p=((i/C|0)+i%C)%4});
+ mk(b,"p","",N?`${[W1&&W1+" xoş söz",V&&V+" səsli təbrik"].filter(Boolean).join(" və ")} bu xalçaya toxunub. Hər naxış bir qonağın təbrikidir, toxunun və oxuyun.`:"Dəzgah hazırdır. İlk xoş söz gələn kimi xalçanızın ilk naxışı burada toxunacaq.");
+ const two=mk(b,"div","two"),lo=mk(two,"div");lo.id="loom";mk(lo,"div","beam");const wp=mk(lo,"div","warp"),wv=mk(wp,"div","wv");
+ const B=knots(9,9,4,(i,j)=>{const d=Math.abs(i-4)+Math.abs(j-4);return d<2?"#f4e4d2":d<4?"#8a1c28":d<5?"#e8cf9a":"#1d2b47"});lo.style.setProperty("--bd",`url(${B.toDataURL()})`);
+ if(!N)wp.style.paddingTop="210px";
+ for(let i=0;i<N;i+=C){const R=mk(wv,"div","rw");R.style.gridTemplateColumns=`repeat(${C},minmax(0,1fr))`;bs.slice(i,i+C).forEach((g,j)=>{const t=mk(R,"button");t.append(tile(g,6));t.setAttribute("aria-label",g.name+": təbriki oxu");t.style.animationDelay=Math.min(2.4,(i+j)*.07)+"s";g.el=t;t.onclick=()=>{turn(i+j);if(innerWidth<=800)$("bk").scrollIntoView({behavior:still?"auto":"smooth"})}})}
+ mk(wv,"div","bt");mk(lo,"div","fr");if(!N)return;
+ const k=mk(two,"div");k.id="bk";const st=mk(k,"div","st"),pg=mk(st,"div");pg.id="pg";pg.setAttribute("aria-live","polite");const nv=mk(k,"div","nv"),pr=mk(nv,"button","","Əvvəlki"),no=mk(nv,"span"),nx=mk(nv,"button","","Növbəti");
+ const fill=(e,g)=>{e.textContent="";const c=tile(g,10);c.className="m";e.append(c);const z=(g.wish||"").length;mk(e,"div","q"+(z>420?" lng":z>150?" mid":""));const qq=e.lastChild;qq.tabIndex=0;mk(qq,"span","",g.wish||"Səsi ilə təbrik edib.");
+  const id=((g.voice||"").match(/\/d\/([\w-]+)\//)||[])[1];if(id||g.demo){const v=mk(e,"button","vb","Səsini dinlə");v.onclick=()=>hear(g,id,v)}
+  mk(e,"div","by",g.name);if(g.t)mk(e,"div","dt",new Date(g.t).toLocaleString("en-GB",{timeZone:"Asia/Baku",hour:"2-digit",minute:"2-digit",day:"numeric",month:"numeric"}).replace(/(\d+)\/(\d+), (.*)/,(_,d,m,h)=>`${d} ${AY[m-1]}, ${h}`))};
+ const mark=()=>{bs.forEach((g,i)=>g.el.setAttribute("aria-current",i==bi));no.textContent=bi+1+" / "+N;pr.disabled=!bi;nx.disabled=bi==N-1;try{localStorage.setItem("seen",Math.max(bi+1,+localStorage.getItem("seen")||0))}catch(e){}};
+ const turn=i=>{if(i<0||i>=N||i==bi)return;hush();st.querySelectorAll(".leaf").forEach(x=>x.remove());const fw=i>bi,lf=document.createElement("div");lf.className="leaf"+(fw?"":" r");lf.setAttribute("aria-hidden",true);fill(lf,bs[fw?bi:i]);
+  if(still)fill(pg,bs[i]);else{st.append(lf);if(fw)fill(pg,bs[i]);lf.onanimationend=()=>{if(!fw)fill(pg,bs[bi]);lf.remove()}}bi=i;mark()};
+ pr.onclick=()=>turn(bi-1);nx.onclick=()=>turn(bi+1);let sx=null;st.ontouchstart=e=>{sx=[e.touches[0].clientX,e.touches[0].clientY]};st.ontouchend=e=>{if(!sx)return;const t=e.changedTouches[0],d=t.clientX-sx[0];if(Math.abs(d)>50&&Math.abs(d)>2*Math.abs(t.clientY-sx[1]))turn(bi+(d<0?1:-1));sx=null};
+ let seen=0;try{seen=+localStorage.getItem("seen")||0}catch(e){}bi=seen<N?seen:0;fill(pg,bs[bi]);mark()};
+const AY=["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"];
+const hush=()=>{if(snd){snd.pause();snd=null}};
+const hear=async(g,id,v)=>{if(snd){hush();v.textContent="Səsini dinlə";return}if(!id){v.textContent="Nümunədə səs yoxdur";return}
+ const au=snd=new Audio;v.textContent="Səs açılır";const bar=document.createElement("i");
+ try{if(!g.src){const j=await call({action:"voice",key:$("key").value,id}),u=Uint8Array.from(atob(j.data),c=>c.charCodeAt(0));g.src=URL.createObjectURL(new Blob([u],{type:j.mime}))}if(snd!=au)return;
+  if(ac&&ac.state=="running")music(false);au.src=g.src;v.textContent="Dayandır";v.append(bar);au.ontimeupdate=()=>{if(isFinite(au.duration))bar.style.width=au.currentTime/au.duration*100+"%"};au.onended=()=>{if(snd==au)snd=null;v.textContent="Səsini dinlə"};await au.play()}
+ catch(e){if(snd==au){snd=null;v.textContent=e.name=="NotAllowedError"?"Yenidən basın":"Səs açılmadı, yenidən basın"}}};
 const route=v=>{const h=(typeof v=="string"?v:location.hash).split("=")[0],on=h=="#xatire"||h=="#dj";$("book").hidden=h!="#xatire";$("dj").hidden=h!="#dj";if(h=="#dj")load();document.body.classList.toggle("shut",on)};
 addEventListener("hashchange",route);route();
-$("bx").onclick=$("dx").onclick=()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}route("")};
+$("bx").onclick=$("dx").onclick=()=>{hush();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}route("")};
 $("bf").onsubmit=async e=>{e.preventDefault();$("be").textContent="Açılır";
- if(!W.api){$("be").textContent="";show([{name:"Nümunə qonaq",wish:"Sevginiz hər gün bir az da böyüsün. Ömür boyu xoşbəxt olun!"},{name:"Nümunə dost",wish:"Uzaqda olsam da, ürəyim sizinlədir. Ağ günlərə çıxın!"}]);return}
+ if(!W.api){$("be").textContent="";show([["Sevginiz hər gün bir az da böyüsün. Ömür boyu xoşbəxt olun!",0],["Uzaqda olsam da, ürəyim sizinlədir. Ağ günlərə çıxın!",0],["",1],["Oğullu-qızlı olun, qoşa qarıyın.",0],["Eviniz həmişə gülüş səsi ilə dolsun. Bir-birinizin həm yoldaşı, həm də ən yaxın dostu olun. Çətin günlərdə bir-birinizə dayaq, xoş günlərdə sevinc olun. Toyunuz mübarək!",1],["Mübarəkdir! Toyda ən çox mən oynayacağam.",0],["Allah xoşbəxt eləsin.",0]].map(([wish,v],i)=>({name:"Nümunə qonaq "+(7-i),wish,demo:v,voice:v?"x":"",t:Date.now()-i*47e5})));return}
  try{const j=await call({action:"list",key:$("key").value});$("be").textContent="";show(j.rows)}catch(x){$("be").textContent=x.message=="key"?"Açar söz düz gəlmir. Yenidən yazın.":"Dəftər açılmadı. Bir az sonra yenidən cəhd edin."}};
+
+// foto albom paneldə qeydiyyatdan keçibsə, dəvətnamədə görünür
+if(W.api)call({action:"album"}).then(j=>{if(/^https:\/\/photos\./.test(j.url)){AL=j.url;setMode(mode)}}).catch(()=>{});
 
 // paneldən gələn linkdə açar söz var: birbaşa açılır
 const auto=()=>{const[h,k]=location.hash.split("=");if(!k)return;if(h=="#dj"&&$("db").hidden){$("dk").value=decodeURIComponent(k);$("df").requestSubmit()}if(h=="#xatire"&&!$("bf").hidden){$("key").value=decodeURIComponent(k);$("bf").requestSubmit()}};
