@@ -307,12 +307,15 @@ const strip="<u><s>"+[..."0123456789"].map(n=>`<i>${n}</i>`).join("")+"</s></u>"
 const roll=(e,v)=>{if(e.children.length!=v.length)e.innerHTML=strip.repeat(v.length);[...v].forEach((c,i)=>e.children[i].firstChild.style.transform=`translateY(${-c*10}%)`)};
 let off=0,mode="";const now=()=>Date.now()+off,END=+T+W.hours*36e5,bday=t=>Math.floor((t+144e5)/864e5);
 let AL=W.api?"":"https://photos.app.goo.gl/hWDDY4vue1a3YA9P7";
+// toy başlayandan sonra mahnılar və şəkillər ən əvvəldədir
+const first=()=>[$("djs"),$("album")].find(e=>e.offsetHeight),jump=b=>{const e=first();if(e)e.scrollIntoView({behavior:b||"auto"})};
 const setMode=m=>{mode=m;document.body.dataset.mode=m;const wed=m=="live"||m=="after";
+ if(wed&&$("djs").nextElementSibling!=$("album"))$("wel").before($("djs"),$("album"));else if(!wed&&$("djs").nextElementSibling==$("album")){$("yaz").after($("djs"));$("quiz").after($("album"))}
  $("cdt").hidden=m=="pre";$("cdt").textContent={day:"Bu gün toyumuzdur!",live:"Toy başladı!",after:"Birlikdə ilk günlərimiz"}[m]||"";$("lab").textContent=m=="after"?"gündür ailəyik":m=="live"?"dəqiqədir şənlənirik":m=="day"?"saat qalıb":"gün qalıb";
  $("row").hidden=wed;$("oH").parentNode.hidden=m=="day";$("again").hidden=m!="live";$("album").hidden=!AL;$("gp").href=AL||"#";$("ah").textContent=m=="pre"?"Toy albomu":"Toydan şəkilləriniz";$("ap").textContent=m=="pre"?"Toyda çəkdiyiniz şəkil və videolar bu ümumi albomda toplanacaq. İndidən qoşula bilərsiniz.":"Çəkdiyiniz şəkil və videoları ümumi albomda paylaşın, başqalarının çəkdiklərinə də baxın.";$("djs").hidden=m=="after";$("wx").hidden=wed||!$("wx").dataset.ok;
- if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. "+(AL?"Çəkdiyiniz şəkilləri və xoş sözlərinizi":"Xoş sözlərinizi")+" aşağıda paylaşa bilərsiniz."}else{$("hi").textContent=hiT;$("wt").textContent=wtT}};
+ if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. Xoş sözlərinizi aşağıda yaza bilərsiniz."}else{$("hi").textContent=hiT;$("wt").textContent=wtT}};
 const tick=()=>{const n=now(),d=T-n,s=Math.max(0,Math.ceil(d/1e3)),p=n=>String(n).padStart(2,"0"),m=d>0?(bday(n)==bday(+T)?"day":"pre"):n<END?"live":"after";
- if(m!=mode){const was=mode;setMode(m);if(m=="live"&&(was=="day"||was=="pre"))party()}
+ if(m!=mode){const was=mode;setMode(m);if(m=="live"&&(was=="day"||was=="pre")){party();if(!$("wish").value&&!$("su").value&&scrollY>$("track").offsetHeight)jump()}}
  roll($("oD"),String(m=="after"?Math.max(1,bday(n)-bday(+T)):m=="live"?Math.floor(-d/6e4)+1:m=="day"?s/3600|0:s/86400|0));roll($("oH"),p((s/3600|0)%24));roll($("oM"),p((s/60|0)%60));roll($("oS"),p(s%60))};
 const hiT=$("hi").textContent,wtT=$("wt").textContent;
 
@@ -539,7 +542,12 @@ $("bf").onsubmit=async e=>{e.preventDefault();$("be").textContent="Açılır";
  try{const j=await call({action:"list",key:$("key").value});$("be").textContent="";show(j.rows)}catch(x){$("be").textContent=x.message=="key"?"Açar söz düz gəlmir. Yenidən yazın.":"Dəftər açılmadı. Bir az sonra yenidən cəhd edin."}};
 
 // foto albom paneldə qeydiyyatdan keçibsə, dəvətnamədə görünür
-if(W.api)call({action:"album"}).then(j=>{if(/^https:\/\/photos\./.test(j.url)){AL=j.url;setMode(mode)}}).catch(()=>{});
+if(W.api)call({action:"album"}).then(j=>{if(/^https:\/\/photos\./.test(j.url)){AL=j.url;setMode(mode);if(mode=="after"&&opened&&!location.hash&&scrollY<9)jump()}}).catch(()=>{});
+
+// xalçanı bir dəfə açan qonaq toy vaxtı birbaşa mahnılara düşür
+let opened=false;try{opened=!!localStorage.getItem("opened")}catch(e){}
+addEventListener("scroll",()=>{if(!opened&&scrollY>$("track").offsetHeight){opened=true;try{localStorage.setItem("opened",1)}catch(e){}}},{passive:true});
+if(mode=="live"&&opened&&!location.hash)setTimeout(jump,60);
 
 // paneldən gələn linkdə açar söz var: birbaşa açılır
 const auto=()=>{const[h,k]=location.hash.split("=");if(!k)return;if(h=="#dj"&&$("db").hidden){$("dk").value=decodeURIComponent(k);$("df").requestSubmit()}if(h=="#xatire"&&!$("bf").hidden){$("key").value=decodeURIComponent(k);$("bf").requestSubmit()}};
