@@ -150,9 +150,7 @@ section{padding:76px 26px}
 #hp{position:absolute;left:-9999px}
 </style>
 <section id="yaz"><div class="in">
-<form id="f" novalidate><h2 id="yt">Bizimlə olacaqsınız?</h2><p class="l">Cavabınız və xoş sözləriniz birbaşa bəylə gəlinə çatır, yalnız onlar oxuyur.</p>
-<div id="rs"><fieldset><legend>Cavabınız</legend><label class="c"><input type="radio" name="ans" id="yes" value="Gəlir" checked><span>Məmnuniyyətlə gələcəyəm</span></label><label class="c"><input type="radio" name="ans" id="no" value="Gələ bilmir"><span>Təəssüf ki, gələ bilmirəm</span></label></fieldset>
-<div id="num"><span>Neçə nəfər gələcəksiniz?</span><div><button type="button" id="mi" aria-label="Azalt">−</button><output id="cnt2">1</output><button type="button" id="pl" aria-label="Artır">+</button></div></div></div>
+<form id="f" novalidate><h2>Xoş sözünüzü yazın</h2><p class="l">Yazdıqlarınız birbaşa bəylə gəlinə çatır, yalnız onlar oxuyur.</p>
 <label class="f" for="who">Adınız və soyadınız<input id="who" maxlength="80" autocomplete="name"></label>
 <label class="f" for="wish">Xoş sözləriniz<textarea id="wish" maxlength="1000"></textarea></label>
 <div id="vo" data-x="voice"><p><b>Səsli təbrik</b><br><span id="vs">İstəsəniz, 30 saniyəlik səs də yazın.</span></p><button type="button" id="rec">Səs yaz</button><audio id="au" controls hidden></audio></div>
@@ -281,7 +279,7 @@ const roll=(e,v)=>{if(e.children.length!=v.length)e.innerHTML=strip.repeat(v.len
 let off=0,mode="";const now=()=>Date.now()+off,END=+T+W.hours*36e5,bday=t=>Math.floor((t+144e5)/864e5);
 const setMode=m=>{mode=m;document.body.dataset.mode=m;const wed=m=="live"||m=="after";
  $("cdt").hidden=m=="pre";$("cdt").textContent={day:"Bu gün toyumuzdur!",live:"Toy başladı!",after:"Birlikdə ilk günlərimiz"}[m]||"";$("lab").textContent=m=="after"?"gündür ailəyik":m=="live"?"dəqiqədir şənlənirik":m=="day"?"saat qalıb":"gün qalıb";
- $("row").hidden=wed;$("oH").parentNode.hidden=m=="day";$("again").hidden=m!="live";$("album").hidden=m=="pre";$("djs").hidden=m=="after";$("rs").hidden=wed;$("yt").textContent=wed?"Xoş sözünüzü yazın":"Bizimlə olacaqsınız?";$("wx").hidden=wed||!$("wx").dataset.ok;
+ $("row").hidden=wed;$("oH").parentNode.hidden=m=="day";$("again").hidden=m!="live";$("album").hidden=m=="pre";$("djs").hidden=m=="after";$("wx").hidden=wed||!$("wx").dataset.ok;
  if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. Çəkdiyiniz şəkilləri və xoş sözlərinizi aşağıda paylaşa bilərsiniz."}else{$("hi").textContent=hiT;$("wt").textContent=wtT}};
 const tick=()=>{const n=now(),d=T-n,s=Math.max(0,Math.ceil(d/1e3)),p=n=>String(n).padStart(2,"0"),m=d>0?(bday(n)==bday(+T)?"day":"pre"):n<END?"live":"after";
  if(m!=mode){const was=mode;setMode(m);if(m=="live"&&(was=="day"||was=="pre"))party()}
@@ -381,14 +379,13 @@ addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);k
 addEventListener("click",e=>{if(!ac&&!e.target.closest("#mus,#yaz,#book,a"))music(true)});
 
 // cavab və xoş sözlər
-let n=1;const cnt=v=>{n=Math.max(1,Math.min(10,v));$("cnt2").textContent=n};$("mi").onclick=()=>cnt(n-1);$("pl").onclick=()=>cnt(n+1);
-const ans=()=>$("num").hidden=$("no").checked;$("yes").onchange=$("no").onchange=ans;
 const call=async o=>{const r=await fetch(W.api,{method:"POST",body:new URLSearchParams(o)});const j=await r.json();if(!j.ok)throw Error(j.error||"x");return j};
-$("f").onsubmit=async e=>{e.preventDefault();const name=$("who").value.trim(),wish=$("wish").value.trim(),yes=$("yes").checked;$("err").textContent="";
- if(!name){$("err").textContent="Adınızı yazın ki, cavabın kimdən gəldiyi bilinsin.";$("who").focus();return}
+$("f").onsubmit=async e=>{e.preventDefault();const name=$("who").value.trim(),wish=$("wish").value.trim();$("err").textContent="";
+ if(!name){$("err").textContent="Adınızı yazın ki, sözlərin kimdən gəldiyi bilinsin.";$("who").focus();return}
+ if(!wish&&!voice){$("err").textContent="Bir neçə xoş söz yazın və ya səsinizi yazın.";$("wish").focus();return}
  $("send").disabled=true;$("send").textContent="Göndərilir";
- try{if(W.api&&!$("hp").value)await call({action:"add",name,wish,answer:$("rs").hidden?"Təbrik":yes?"Gəlir":"Gələ bilmir",count:yes&&!$("rs").hidden?n:0,voice:voice?await b64(voice):"",mime:voice?voice.type:""});
-  $("okh").textContent=yes&&!$("rs").hidden?"Sizi gözləyirik!":"Təşəkkür edirik";$("okw").textContent=wish;$("okn").textContent=W.api?"Cavabınız bəylə gəlinə çatdı.":"Bu nümunə versiyadır, cavab hələ heç yerə yazılmadı.";$("f").hidden=true;$("ok").hidden=false;$("ok").focus({preventScroll:true});$("yaz").scrollIntoView({behavior:still?"auto":"smooth"})}
+ try{if(W.api&&!$("hp").value)await call({action:"add",name,wish,answer:"Təbrik",count:0,voice:voice?await b64(voice):"",mime:voice?voice.type:""});
+  $("okh").textContent="Təşəkkür edirik";$("okw").textContent=wish;$("okn").textContent=W.api?"Sözləriniz bəylə gəlinə çatdı.":"Bu nümunə versiyadır, sözləriniz hələ heç yerə yazılmadı.";$("f").hidden=true;$("ok").hidden=false;$("ok").focus({preventScroll:true});$("yaz").scrollIntoView({behavior:still?"auto":"smooth"})}
  catch(x){$("err").textContent="Göndərmək alınmadı. İnterneti yoxlayıb yenidən cəhd edin, yazdıqlarınız itməyib."}
  $("send").disabled=false;$("send").textContent="Göndər"};
 
@@ -464,14 +461,14 @@ const db=document.createElement("button");db.textContent="DJ səhifəsi";db.oncl
 
 // bəy və gəlinin xatirə dəftəri
 const show=L=>{$("bf").hidden=true;const b=$("bl");b.textContent="";const add=(p,t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p.append(e);return e};
- const s=add(b,"div");s.className="sum";for(const[v,l]of[[L.filter(r=>r.answer=="Gəlir").reduce((a,r)=>a+(+r.count||0),0),"nəfər gəlir"],[L.filter(r=>r.wish).length,"xoş söz"]]){const d=add(s,"div");add(d,"b",v);d.append(l)}
+ const s=add(b,"div");s.className="sum";for(const[v,l]of[[L.filter(r=>r.wish).length,"xoş söz"],[L.filter(r=>r.voice).length,"səsli təbrik"]]){const d=add(s,"div");add(d,"b",v);d.append(l)}
  if(!L.length)add(b,"p","Hələ heç kim yazmayıb. İlk xoş söz gələn kimi burada görünəcək.");
- for(const r of L){const a=add(b,"article");if(r.wish)add(a,"q",r.wish);add(a,"p",`${r.name}, ${r.answer=="Gəlir"?`${r.count} nəfər gəlir`:r.answer=="Təbrik"?"təbrik göndərib":"gələ bilmir"}`);if(/^https:\/\//.test(r.voice||"")){const v=add(a,"a","Səsli təbriki dinlə");v.href=r.voice;v.target="_blank";v.rel="noopener"}}};
+ for(const r of L){const a=add(b,"article");if(r.wish)add(a,"q",r.wish);add(a,"p",r.name);if(/^https:\/\//.test(r.voice||"")){const v=add(a,"a","Səsli təbriki dinlə");v.href=r.voice;v.target="_blank";v.rel="noopener"}}};
 const route=v=>{const h=(typeof v=="string"?v:location.hash).split("=")[0],on=h=="#xatire"||h=="#dj";$("book").hidden=h!="#xatire";$("dj").hidden=h!="#dj";if(h=="#dj")load();document.body.classList.toggle("shut",on)};
 addEventListener("hashchange",route);route();
 $("bx").onclick=$("dx").onclick=()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}route("")};
 $("bf").onsubmit=async e=>{e.preventDefault();$("be").textContent="Açılır";
- if(!W.api){$("be").textContent="";show([{name:"Nümunə qonaq",answer:"Gəlir",count:2,wish:"Sevginiz hər gün bir az da böyüsün. Ömür boyu xoşbəxt olun!"},{name:"Nümunə dost",answer:"Gələ bilmir",count:0,wish:"Uzaqda olsam da, ürəyim sizinlədir. Ağ günlərə çıxın!"}]);return}
+ if(!W.api){$("be").textContent="";show([{name:"Nümunə qonaq",wish:"Sevginiz hər gün bir az da böyüsün. Ömür boyu xoşbəxt olun!"},{name:"Nümunə dost",wish:"Uzaqda olsam da, ürəyim sizinlədir. Ağ günlərə çıxın!"}]);return}
  try{const j=await call({action:"list",key:$("key").value});$("be").textContent="";show(j.rows)}catch(x){$("be").textContent=x.message=="key"?"Açar söz düz gəlmir. Yenidən yazın.":"Dəftər açılmadı. Bir az sonra yenidən cəhd edin."}};
 
 // paneldən gələn linkdə açar söz var: birbaşa açılır
@@ -479,7 +476,7 @@ const auto=()=>{const[h,k]=location.hash.split("=");if(!k)return;if(h=="#dj"&&$(
 addEventListener("hashchange",auto);auto();
 
 // səhifə yenilənsə, yazılanlar qalsın
-const hot=window.claude&&window.claude.hot;if(hot){hot.snapshot&&hot.snapshot(()=>({w:$("who").value,s:$("wish").value,n,no:$("no").checked,y:scrollY}));const back=d=>{if(!d)return;if(d.w)$("who").value=d.w;if(d.s)$("wish").value=d.s;if(d.n)cnt(d.n);if(d.no){$("no").checked=true;ans()}if(d.y)scrollTo(0,d.y)};hot.ready?hot.ready(back):back(hot.data)}
+const hot=window.claude&&window.claude.hot;if(hot){hot.snapshot&&hot.snapshot(()=>({w:$("who").value,s:$("wish").value,y:scrollY}));const back=d=>{if(!d)return;if(d.w)$("who").value=d.w;if(d.s)$("wish").value=d.s;if(d.y)scrollTo(0,d.y)};hot.ready?hot.ready(back):back(hot.data)}
 }
 </script>
 </body>
