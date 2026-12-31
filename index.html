@@ -48,6 +48,7 @@ section{padding:76px 26px}
 #ask svg{width:26px;height:44px;animation:cue 1.9s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(-8px);opacity:0}45%{opacity:1}100%{transform:translateY(14px);opacity:0}}
 #pin{height:170vh;height:170svh}
+.in #track{display:none}.in #pin{height:auto}html:has(.in){overscroll-behavior-y:contain}
 </style>
 <div id="cover">
   <canvas id="gl" aria-hidden="true"></canvas><div id="flat" aria-hidden="true"><i></i><u></u><b></b></div>
@@ -69,7 +70,7 @@ section{padding:76px 26px}
 #mus svg{display:block;width:100%}#mus[aria-pressed=true] .off{display:none}
 @media(min-width:900px){
  #page{display:grid;grid-template-columns:min(56.2vh,48vw) minmax(0,1fr)}
- #pin{height:auto}#hero{height:100vh}main{padding-top:70vh}
+ #pin{height:auto}#hero{height:100vh}main{padding-top:70vh}.in main{padding-top:0}
 }
 </style>
 <div id="page">
@@ -305,7 +306,7 @@ const dec=q=>q.replace(/--/g,"\u0001").replace(/-/g," ").replace(/\u0001/g,"-").
 let guest="",hi="Hörmətli";try{const u=new URLSearchParams(location.search);guest=dec(u.get("q")||"").replace(/\s+/g," ").trim().slice(0,60);hi={e:"Əziz",x:""}[u.get("h")]??hi}catch(e){}
 if(guest){const g=(hi+" "+guest).trim();$("dear").className="g";$("dear").textContent="";const b=document.createElement("b");b.textContent=g;$("dear").append(b,"toyumuza dəvətlisiniz");$("hi").textContent=g+", xoş gəlmisiniz";$("who").value=guest}
 const fit=()=>{const h=$("nm").querySelector("h1");h.style.fontSize="";const w=$("nm").clientWidth;let m=0;h.querySelectorAll("span").forEach(s=>{s.style.display="inline-block";m=Math.max(m,s.offsetWidth);s.style.display=""});
- const base=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.min(innerHeight*.088,86,base*w*.94/m)+"px"};
+ const base=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.min($("hero").offsetHeight*.088,86,base*w*.94/m)+"px"};
 fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
 $("map").href=W.map||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([W.place,W.addr].filter(Boolean).join(", "));
 const iso=d=>d.toISOString().replace(/[-:]|\.\d+/g,"");
@@ -323,14 +324,14 @@ const box=(()=>{const d={},rd=f=>{try{const o=JSON.parse(f());for(const k in o)i
 let off=0,mode="";const now=()=>Date.now()+off,END=+T+W.hours*36e5,bday=t=>Math.floor((t+144e5)/864e5);
 let AL=W.api?"":"https://photos.app.goo.gl/hWDDY4vue1a3YA9P7";
 // toy başlayandan sonra mahnılar və şəkillər ən əvvəldədir
-const first=()=>[$("djs"),$("album")].find(e=>e.offsetHeight),jump=b=>{const e=first();if(e)e.scrollIntoView({behavior:b||"auto"})};
+const first=()=>[$("djs"),$("album")].find(e=>e.offsetHeight),jump=b=>{const e=first();enter(0);if(e)e.scrollIntoView({behavior:b||"auto"})};
 const setMode=m=>{mode=m;document.body.dataset.mode=m;const wed=m=="live"||m=="after";
  if(wed&&$("djs").nextElementSibling!=$("album"))$("wel").before($("djs"),$("album"));else if(!wed&&$("djs").nextElementSibling==$("album")){$("yaz").after($("djs"));$("quiz").after($("album"))}
  $("cdt").hidden=m=="pre";$("cdt").textContent={day:"Bu gün toyumuzdur!",live:"Toy başladı!",after:"Birlikdə ilk günlərimiz"}[m]||"";$("lab").textContent=m=="after"?"gündür ailəyik":m=="live"?"dəqiqədir şənlənirik":m=="day"?"saat qalıb":"gün qalıb";
  $("row").hidden=wed;$("oH").parentNode.hidden=m=="day";$("again").hidden=m!="live";$("album").hidden=!AL;$("gp").href=AL||"#";$("ah").textContent=m=="pre"?"Toy albomu":"Toydan şəkilləriniz";$("ap").textContent=m=="pre"?"Toyda çəkdiyiniz şəkil və videolar bu ümumi albomda toplanacaq. İndidən qoşula bilərsiniz.":"Çəkdiyiniz şəkil və videoları ümumi albomda paylaşın, başqalarının çəkdiklərinə də baxın.";$("djs").hidden=m=="after";$("wx").hidden=wed||!$("wx").dataset.ok;
  if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. Xoş sözlərinizi aşağıda yaza bilərsiniz."}else{$("hi").textContent=hiT;$("wt").textContent=wtT}};
 const tick=()=>{const n=now(),d=T-n,s=Math.max(0,Math.ceil(d/1e3)),p=n=>String(n).padStart(2,"0"),m=d>0?(bday(n)==bday(+T)?"day":"pre"):n<END?"live":"after";
- if(m!=mode){const was=mode;setMode(m);if(m=="live"&&(was=="day"||was=="pre")){party();if(!$("wish").value&&!$("su").value&&scrollY>$("track").offsetHeight)jump()}}
+ if(m!=mode){const was=mode;setMode(m);if(m=="live"&&(was=="day"||was=="pre")){party();if(!$("wish").value&&!$("su").value&&inn())jump()}}
  roll($("oD"),String(m=="after"?Math.max(1,bday(n)-bday(+T)):m=="live"?Math.floor(-d/6e4)+1:m=="day"?s/3600|0:s/86400|0));roll($("oH"),p((s/3600|0)%24));roll($("oM"),p((s/60|0)%60));roll($("oS"),p(s%60))};
 const hiT=$("hi").textContent,wtT=$("wt").textContent;
 
@@ -410,8 +411,10 @@ const draw=e=>{if(ntx&&nland!=innerWidth>innerHeight)nameTex(); // e: 0 bükül�
 self.rug=draw;
 const im=new Image(),cov=$("cover"),ph=document.querySelector("#hero .ph");let cur=0,last=-1,lw=0,run=false;
 const cl=v=>Math.max(0,Math.min(1,v));
-const step=()=>{const H=$("track").offsetHeight,vh=innerHeight,y=scrollY,aim=y/H;cur+=(aim-cur)*(still?1:.16);if(Math.abs(aim-cur)<.0004)cur=aim;
- const e=cl(cur/.66),wv=cl((cur-.68)/.22),x=cl((cur-1)*H/(vh*.7)),k=x*x*(3-2*x);
+// H: xalçanın sərilmə yolu, L: xalçadan şəklə keçid. "in" = dəvətnamə açılıb, xalça səhifənin üstündə yoxdur
+let gH=0,gL=0;const inn=()=>document.body.classList.contains("in"),geo=()=>{if(!inn()||!gH){gH=$("track").offsetHeight||innerHeight*3.5;gL=innerWidth<900?Math.max(1,$("pin").offsetHeight-$("hero").offsetHeight):Math.round(innerHeight*.7)}return[0,gH,gH+gL]};
+const step=()=>{const E=geo()[2],H=gH,y=inn()?E+scrollY:scrollY,aim=y/H;cur+=(aim-cur)*(still?1:.16);if(Math.abs(aim-cur)<.0004)cur=aim;
+ const e=cl(cur/.66),wv=cl((cur-.68)/.22),x0=cl((cur-1)*H/gL),x=x0>.9995?1:x0,k=x*x*(3-2*x);
  $("ask").style.opacity=cl(1-e/.13);
  if(x<1&&ready&&(e+wv!=last||lw!=innerWidth*1e4+innerHeight)){weave=wv;draw(e);last=e+wv;lw=innerWidth*1e4+innerHeight}
  if(cov.classList.contains("nogl")){const f=$("flat"),q=8+92*e;f.children[0].style.clipPath=`inset(0 0 ${100-q}% 0)`;f.children[1].style.cssText=`top:calc(${q}% - 32px);opacity:${cl((1-e)*12)}`;f.children[2].style.opacity=wv;f.style.transform=`scale(${1+k*1.6})`}
@@ -420,28 +423,37 @@ const step=()=>{const H=$("track").offsetHeight,vh=innerHeight,y=scrollY,aim=y/H
 const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
 im.onload=()=>{try{gl&&setup(im)}catch(e){console.error(e);ready=false}if(!ready){cov.classList.add("nogl");cv.hidden=true;$("flat").children[2].innerText=W.a+"\nvə\n"+W.b}last=-1;kick()};im.src="rug.jpg";
 addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);kick();
-// açılış üç dayanacaqdan ibarətdir: bükülü xalça, sərilmiş xalça, şəkil. Barmaq səhnəni aparır, buraxanda
-// (nə qədər tez çəkilsə də) sabit sürətlə növbəti dayanacağa çatır. Şəkildən sonra səhifə adi qaydada sürüşür
-{let ly=scrollY,dir=1,held=false,tm=0,an=0,T=null,lw=0,burst=false;
- const st=()=>{const H=$("track").offsetHeight;return[0,H,Math.ceil(H+innerHeight*.7)+2]},shut=()=>document.body.classList.contains("shut");
- const next=(y,d)=>{const S=st();return d>0?S.find(v=>v>y+2):[...S].reverse().find(v=>v<y-2)};
+// açılış üç dayanacaqdan ibarətdir: bükülü xalça, sərilmiş xalça, dəvətnamə. Barmaq səhnəni aparır, buraxanda sabit
+// sürətlə növbəti dayanacağa çatır, xalçadan aşağı ani çəkiş isə birbaşa dəvətnaməni açır. Dəvətnamə açılandan sonra
+// xalça səhifədən çıxır, ona görə aşağıdan nə qədər tez çəkilsə də səhifə şəkildə dayanır, xalçaya yalnız yeni çəkişlə qayıdılır
+const enter=y=>{if(inn())return;const E=geo()[2],h=document.documentElement,z=y??Math.max(0,scrollY-E);h.style.overflowAnchor="none";document.body.classList.add("in");scrollTo(0,z);kick();requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.overflowAnchor=""))};
+const leave=()=>{document.documentElement.style.overflowAnchor="none";document.body.classList.remove("in");scrollTo(0,geo()[2]);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.style.overflowAnchor=""))};
+{let ly=scrollY,dir=1,held=false,tm=0,an=0,T=null,lw=0,burst=false,top=true,goal=0,mv=0;
+ const shut=()=>document.body.classList.contains("shut"),next=(y,d)=>{const S=geo();return d>0?S.find(v=>v>y+2):[...S].reverse().find(v=>v<y-2)};
  const stop=()=>{cancelAnimationFrame(an);an=0};
- const glide=(to,quick)=>{stop();clearTimeout(tm);if(to==null)return;const y0=scrollY,d=to-y0,S=st();if(Math.abs(d)<2)return;if(still){scrollTo(0,to);return}
-  const seg=Math.min(y0,to)<S[1]-2?[S[1],2300]:[S[2]-S[1],1100],r=Math.min(1,Math.abs(d)/seg[0]),ms=Math.max(420,seg[1]*(.25+.75*r))*(quick?.6:1);
-  let t0=0,want=y0;const go=t=>{t0=t0||t;if(Math.abs(scrollY-want)>4){an=0;later();return}const k=Math.min(1,(t-t0)/ms),q=(1-Math.cos(Math.PI*k**.82))/2;want=Math.round(y0+d*q);scrollTo(0,want);an=k<1?requestAnimationFrame(go):0};an=requestAnimationFrame(go)};
- const settle=()=>{if(held||an||shut())return;const y=scrollY,S=st();if(y>2&&y<S[2]-2&&Math.abs(y-S[1])>2)glide(next(y,dir))};
+ const arrive=()=>{if(!inn()&&scrollY>=geo()[2]-2){enter();ly=scrollY}};
+ const glide=(to,quick)=>{stop();clearTimeout(tm);if(to==null)return;goal=to;const y0=scrollY,d=to-y0,S=geo();if(Math.abs(d)<2)return arrive();if(still){scrollTo(0,to);arrive();return}
+  const a=Math.min(y0,to),b=Math.max(y0,to),part=(p,q,ms)=>Math.max(0,Math.min(b,q)-Math.max(a,p))/(q-p)*ms,ms=Math.max(420,280+part(0,S[1],2000)+part(S[1],S[2],850))*(quick?.6:1);
+  let t0=0,want=y0;const go=t=>{t0=t0||t;if(Math.abs(scrollY-want)>4){an=0;later();return}const k=Math.min(1,(t-t0)/ms),q=(1-Math.cos(Math.PI*k**.82))/2;want=Math.round(y0+d*q);scrollTo(0,want);if(k<1)an=requestAnimationFrame(go);else{an=0;arrive()}};an=requestAnimationFrame(go)};
+ const settle=()=>{if(held||an||T||shut()||inn())return;const y=scrollY,S=geo();if(y>=S[2]-2)return arrive();if(y>2&&Math.abs(y-S[1])>2)glide(next(y,dir))};
  const later=()=>{clearTimeout(tm);tm=setTimeout(settle,110)};
- addEventListener("scroll",()=>{const y=scrollY;if(y!=ly&&!an&&!T)dir=y>ly?1:-1;ly=y;if(!an)later()},{passive:true});
+ addEventListener("scroll",()=>{const y=scrollY;if(y!=ly&&!an&&!T)dir=y>ly?1:-1;ly=y;mv=performance.now();if(!an)later()},{passive:true});
  // barmağın arxasınca gedir, amma məhdud sürətlə: ani çəkiş sıçrayış yaratmır
  const follow=t=>{const k=T;if(!k||!k.on)return;const dt=Math.min(40,k.t?t-k.t:16);k.t=t;const m=innerHeight*.0022*dt,v=(k.to-k.p)*Math.min(1,dt/60);k.p+=Math.max(-m,Math.min(m,v));scrollTo(0,k.p);requestAnimationFrame(follow)};
- addEventListener("touchstart",e=>{held=true;const was=an;stop();T=null;if(shut()||e.touches.length>1||scrollY>st()[2]+2)return;const y=e.touches[0].clientY;T={y0:y,ly:y,s0:scrollY,d:0,act:false,quick:!!was}},{passive:true});
- addEventListener("touchmove",e=>{if(!T||e.touches.length>1){T=null;return}const y=e.touches[0].clientY,dy=T.y0-y,S=st();
-  if(!T.act){if(!dy)return;if(dy>0?T.s0>=S[2]-2:T.s0<=2){T=null;return}if(!e.cancelable){T=null;return}T.act=true;T.lo=next(T.s0,-1)??0;T.hi=next(T.s0,1)??S[2];T.g=T.s0<S[1]-2||(T.s0<S[1]+2&&dy<0)?1.7:1}
-  e.preventDefault();if(Math.abs(y-T.ly)>1){T.d=y<T.ly?1:-1;T.ly=y}T.to=Math.max(T.lo,Math.min(T.hi,T.s0+dy*T.g));if(!T.on){T.on=true;T.p=T.s0;T.t=0;requestAnimationFrame(follow)}},{passive:false});
- for(const n of["touchend","touchcancel"])addEventListener(n,e=>{held=e.touches.length>0;if(held)return;const k=T;T=null;if(k&&k.act){dir=k.d||dir;const y=scrollY,S=st();if(!S.some(v=>Math.abs(v-y)<=2))glide(next(y,dir),k.quick);return}later()},{passive:true});
- addEventListener("wheel",e=>{if(e.ctrlKey||shut())return;const t=e.timeStamp,cont=t-lw<220||!!an,S=st(),y=scrollY,d=e.deltaY>0?1:-1;lw=t;if(!cont)burst=false;else if(an&&d==dir)burst=true;
-  if(burst||(e.deltaY&&(d>0?y<S[2]-2:y>2&&y<=S[2]+2))){e.preventDefault();if(!burst){burst=true;dir=d;glide(next(y,d))}}},{passive:false});
- addEventListener("keydown",e=>{const d={ArrowDown:1,PageDown:1," ":1,ArrowUp:-1,PageUp:-1}[e.key];if(!d||shut()||e.target.closest("input,textarea,button,a,audio"))return;const y=scrollY,S=st();if(d>0?y<S[2]-2:y>2&&y<=S[2]+2){e.preventDefault();dir=d;if(!an)glide(next(y,d))}})}
+ addEventListener("touchstart",e=>{held=true;const was=an;stop();T=null;if(shut()||e.touches.length>1||(inn()&&(scrollY>2||performance.now()-mv<260)))return;const y=e.touches[0].clientY;T={y0:y,ly:y,d:0,act:false,quick:!!was,goal:was?goal:0,m:[[e.timeStamp,y]]}},{passive:true});
+ addEventListener("touchmove",e=>{if(!T||e.touches.length>1){T=null;return}const y=e.touches[0].clientY,dy=T.y0-y;
+  if(!T.act){if(!dy)return;if(dy>0?inn():!inn()&&scrollY<=2){T=null;return}if(!e.cancelable){T=null;return}if(inn())leave();T.act=true;T.s0=scrollY;const S=geo();T.lo=next(T.s0,-1)??0;T.hi=S[2];T.g=T.s0<S[1]-2||(T.s0<S[1]+2&&dy<0)?1.7:1}
+  e.preventDefault();T.m.push([e.timeStamp,y]);if(Math.abs(y-T.ly)>1){T.d=y<T.ly?1:-1;T.ly=y}T.to=Math.max(T.lo,Math.min(T.hi,T.s0+dy*T.g));if(!T.on){T.on=true;T.p=T.s0;T.t=0;requestAnimationFrame(follow)}},{passive:false});
+ for(const n of["touchend","touchcancel"])addEventListener(n,e=>{held=e.touches.length>0;if(held)return;const k=T;T=null;if(k&&k.act){dir=k.d||dir;const y=scrollY,S=geo(),z=k.m[k.m.length-1],pr=k.m[k.m.length-2]||z,a=k.m.find(q=>z[0]-q[0]<=100&&q!=z)||pr,v=e.timeStamp-z[0]>150?0:(a[1]-z[1])/Math.max(8,z[0]-a[0]);
+  // ani aşağı çəkiş: xalça sərilir və dayanmadan dəvətnamə açılır
+  if(dir>0&&(v>.7||k.goal==S[2]))return glide(S[2],k.quick);if(S.some(q=>Math.abs(q-y)<=2)&&Math.abs(y-k.s0)>2)return arrive();glide(next(y,dir),k.quick);return}later()},{passive:true});
+ addEventListener("wheel",e=>{if(e.ctrlKey||shut()||!e.deltaY)return;const t=e.timeStamp,cont=t-lw<220||!!an,d=e.deltaY>0?1:-1;lw=t;if(!cont){burst=false;top=scrollY<=2}else if(an&&d==dir)burst=true;
+  if(burst){e.preventDefault();return}if(inn()){if(d>0||scrollY>2||!top)return;e.preventDefault();burst=true;dir=-1;leave();glide(next(scrollY,-1));return}
+  if(d<0&&scrollY<=2)return;e.preventDefault();burst=true;dir=d;glide(next(scrollY,d))},{passive:false});
+ addEventListener("keydown",e=>{const d={ArrowDown:1,PageDown:1," ":1,ArrowUp:-1,PageUp:-1}[e.key];if(!d||shut()||e.target.closest("input,textarea,button,a,audio"))return;if(inn()){if(d>0||scrollY>2)return;e.preventDefault();dir=-1;leave();glide(next(scrollY,-1));return}
+  if(d<0&&scrollY<=2)return;e.preventDefault();dir=d;if(!an)glide(next(scrollY,d))})}
+// səhifə yenilənəndə qonaq olduğu yerdə qalır
+let kept=false;try{history.scrollRestoration="manual";const k=JSON.parse(sessionStorage.getItem("yer")||"null");if(k!=null&&!location.hash){kept=k>2;enter(k);cur=9;kick();setTimeout(()=>{if(inn()&&scrollY<k-40&&scrollY>2)scrollTo(0,k)},900)}addEventListener("pagehide",()=>inn()?sessionStorage.setItem("yer",Math.round(scrollY)):sessionStorage.removeItem("yer"))}catch(e){}
 // brauzer səsə yalnız ilk toxunuşdan sonra icazə verir
 
 // cavab və xoş sözlər
@@ -609,8 +621,8 @@ if(W.api)call({action:"album"}).then(j=>{if(/^https:\/\/photos\./.test(j.url)){A
 
 // xalçanı bir dəfə açan qonaq toy vaxtı birbaşa mahnılara düşür
 let opened=false;try{opened=!!localStorage.getItem("opened")}catch(e){}
-addEventListener("scroll",()=>{if(!opened&&scrollY>$("track").offsetHeight){opened=true;try{localStorage.setItem("opened",1)}catch(e){}}},{passive:true});
-if(mode=="live"&&opened&&!location.hash)setTimeout(jump,60);
+addEventListener("scroll",()=>{if(!opened&&(inn()||scrollY>=gH)){opened=true;try{localStorage.setItem("opened",1)}catch(e){}}},{passive:true});
+if(mode=="live"&&opened&&!kept&&!location.hash)setTimeout(jump,60);
 
 // kod yazılmır: dəftər və DJ siyahısı paneldəki linklə birbaşa açılır
 const auto=v=>{const[h,k]=(typeof v=="string"?v:location.hash).split("="),no="Bu səhifə yalnız sizə göndərilən linklə açılır.",go=(i,f,e)=>{if(W.api&&!k){$(e).textContent=no;return}$(i).value=decodeURIComponent(k||"");$(f).requestSubmit()};if(h=="#dj"&&$("db").hidden)go("dk","df","de");if(h=="#xatire"&&!$("bf").hidden)go("key","bf","be")};
