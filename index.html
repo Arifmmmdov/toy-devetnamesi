@@ -333,22 +333,14 @@ const mote=t=>{requestAnimationFrame(mote);if(!seen||$("cover").style.visibility
  for(const p of P){const y=((p.y-t*8e-6*p.v)%1+1)%1,x=p.x+Math.sin(t*2e-4*p.v+p.a)*.03,o=(.25+.25*Math.sin(t*1e-3*p.v+p.a))*(1-Math.abs(y-.55));mc.fillStyle=`rgba(255,228,170,${Math.max(0,o)})`;mc.beginPath();mc.arc(x*w,y*h,p.r,0,7);mc.fill()}};
 if(!still)requestAnimationFrame(mote);
 
-// musiqi: sim səsi hesablanıb çalınır
-let ac,out,tm,st=0,nx=0;const S={};
-const pluck=m=>{if(S[m])return S[m];const r=ac.sampleRate,f=440*2**((m-69)/12),n=Math.round(r/f),L=r*2.6|0,b=ac.createBuffer(1,L,r),d=b.getChannelData(0),q=new Float32Array(n);let l=0;
- for(let i=0;i<n;i++){l=l*.45+(Math.random()*2-1)*.55;q[i]=l}
- for(let i=0,j=0;i<L;i++){const k=(j+1)%n,v=q[j];d[i]=v*Math.min(1,(L-i)/4000);q[j]=(v+q[k])*.4985;j=k}return S[m]=b};
-const room=()=>{const r=ac.sampleRate,L=r*2.4|0,b=ac.createBuffer(2,L,r);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**3.2}const v=ac.createConvolver();v.buffer=b;return v};
-const note=(m,t,g)=>{const s=ac.createBufferSource(),a=ac.createGain();s.buffer=pluck(m);a.gain.value=g;s.connect(a).connect(out);s.start(t)};
-const CH=[[45,52,57,60],[41,53,57,60],[48,52,55,60],[43,50,55,59],[45,52,57,60],[38,50,53,57],[40,52,56,59],[45,52,57,60]],
- ML=[[76,0,0,74,72,74],[72,0,0,69,0,0],[67,0,72,74,0,72],[71,0,0,74,0,0],[76,0,77,76,74,72],[74,0,0,69,0,72],[71,0,68,71,0,74],[69,0,0,0,0,0]];
-const pump=()=>{while(nx<ac.currentTime+.5){const b=(st/6|0)%8,i=st%6,c=CH[b];note(c[[0,1,2,3,2,1][i]],nx,i?.2:.42);const m=ML[b][i];if(m&&st>=24)note(m,nx+.012,.5);nx+=.34;st++}};
-// musiqi açıq başlayır: brauzer icazə verirsə dərhal, vermirsə qonağın ilk toxunuşunda. Söndürən qonaqda sönülü qalır
-let wantM=!box.get("mute");const plays=()=>!!ac&&ac.state=="running"&&$("mus").getAttribute("aria-pressed")=="true";
-const music=on=>{try{if(on){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.gain.value=0;ac.onstatechange=()=>{if(ac.state=="running"){wantM=false;out.gain.setTargetAtTime(.55,ac.currentTime,.7)}};const v=room(),w=ac.createGain();w.gain.value=.35;out.connect(ac.destination);out.connect(v).connect(w).connect(ac.destination)}ac.resume().catch(()=>{});nx=ac.currentTime+.15;clearInterval(tm);tm=setInterval(pump,150)}else{wantM=false;clearInterval(tm);ac&&ac.suspend()}$("mus").setAttribute("aria-pressed",on)}catch(e){}};
+// musiqi: "İncə bellim". Brauzer icazə verirsə dərhal, vermirsə qonağın ilk toxunuşunda başlayır. Söndürən qonaqda sönülü qalır
+let wantM=!box.get("mute"),fd=0;const song=new Audio();song.loop=true;song.preload=wantM?"auto":"none";song.src="musiqi.mp3";
+const plays=()=>!song.paused&&!!song.currentSrc&&$("mus").getAttribute("aria-pressed")=="true";
+const music=on=>{$("mus").setAttribute("aria-pressed",on);clearInterval(fd);if(!on){wantM=false;song.pause();return}
+ song.volume=.05;song.play().then(()=>{wantM=false;clearInterval(fd);fd=setInterval(()=>{song.volume=Math.min(.8,song.volume+.05);if(song.volume>=.8)clearInterval(fd)},120)}).catch(()=>{})};
 $("mus").onclick=()=>{const on=!plays();music(on);box.set("mute",on?0:1)};
 let away=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){away=plays();if(away)music(false)}else if(away&&!box.get("mute")){away=false;wantM=true;music(true)}});
-const kickM=e=>{if(!wantM||document.hidden||!$("dj").hidden||!$("book").hidden||(e&&e.target.closest&&e.target.closest("#mus,#rec,#au,a")))return;if(ac)ac.resume().catch(()=>{});else music(true)};
+const kickM=e=>{if(!wantM||document.hidden||!$("dj").hidden||!$("book").hidden||(e&&e.target.closest&&e.target.closest("#mus,#rec,#au,a")))return;music(true)};
 for(const k of["pointerdown","pointerup","touchend","click","keydown"])addEventListener(k,kickM,{passive:true,capture:true});
 if(!wantM)$("mus").setAttribute("aria-pressed",false);else setTimeout(kickM,0);
 
@@ -460,7 +452,7 @@ const yt=g=>g.v?"https://www.youtube.com/watch?v="+g.v:"https://www.youtube.com/
 const row=(g,act)=>{const li=document.createElement("li"),t=document.createElement("div"),d=document.createElement("div"),b=document.createElement("b"),m=document.createElement("small");t.className="th";t.innerHTML=NOTE;if(/^[\w-]{11}$/.test(g.v)){const i=new Image;i.onload=()=>{t.style.backgroundImage=`url(${i.src})`;t.textContent=""};i.src=`https://i.ytimg.com/vi/${g.v}/mqdefault.jpg`}
  b.textContent=g.title;m.textContent=g.by?"Təklif edən: "+g.by:"";d.append(b,m);li.append(t,d);if(act)li.append(act);return li};
 const songs=()=>{const by=(a,b)=>b.likes-a.likes||(a.id<b.id?-1:1),wait=SG.filter(g=>!g.played).sort(by),old=SG.filter(g=>g.played).sort((a,b)=>b.played-a.played);
- $("sg").textContent="";const lb=g=>{const b=document.createElement("button");b.className="lk";b.innerHTML=HEART;b.append(g.likes);b.setAttribute("aria-pressed",!!g.mine);b.setAttribute("aria-label",`${g.title}: bəyən, ${g.likes} bəyənmə`);b.onclick=()=>like(g);const li=row(g,b),a=document.createElement("a"),t=li.querySelector("b");li.className="go";a.textContent=g.title;a.href=yt(g);a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",g.title+": YouTube-da aç");a.onclick=()=>{if(ac&&ac.state=="running")music(false)};t.textContent="";t.append(a);$("sg").append(li)};
+ $("sg").textContent="";const lb=g=>{const b=document.createElement("button");b.className="lk";b.innerHTML=HEART;b.append(g.likes);b.setAttribute("aria-pressed",!!g.mine);b.setAttribute("aria-label",`${g.title}: bəyən, ${g.likes} bəyənmə`);b.onclick=()=>like(g);const li=row(g,b),a=document.createElement("a"),t=li.querySelector("b");li.className="go";a.textContent=g.title;a.href=yt(g);a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",g.title+": YouTube-da aç");a.onclick=()=>{if(plays())music(false)};t.textContent="";t.append(a);$("sg").append(li)};
  wait.forEach(lb);if(old.length){const h=document.createElement("li");h.className="hd";h.textContent="Səslənmiş mahnılar";$("sg").append(h);old.forEach(lb)}
  if(!$("db").hidden){$("dl").textContent=$("dp").textContent="";const pl=(g,to,t)=>{const a=document.createElement("a");a.className="btn";a.textContent=t;a.href=yt(g);a.target="_blank";a.rel="noopener";a.onclick=()=>setTimeout(()=>played(g,true),0);const li=row(g,a);li.querySelector("small").textContent=g.likes+" bəyənmə"+(g.by?", "+g.by:"");to.append(li);return li};
   for(const g of wait)pl(g,$("dl"),"Qoş");for(const g of old){const u=document.createElement("button");u.className="bk";u.textContent="Növbəyə qaytar";u.onclick=()=>played(g,false);pl(g,$("dp"),"Yenidən qoş").children[1].append(u)}$("dn").hidden=!!wait.length;$("dh").hidden=!old.length}};
@@ -484,7 +476,6 @@ const WX=c=>c<2?"günəşli":c<4?"buludlu":c<50?"dumanlı":c<68?"yağışlı":c<
 // taymer bitəndə: atəşfəşanlıq və gül ləçəkləri
 const fw=$("fw"),fc=fw.querySelector("canvas"),fx=fc.getContext("2d"),lc=fw.querySelectorAll("canvas")[1],lx=lc.getContext("2d");let fr=0,ft=0;
 const party=()=>{fw.classList.add("on");clearTimeout(ft);cancelAnimationFrame(fr);ft=setTimeout(endParty,15000);
- if(ac&&ac.state=="running")for(let i=0;i<40;i++){const t=ac.currentTime+.05+i*.17,acc=[1,0,.5,.8,0,.6][i%6];if(acc)boom(t,acc)}
  if(still)return;const w=fc.width=innerWidth,h=fc.height=innerHeight,_=(lc.width=w,lc.height=h),S=[],R=[],L=Array.from({length:70},()=>({x:Math.random()*w,y:-Math.random()*h,v:60+Math.random()*70,a:Math.random()*6,r:5+Math.random()*7}));let nxt=0,prev=performance.now();const COL=["255,214,130","255,240,212","232,92,96","255,176,92"];
  const go=t=>{const dt=Math.min(.04,(t-prev)/1e3);prev=t;fr=requestAnimationFrame(go);fx.globalCompositeOperation="destination-out";fx.fillStyle="rgba(0,0,0,.16)";fx.fillRect(0,0,w,h);fx.globalCompositeOperation="lighter";
   if(t>nxt){nxt=t+420+Math.random()*500;R.push({x:w*(.12+Math.random()*.76),y:h,ty:h*(.12+Math.random()*.36),c:COL[Math.random()*4|0]})}
@@ -493,7 +484,6 @@ const party=()=>{fw.classList.add("on");clearTimeout(ft);cancelAnimationFrame(fr
   lx.clearRect(0,0,w,h);for(const q of L){q.y+=q.v*dt;q.x+=Math.sin(t*1e-3+q.a)*22*dt;if(q.y>h+20)q.y=-20;lx.fillStyle="rgba(170,28,48,.85)";lx.save();lx.translate(q.x,q.y);lx.rotate(t*1e-3+q.a);lx.scale(1,.35+.6*Math.abs(Math.sin(t*1.4e-3+q.a)));lx.beginPath();lx.moveTo(0,-q.r);lx.bezierCurveTo(q.r,-q.r,q.r,q.r*.6,0,q.r);lx.bezierCurveTo(-q.r,q.r*.6,-q.r,-q.r,0,-q.r);lx.fill();lx.restore()}};
  fr=requestAnimationFrame(go)};
 const endParty=()=>{fw.classList.remove("on");clearTimeout(ft);setTimeout(()=>{if(!fw.classList.contains("on"))cancelAnimationFrame(fr)},900)};
-const boom=(t,g)=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(g>.7?150:260,t);o.frequency.exponentialRampToValueAtTime(g>.7?62:170,t+.16);a.gain.setValueAtTime(g*.5,t);a.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(a).connect(out);o.start(t);o.stop(t+.25)};
 fw.onclick=endParty;$("again").onclick=party;tick();setInterval(tick,1000);
 
 // səsli təbrik
@@ -552,7 +542,7 @@ const hush=()=>{if(snd){snd.pause();snd=null}};
 const hear=async(g,id,v)=>{if(snd){hush();v.textContent="Səsini dinlə";return}if(!id){v.textContent="Nümunədə səs yoxdur";return}
  const au=snd=new Audio("data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==");au.play().catch(()=>{});v.textContent="Səs açılır";const bar=document.createElement("i");
  try{if(!g.src){const j=await call({action:"voice",key:$("key").value,id}),u=Uint8Array.from(atob(j.data),c=>c.charCodeAt(0));g.src=URL.createObjectURL(new Blob([u],{type:j.mime}))}if(snd!=au)return;
-  if(ac&&ac.state=="running")music(false);au.src=g.src;v.textContent="Dayandır";v.append(bar);au.ontimeupdate=()=>{if(isFinite(au.duration))bar.style.width=au.currentTime/au.duration*100+"%"};au.onended=()=>{if(snd==au)snd=null;v.textContent="Səsini dinlə"};await au.play()}
+  if(plays())music(false);au.src=g.src;v.textContent="Dayandır";v.append(bar);au.ontimeupdate=()=>{if(isFinite(au.duration))bar.style.width=au.currentTime/au.duration*100+"%"};au.onended=()=>{if(snd==au)snd=null;v.textContent="Səsini dinlə"};await au.play()}
  catch(e){if(snd==au){snd=null;v.textContent=e.name=="NotAllowedError"?"Yenidən basın":"Səs açılmadı, yenidən basın"}}};
 const route=v=>{const h=(typeof v=="string"?v:location.hash).split("=")[0],on=h=="#xatire"||h=="#dj";$("book").hidden=h!="#xatire";$("dj").hidden=h!="#dj";if(h=="#dj")load();document.body.classList.toggle("shut",on)};
 addEventListener("hashchange",route);route();
