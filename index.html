@@ -424,15 +424,15 @@ const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
 im.onload=()=>{try{gl&&setup(im)}catch(e){console.error(e);ready=false}if(!ready){cov.classList.add("nogl");cv.hidden=true;$("flat").children[2].innerText=W.a+"\nvə\n"+W.b}last=-1;kick()};im.src="rug.jpg";
 addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);kick();
 // açılış üç dayanacaqdan ibarətdir: bükülü xalça, sərilmiş xalça, dəvətnamə. Barmaq səhnəni aparır, buraxanda sabit
-// sürətlə növbəti dayanacağa çatır, xalçadan aşağı ani çəkiş isə birbaşa dəvətnaməni açır. Dəvətnamə açılandan sonra
+// sürətlə növbəti dayanacağa çatır: çəkişin sürəti yox, yalnız harada olmaq vacibdir. Dəvətnamə açılandan sonra
 // xalça səhifədən çıxır, ona görə aşağıdan nə qədər tez çəkilsə də səhifə şəkildə dayanır, xalçaya yalnız yeni çəkişlə qayıdılır
 const enter=y=>{if(inn())return;const E=geo()[2],h=document.documentElement,z=y??Math.max(0,scrollY-E);h.style.overflowAnchor="none";document.body.classList.add("in");scrollTo(0,z);kick();requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.overflowAnchor=""))};
 const leave=()=>{document.documentElement.style.overflowAnchor="none";document.body.classList.remove("in");scrollTo(0,geo()[2]);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.style.overflowAnchor=""))};
-{let ly=scrollY,dir=1,held=false,tm=0,an=0,T=null,lw=0,burst=false,top=true,goal=0,mv=0;
+{let ly=scrollY,dir=1,held=false,tm=0,an=0,T=null,lw=0,burst=false,top=true,mv=0;
  const shut=()=>document.body.classList.contains("shut"),next=(y,d)=>{const S=geo();return d>0?S.find(v=>v>y+2):[...S].reverse().find(v=>v<y-2)};
  const stop=()=>{cancelAnimationFrame(an);an=0};
  const arrive=()=>{if(!inn()&&scrollY>=geo()[2]-2){enter();ly=scrollY}};
- const glide=(to,quick)=>{stop();clearTimeout(tm);if(to==null)return;goal=to;const y0=scrollY,d=to-y0,S=geo();if(Math.abs(d)<2)return arrive();if(still){scrollTo(0,to);arrive();return}
+ const glide=(to,quick)=>{stop();clearTimeout(tm);if(to==null)return;const y0=scrollY,d=to-y0,S=geo();if(Math.abs(d)<2)return arrive();if(still){scrollTo(0,to);arrive();return}
   const a=Math.min(y0,to),b=Math.max(y0,to),part=(p,q,ms)=>Math.max(0,Math.min(b,q)-Math.max(a,p))/(q-p)*ms,ms=Math.max(420,280+part(0,S[1],2000)+part(S[1],S[2],850))*(quick?.6:1);
   let t0=0,want=y0;const go=t=>{t0=t0||t;if(Math.abs(scrollY-want)>4){an=0;later();return}const k=Math.min(1,(t-t0)/ms),q=(1-Math.cos(Math.PI*k**.82))/2;want=Math.round(y0+d*q);scrollTo(0,want);if(k<1)an=requestAnimationFrame(go);else{an=0;arrive()}};an=requestAnimationFrame(go)};
  const settle=()=>{if(held||an||T||shut()||inn())return;const y=scrollY,S=geo();if(y>=S[2]-2)return arrive();if(y>2&&Math.abs(y-S[1])>2)glide(next(y,dir))};
@@ -440,13 +440,11 @@ const leave=()=>{document.documentElement.style.overflowAnchor="none";document.b
  addEventListener("scroll",()=>{const y=scrollY;if(y!=ly&&!an&&!T)dir=y>ly?1:-1;ly=y;mv=performance.now();if(!an)later()},{passive:true});
  // barmağın arxasınca gedir, amma məhdud sürətlə: ani çəkiş sıçrayış yaratmır
  const follow=t=>{const k=T;if(!k||!k.on)return;const dt=Math.min(40,k.t?t-k.t:16);k.t=t;const m=innerHeight*.0022*dt,v=(k.to-k.p)*Math.min(1,dt/60);k.p+=Math.max(-m,Math.min(m,v));scrollTo(0,k.p);requestAnimationFrame(follow)};
- addEventListener("touchstart",e=>{held=true;const was=an;stop();T=null;if(shut()||e.touches.length>1||(inn()&&(scrollY>2||performance.now()-mv<260)))return;const y=e.touches[0].clientY;T={y0:y,ly:y,d:0,act:false,quick:!!was,goal:was?goal:0,m:[[e.timeStamp,y]]}},{passive:true});
+ addEventListener("touchstart",e=>{held=true;const was=an;stop();T=null;if(shut()||e.touches.length>1||(inn()&&(scrollY>2||performance.now()-mv<260)))return;const y=e.touches[0].clientY;T={y0:y,ly:y,d:0,act:false,quick:!!was}},{passive:true});
  addEventListener("touchmove",e=>{if(!T||e.touches.length>1){T=null;return}const y=e.touches[0].clientY,dy=T.y0-y;
   if(!T.act){if(!dy)return;if(dy>0?inn():!inn()&&scrollY<=2){T=null;return}if(!e.cancelable){T=null;return}if(inn())leave();T.act=true;T.s0=scrollY;const S=geo();T.lo=next(T.s0,-1)??0;T.hi=S[2];T.g=T.s0<S[1]-2||(T.s0<S[1]+2&&dy<0)?1.7:1}
-  e.preventDefault();T.m.push([e.timeStamp,y]);if(Math.abs(y-T.ly)>1){T.d=y<T.ly?1:-1;T.ly=y}T.to=Math.max(T.lo,Math.min(T.hi,T.s0+dy*T.g));if(!T.on){T.on=true;T.p=T.s0;T.t=0;requestAnimationFrame(follow)}},{passive:false});
- for(const n of["touchend","touchcancel"])addEventListener(n,e=>{held=e.touches.length>0;if(held)return;const k=T;T=null;if(k&&k.act){dir=k.d||dir;const y=scrollY,S=geo(),z=k.m[k.m.length-1],pr=k.m[k.m.length-2]||z,a=k.m.find(q=>z[0]-q[0]<=100&&q!=z)||pr,v=e.timeStamp-z[0]>150?0:(a[1]-z[1])/Math.max(8,z[0]-a[0]);
-  // ani aşağı çəkiş: xalça sərilir və dayanmadan dəvətnamə açılır
-  if(dir>0&&(v>.7||k.goal==S[2]))return glide(S[2],k.quick);if(S.some(q=>Math.abs(q-y)<=2)&&Math.abs(y-k.s0)>2)return arrive();glide(next(y,dir),k.quick);return}later()},{passive:true});
+  e.preventDefault();if(Math.abs(y-T.ly)>1){T.d=y<T.ly?1:-1;T.ly=y}T.to=Math.max(T.lo,Math.min(T.hi,T.s0+dy*T.g));if(!T.on){T.on=true;T.p=T.s0;T.t=0;requestAnimationFrame(follow)}},{passive:false});
+ for(const n of["touchend","touchcancel"])addEventListener(n,e=>{held=e.touches.length>0;if(held)return;const k=T;T=null;if(k&&k.act){dir=k.d||dir;const y=scrollY,S=geo();if(S.some(q=>Math.abs(q-y)<=2)&&Math.abs(y-k.s0)>2)return arrive();glide(next(y,dir),k.quick);return}later()},{passive:true});
  addEventListener("wheel",e=>{if(e.ctrlKey||shut()||!e.deltaY)return;const t=e.timeStamp,cont=t-lw<220||!!an,d=e.deltaY>0?1:-1;lw=t;if(!cont){burst=false;top=scrollY<=2}else if(an&&d==dir)burst=true;
   if(burst){e.preventDefault();return}if(inn()){if(d>0||scrollY>2||!top)return;e.preventDefault();burst=true;dir=-1;leave();glide(next(scrollY,-1));return}
   if(d<0&&scrollY<=2)return;e.preventDefault();burst=true;dir=d;glide(next(scrollY,d))},{passive:false});
