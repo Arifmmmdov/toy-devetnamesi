@@ -193,8 +193,8 @@ section{padding:76px 26px}
 .th.wt svg{visibility:hidden}.th.wt{animation:th 1.3s ease-in-out infinite alternate}@keyframes th{from{background-color:#34101a}to{background-color:#5a2630}}.sl .go .th.wt::after{opacity:.35}
 .sl .hd{display:block;border:0;padding:30px 0 4px;font:500 27px/1.2 var(--serif);color:var(--brass)}.sl .bk{display:block;min-height:44px;margin-top:2px;padding:0;border:0;background:none;color:var(--dim);font:500 14px "Noto Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 </style>
-<section id="djs" data-x="song"><div class="in"><h2>Toyda nə çalınsın?</h2><p style="margin-top:14px">YouTube-dan mahnının linkini yapışdırın və ya siyahıdakıları bəyənin. Mahnıya toxunsanız, YouTube-da açılır. Ən çox bəyənilən mahnı birinci çalınır.</p>
-<form id="sf"><input id="su" inputmode="url" autocomplete="off" placeholder="YouTube linki" aria-label="YouTube linki"><button class="btn">Əlavə et</button><input id="sn" maxlength="100" placeholder="Mahnının adı" aria-label="Mahnının adı" hidden></form><p id="sm" role="status"></p><ol class="sl" id="sg"></ol><p class="smp" id="ss" hidden>Siyahıdakı mahnılar nümunədir.</p></div></section>
+<section id="djs" data-x="song"><div class="in"><h2>Toyda nə çalınsın?</h2><p style="margin-top:14px">YouTube-dan mahnının linkini yapışdırın və ya siyahıdakıları bəyənin. Ən çox bəyənilən mahnı birinci çalınır.</p>
+<form id="sf"><input id="su" inputmode="url" autocomplete="off" placeholder="YouTube linki" aria-label="YouTube linki"><button class="btn">Əlavə et</button><input id="sn" maxlength="100" placeholder="Mahnının adı" aria-label="Mahnının adı" hidden></form><p id="sm" role="status"></p><ol class="sl" id="sg"></ol></div></section>
 
 <style>
 #his ol{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:34px}
@@ -214,7 +214,7 @@ section{padding:76px 26px}
 #qz .v button.y{background:#e8cf9a;color:#260a0d}#qz .v button.n{background:#6b2430;text-decoration:line-through}
 #qz .btn{margin-top:26px}
 </style>
-<section id="quiz" data-x="quiz"><div class="in"><h2>Bizi nə qədər tanıyırsınız?</h2><div id="qz" aria-live="polite"></div><p class="smp" id="qs" hidden>Suallar və cavablar nümunədir.</p></div></section>
+<section id="quiz" data-x="quiz"><div class="in"><h2>Bizi nə qədər tanıyırsınız?</h2><div id="qz" aria-live="polite"></div></div></section>
 
 <style>
 #album{background:var(--silk);color:#3b0d15}#album p{margin-top:14px}
@@ -425,14 +425,14 @@ self.rug=draw;
 const im=new Image(),cov=$("cover"),ph=document.querySelector("#hero .ph");let cur=0,last=-1,lw=0,run=false;
 const cl=v=>Math.max(0,Math.min(1,v));
 // H: xalçanın sərilmə yolu, L: xalçadan şəklə keçid. "opn" = dəvətnamə açılıb, xalça səhifənin üstündə yoxdur
-let gH=0,gL=0;const inn=()=>document.body.classList.contains("opn"),geo=()=>{if(!inn()||!gH){gH=$("track").offsetHeight||innerHeight*3.5;gL=innerWidth<900?Math.max(1,$("pin").offsetHeight-$("hero").offsetHeight):Math.round(innerHeight*.7)}return[0,gH,gH+gL]};
-const step=()=>{const E=geo()[2],H=gH,y=inn()?E+scrollY:scrollY,aim=y/H;cur+=(aim-cur)*(still?1:.16);if(Math.abs(aim-cur)<.0004)cur=aim;
+let gH=0,gL=0,tw=null;const inn=()=>document.body.classList.contains("opn"),geo=()=>{if(!inn()||!gH){gH=$("track").offsetHeight||innerHeight*3.5;gL=innerWidth<900?Math.max(1,$("pin").offsetHeight-$("hero").offsetHeight):Math.round(innerHeight*.7)}return[0,gH,gH+gL]};
+const step=()=>{const E=geo()[2],H=gH,y=inn()?E+scrollY:scrollY,aim=y/H;if(tw){const q=Math.min(1,(performance.now()-tw.t)/tw.ms);cur=tw.a+(aim-tw.a)*(1-Math.cos(Math.PI*q))/2;if(q>=1)tw=null}else cur+=(aim-cur)*(still?1:.16);if(Math.abs(aim-cur)<.0004)cur=aim;
  const e=cl(cur/.98),wv=1,x0=cl((cur-1)*H/gL),x=x0>.9995?1:x0,k=x*x*(3-2*x);
  $("ask").style.opacity=cl(1-e/.13);$("nxt").style.opacity=e>=1&&x<.05?1:0;
  if(x<1&&ready&&(e+wv!=last||lw!=innerWidth*1e4+innerHeight)){weave=wv;draw(e);last=e+wv;lw=innerWidth*1e4+innerHeight}
  if(cov.classList.contains("nogl")){const f=$("flat"),q=8+92*e;f.children[0].style.clipPath=`inset(0 0 ${100-q}% 0)`;f.children[1].style.cssText=`top:calc(${q}% - 32px);opacity:${cl((1-e)*12)}`;f.children[2].style.opacity=cl((q-62)/14);f.style.transform=`scale(${1+k*1.6})`}
  cov.style.visibility=x>=1?"hidden":"visible";cov.style.opacity=1-cl((x-.25)/.75);cv.style.transform=`scale(${1+k*2.2})`;ph.style.transform=x<1?`scale(${1.16-.16*k})`:"";
- if(cur!=aim)requestAnimationFrame(step);else run=false};
+ if(cur!=aim||tw)requestAnimationFrame(step);else run=false};
 const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
 im.onload=()=>{$("cl").remove();try{gl&&setup(im)}catch(e){console.error(e);ready=false}if(!ready){cov.classList.add("nogl");cv.hidden=true;$("flat").children[2].innerText=W.a+"\nvə\n"+W.b}last=-1;kick()};im.onerror=()=>$("cl").remove();im.src="rug.jpg";
 addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);kick();
@@ -440,27 +440,36 @@ addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);k
 // sürətlə növbəti dayanacağa çatır: çəkişin sürəti yox, yalnız harada olmaq vacibdir. Dəvətnamə açılandan sonra
 // xalça səhifədən çıxır, ona görə aşağıdan nə qədər tez çəkilsə də səhifə şəkildə dayanır, xalçaya yalnız yeni çəkişlə qayıdılır
 const enter=y=>{if(inn())return;const E=geo()[2],h=document.documentElement,z=y??Math.max(0,scrollY-E);h.style.overflowAnchor="none";document.body.classList.add("opn");scrollTo(0,z);kick();requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.overflowAnchor=""))};
-const leave=()=>{document.documentElement.style.overflowAnchor="none";document.body.classList.remove("opn");scrollTo(0,geo()[2]);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.style.overflowAnchor=""))};
-{let ly=scrollY,dir=1,held=false,tm=0,an=0,T=null,lw=0,burst=false,top=true,mv=0;
+const leave=()=>{tw=null;document.documentElement.style.overflowAnchor="none";document.body.classList.remove("opn");scrollTo(0,geo()[2]);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.style.overflowAnchor=""))};
+{let cap=false,wy=null,up=0,low=0,same=0,wm=0,wd=0,bt=0,ly=scrollY,dir=1,goal=null,chain=false,held=false,tm=0,an=0,T=null,lw=0,burst=false,top=true,mv=0;
  const shut=()=>document.body.classList.contains("shut"),next=(y,d)=>{const S=geo();return d>0?S.find(v=>v>y+2):[...S].reverse().find(v=>v<y-2)};
  const stop=()=>{cancelAnimationFrame(an);an=0};
+ // son keçid: səhifə dərhal sərbəst olur, xalça isə onun üstündə əriyib gedir. Yeni çəkiş animasiyanın bitməsini gözləmir
+ const open=()=>{stop();clearTimeout(tm);chain=false;const E=geo()[2],left=cl((E-scrollY)/gL);enter(0);ly=scrollY;if(!still&&left>.02)tw={a:Math.min(cur,E/gH),t:performance.now(),ms:300+500*left};kick()};
  const arrive=()=>{if(!inn()&&scrollY>=geo()[2]-2){enter();ly=scrollY}};
- const glide=(to,quick)=>{stop();clearTimeout(tm);if(to==null)return;const y0=scrollY,d=to-y0,S=geo();if(Math.abs(d)<2)return arrive();if(still){scrollTo(0,to);arrive();return}
-  const a=Math.min(y0,to),b=Math.max(y0,to),part=(p,q,ms)=>Math.max(0,Math.min(b,q)-Math.max(a,p))/(q-p)*ms,ms=Math.max(420,280+part(0,S[1],2100)+part(S[1],S[2],850))*(quick?.6:1);
-  let t0=0,want=y0;const go=t=>{t0=t0||t;if(Math.abs(scrollY-want)>4){an=0;later();return}const k=Math.min(1,(t-t0)/ms),q=(1-Math.cos(Math.PI*k**.82))/2;want=Math.round(y0+d*q);scrollTo(0,want);if(k<1)an=requestAnimationFrame(go);else{an=0;arrive()}};an=requestAnimationFrame(go)};
+ const glide=(to,quick)=>{stop();clearTimeout(tm);chain=false;if(to==null)return;const S=geo(),y0=scrollY;if(to>=S[2]-2){if(y0>=S[1]-2)return open();to=S[1];chain=true}goal=to;const d=to-y0;if(Math.abs(d)<2)return arrive();if(still){scrollTo(0,to);arrive();return}
+  const a=Math.min(y0,to),b=Math.max(y0,to),part=(p,q,ms)=>Math.max(0,Math.min(b,q)-Math.max(a,p))/(q-p)*ms,ms=Math.max(420,280+part(0,S[1],1600)+part(S[1],S[2],700))*(quick?.6:1);
+  let t0=0,want=y0;const go=t=>{t0=t0||t;if(Math.abs(scrollY-want)>4){an=0;later();return}const k=Math.min(1,(t-t0)/ms),q=(1-Math.cos(Math.PI*k**.82))/2;want=Math.round(y0+d*q);scrollTo(0,want);if(k<1)an=requestAnimationFrame(go);else{an=0;chain?open():arrive()}};an=requestAnimationFrame(go)};
  const settle=()=>{if(held||an||T||shut()||inn())return;const y=scrollY,S=geo();if(y>=S[2]-2)return arrive();if(!S.some(q=>Math.abs(q-y)<=2))glide(next(y,dir))};
  const later=()=>{clearTimeout(tm);tm=setTimeout(settle,110)};
  addEventListener("scroll",()=>{const y=scrollY;if(y!=ly&&!an&&!T)dir=y>ly?1:-1;ly=y;mv=performance.now();if(!an)later()},{passive:true});
  // barmağın arxasınca gedir, amma məhdud sürətlə: ani çəkiş sıçrayış yaratmır
  const follow=t=>{const k=T;if(!k||!k.on)return;const dt=Math.min(40,k.t?t-k.t:16);k.t=t;const m=innerHeight*.0022*dt,v=(k.to-k.p)*Math.min(1,dt/60);k.p+=Math.max(-m,Math.min(m,v));scrollTo(0,k.p);requestAnimationFrame(follow)};
- addEventListener("touchstart",e=>{held=true;const was=an;stop();T=null;if(shut()||e.touches.length>1||(inn()&&(scrollY>2||performance.now()-mv<260)))return;const y=e.touches[0].clientY;T={y0:y,ly:y,d:0,act:false,quick:!!was}},{passive:true});
+ addEventListener("touchstart",e=>{held=true;const was=an,fw=an&&goal==geo()[1]&&dir>0;stop();T=null;if(shut()||e.touches.length>1||(inn()&&(scrollY>2||performance.now()-mv<260)))return;const y=e.touches[0].clientY;T={y0:y,ly:y,d:0,act:false,quick:!!was,fw}},{passive:true});
  addEventListener("touchmove",e=>{if(!T||e.touches.length>1){T=null;return}const y=e.touches[0].clientY,dy=T.y0-y;
-  if(!T.act){if(!dy)return;if(dy>0?inn():!inn()&&scrollY<=2){T=null;return}if(!e.cancelable){T=null;return}if(inn())leave();T.act=true;T.s0=scrollY;const S=geo();T.lo=next(T.s0,-1)??0;T.hi=next(T.s0,1)??S[2];T.g=T.s0<S[1]-2||(T.s0<S[1]+2&&dy<0)?1.7:1}
+  if(!T.act){if(!dy||(inn()&&dy<0&&dy>-6))return;if(dy>0?inn():!inn()&&scrollY<=2){T=null;return}if(!e.cancelable){T=null;return}if(inn())leave();T.act=true;T.s0=scrollY;const S=geo();T.lo=next(T.s0,-1)??0;T.fw=T.fw&&dy>0;T.hi=T.fw?S[2]:next(T.s0,1)??S[2];T.g=T.s0<S[1]-2||(T.s0<S[1]+2&&dy<0)?1.7:1}
   e.preventDefault();if(Math.abs(y-T.ly)>1){T.d=y<T.ly?1:-1;T.ly=y}T.to=Math.max(T.lo,Math.min(T.hi,T.s0+dy*T.g));if(!T.on){T.on=true;T.p=T.s0;T.t=0;requestAnimationFrame(follow)}},{passive:false});
- for(const n of["touchend","touchcancel"])addEventListener(n,e=>{held=e.touches.length>0;if(held)return;const k=T;T=null;if(k&&k.act){dir=k.d||dir;const y=scrollY,S=geo();if(S.some(q=>Math.abs(q-y)<=2)&&Math.abs(y-k.s0)>2)return arrive();glide(next(y,dir),k.quick);return}later()},{passive:true});
- addEventListener("wheel",e=>{if(e.ctrlKey||shut()||!e.deltaY)return;const t=e.timeStamp,cont=t-lw<220||!!an,d=e.deltaY>0?1:-1;lw=t;if(!cont){burst=false;top=scrollY<=2}else if(an&&d==dir)burst=true;
-  if(burst){e.preventDefault();return}if(inn()){if(d>0||scrollY>2||!top)return;e.preventDefault();burst=true;dir=-1;leave();glide(next(scrollY,-1));return}
-  if(d<0&&scrollY<=2)return;e.preventDefault();burst=true;dir=d;glide(next(scrollY,d))},{passive:false});
+ for(const n of["touchend","touchcancel"])addEventListener(n,e=>{held=e.touches.length>0;if(held)return;const k=T;T=null;if(k&&k.act){dir=k.d||dir;const y=scrollY,S=geo();if(S.some(q=>Math.abs(q-y)<=2)&&Math.abs(y-k.s0)>2)return arrive();glide(k.fw&&dir>0?S[2]:next(y,dir),k.quick);return}later()},{passive:true});
+ // Chrome çarxı ilk tutduğu elementə bağlayır və siçan tərpənənə qədər buraxmır. Xalçadan sonra həmin hərəkətin davamını özümüz sürüşdürürük
+ const roll=()=>{if(wy==null)return;const y=scrollY,d=wy-y;if(!inn()||Math.abs(d)<1){wy=null;return}scrollTo(0,y+(Math.abs(d)<3?Math.sign(d)*Math.ceil(Math.abs(d)):d*.32));requestAnimationFrame(roll)};
+ const push=e=>{const go=wy==null,h=document.documentElement.scrollHeight-innerHeight;wy=Math.max(0,Math.min(h,(wy??scrollY)+e.deltaY*(e.deltaMode==1?36:e.deltaMode==2?innerHeight:1)));if(go)requestAnimationFrame(roll)};
+ addEventListener("wheel",e=>{if(e.ctrlKey||shut()||!e.deltaY)return;const t=e.timeStamp,cont=t-lw<220||!!an,d=e.deltaY>0?1:-1,m=Math.abs(e.deltaY);
+  if(t-lw>700)cap=false;
+  // ətalət getdikcə zəifləyir. Güclənən və ya siçan təkəri kimi sabit gələn hərəkət yeni çəkişdir, onu saxlamırıq
+  if(t-lw>=220||d!=wd){low=m;same=up=0}if(t-bt<300)low=m;up=m>low*1.6+8?up+1:0;const fresh=burst&&d==wd&&t-bt>300&&(up>1||(m>=80&&(same=m==wm?same+1:0)>=3));low=fresh?m:Math.min(low,m);if(fresh)up=0;wm=m;wd=d;lw=t;
+  if(fresh){same=0;if(inn())burst=false;else if(an){if(d>0&&goal==geo()[1])chain=true}else{e.preventDefault();bt=t;dir=d;glide(next(scrollY,d));return}}if(!cont&&!fresh){burst=false;top=scrollY<=2}else if(an&&d==dir)burst=true;
+  if(burst){e.preventDefault();return}if(inn()){if(d>0||scrollY>2||!top){if(cap&&e.cancelable){e.preventDefault();push(e)}return}e.preventDefault();cap=burst=true;wy=null;bt=t;dir=-1;leave();glide(next(scrollY,-1));return}
+  if(d<0&&scrollY<=2)return;e.preventDefault();cap=burst=true;bt=t;dir=d;glide(next(scrollY,d))},{passive:false});
  addEventListener("keydown",e=>{const d={ArrowDown:1,PageDown:1," ":1,ArrowUp:-1,PageUp:-1}[e.key];if(!d||shut()||e.target.closest("input,textarea,button,a,audio"))return;if(inn()){if(d>0||scrollY>2)return;e.preventDefault();dir=-1;leave();glide(next(scrollY,-1));return}
   if(d<0&&scrollY<=2)return;e.preventDefault();dir=d;if(!an)glide(next(scrollY,d))})}
 // səhifə yenilənəndə qonaq olduğu yerdə qalır
@@ -484,7 +493,7 @@ $("f").onsubmit=async e=>{e.preventDefault();if(vs=="ask")return;if(take)await t
 // hekayə və test (nümunə mətnlər)
 const STORY={sample:true,items:[["2023","İlk görüş","Bir dostun ad günündə tanış olduq və bütün axşam danışdıq."],["2025","Elçilik","Ailələr bir süfrəyə yığıldı, çay şirin süzüldü."],["2026","Nişan","Üzüklər taxıldı və toy gününü seçdik."]]};
 const QUIZ={sample:true,items:[["İlk addımı kim atdı?",["Nicat","Mahizər","İkisi də gözlədi"],0],["İlk görüşdə nə içdilər?",["Çay","Qəhvə","Limonad"],0],["Kim daha çox gecikir?",["Nicat","Mahizər","Heç kim"],1],["Birlikdə ən çox nə edirlər?",["Səyahət","Film baxmaq","Yemək bişirmək"],1],["Toyda birinci kim oynayacaq?",["Nicat","Mahizər","Siz"],2]]};
-$("hs").hidden=!STORY.sample;$("qs").hidden=!QUIZ.sample;
+$("hs").hidden=!STORY.sample;
 for(const[y,t,p,img]of STORY.items){const li=document.createElement("li"),b=document.createElement("b"),d=document.createElement("div"),h3=document.createElement("h3"),q=document.createElement("p");b.textContent=y;h3.textContent=t;q.textContent=p;d.append(h3,q);if(img){const m=document.createElement("img");m.src=img;m.alt=t;m.loading="lazy";li.append(m)}li.append(b,d);$("hl").append(li)}
 if(W.api)$("his").hidden=!!STORY.sample
 let qi=0,qn=0;const ask=()=>{const z=$("qz"),Q=QUIZ.items;z.textContent="";const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;z.append(e);return e};
@@ -498,7 +507,7 @@ let SG=[],djKey="";const me=box.get("me")||Math.random().toString(36).slice(2,10
 const lk=box.get("lk")||{},busy={},mark1=(id,v)=>{lk[id]=v;box.set("lk",lk)};
 const vote=async id=>{busy[id]=(busy[id]||0)+1;try{await call({action:"like",id,me,on:lk[id]?1:0})}finally{busy[id]--}};
 const merge=L=>{for(const g of L){const w=lk[g.id];if(w==null||!!w==g.mine)continue;g.mine=!!w;g.likes=Math.max(0,g.likes+(w?1:-1));if(W.api&&!busy[g.id])vote(g.id).catch(()=>{})}return L};
-if(!W.api){SG=[["Vağzalı",7],["Uzundərə",5],["Yallı",3]].map(([title,likes],i)=>({id:"n"+i,v:"",title,by:"Nümunə qonaq",likes,mine:false,played:0}));merge(SG);$("ss").hidden=false}
+if(!W.api){SG=[["Vağzalı",7],["Uzundərə",5],["Yallı",3]].map(([title,likes],i)=>({id:"n"+i,v:"",title,by:"Nümunə qonaq",likes,mine:false,played:0}));merge(SG);}
 const ytId=t=>(t.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)||[])[1];
 const NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>',HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5C5 15.6 2.5 12 2.5 8.4 2.5 5.6 4.700 3.500 7.300 3.500c1.900 0 3.600 1 4.700 2.700 1.100-1.700 2.800-2.700 4.700-2.700 2.600 0 4.800 2.100 4.800 4.900 0 3.600-2.500 7.200-9.500 12.100z"/></svg>';
 const yt=g=>g.v?"https://www.youtube.com/watch?v="+g.v:"https://www.youtube.com/results?search_query="+encodeURIComponent(g.title);
