@@ -170,7 +170,7 @@ section{padding:76px 26px}
 <form id="f" novalidate><h2>Xoş sözünüzü yazın</h2><p class="l">Yazdıqlarınız birbaşa bəylə gəlinə çatır, yalnız onlar oxuyur.</p>
 <label class="f" for="who">Adınız və soyadınız<input id="who" maxlength="80" autocomplete="name"></label>
 <label class="f" for="wish">Xoş sözləriniz<textarea id="wish" maxlength="1000"></textarea></label>
-<div id="vo" data-x="voice" data-s="idle"><p><b>Səsli təbrik</b><br><span id="vs" role="status">İstəsəniz, 30 saniyəlik səs də yazın.</span></p>
+<div id="vo" data-x="voice" data-s="idle"><p><b>Səsli təbrik</b><br><span id="vs" role="status">İstəsəniz, 30 saniyəlik səs də göndərə bilərsiniz.</span></p>
 <div class="vw"><button type="button" id="vp" aria-label="Dinlə"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><i class="dot"></i><canvas id="vc" aria-hidden="true"></canvas><span id="vn">0:00</span></div>
 <div class="va"><button type="button" id="rec">Səs yaz</button><button type="button" id="vx" class="ln" hidden></button></div></div>
 <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -563,7 +563,7 @@ const wave=(pk,done)=>{const c=$("vc"),d=Math.min(2,devicePixelRatio||1),w=c.cli
 const vset=(s,t)=>{vs=s;$("vo").dataset.s=s;$("rec").disabled=s=="ask";$("rec").textContent=s=="rec"?"Bitir":s=="ask"?"Mikrofon açılır":s=="ready"?"Yenidən yaz":"Səs yaz";
  const x=s=="rec"?"Ləğv et":s=="ready"?"Sil":s=="idle"&&old?"Geri qaytar":"";$("vx").hidden=!x;$("vx").textContent=x;$("vs").textContent=t;
  if(s=="ready"){$("vn").textContent=mmss(voice.sec);wave(voice.pk,0)}};
-const READY="Səsiniz hazırdır, \"Göndər\" basanda təbriklə birgə gedəcək.",IDLE="İstəsəniz, 30 saniyəlik səs də yazın.";
+const READY="Səsiniz hazırdır, \"Göndər\" basanda təbriklə birgə gedəcək.",IDLE="İstəsəniz, 30 saniyəlik səs də göndərə bilərsiniz.";
 const back=t=>{if(old){voice=old;old=null;vset("ready",t||READY)}else vset("idle",t||IDLE);if(bgm&&!voice){bgm=false;music(true)}};
 va.ontimeupdate=()=>{if(vs=="ready"&&!va.paused){$("vn").textContent=mmss(va.currentTime);wave(voice.pk,va.currentTime/voice.sec)}};
 va.onplay=va.onpause=va.onended=e=>{const on=e.type=="play";$("vp").classList.toggle("on",on);$("vp").setAttribute("aria-label",on?"Dayandır":"Dinlə");if(e.type=="ended"){va.currentTime=0;if(vs=="ready"){$("vn").textContent=mmss(voice.sec);wave(voice.pk,0)}}};
