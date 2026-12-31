@@ -96,7 +96,7 @@ section{padding:76px 26px}
 <style>
 #cnt{padding:0;position:relative;background:var(--deep)}
 #cnt img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:46% 50%}
-#cnt .sh{position:absolute;inset:0;background:linear-gradient(var(--wine),transparent 22%)}
+#cnt .sh{pointer-events:none;position:absolute;inset:0;background:linear-gradient(var(--wine),transparent 22%)}
 #cd{padding:34px 20px 60px;text-align:center}
 #cd .big{font-size:clamp(108px,33vw,168px);line-height:.86;color:var(--silk);justify-content:center}
 #cdt{color:var(--brass);margin-bottom:22px}#again{margin:30px auto 0}
@@ -305,6 +305,12 @@ $("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=
 // fırlanan rəqəmlər
 const strip="<u><s>"+[..."0123456789"].map(n=>`<i>${n}</i>`).join("")+"</s></u>";
 const roll=(e,v)=>{if(e.children.length!=v.length)e.innerHTML=strip.repeat(v.length);[...v].forEach((c,i)=>e.children[i].firstChild.style.transform=`translateY(${-c*10}%)`)};
+// bu cihazda nə edilib: üç yerdə saxlanır ki, brauzer birini silsə, digəri qalsın
+const box=(()=>{const d={},rd=f=>{try{const o=JSON.parse(f());for(const k in o)if(!(k in d))d[k]=o[k]}catch(e){}};
+ rd(()=>localStorage.getItem("toy"));rd(()=>decodeURIComponent(document.cookie.match(/(?:^|; )toy=([^;]*)/)[1]));rd(()=>window.name.startsWith("toy:")?window.name.slice(4):"");
+ if(!d.me)try{d.me=localStorage.getItem("me")||undefined}catch(e){}
+ const wr=()=>{const j=JSON.stringify(d);try{localStorage.setItem("toy",j)}catch(e){}try{window.name="toy:"+j}catch(e){}try{const s=JSON.stringify({...d,sent:Object.fromEntries(Object.entries(d.sent||{}).slice(-3).map(([k,v])=>[k,{...v,w:v.w.slice(0,120)}]))});document.cookie="toy="+encodeURIComponent(s)+";max-age=31536000;path=/;SameSite=Lax"+(location.protocol=="https:"?";Secure":"")}catch(e){}};
+ return{get:k=>d[k],set:(k,v)=>{d[k]=v;wr()}}})();
 let off=0,mode="";const now=()=>Date.now()+off,END=+T+W.hours*36e5,bday=t=>Math.floor((t+144e5)/864e5);
 let AL=W.api?"":"https://photos.app.goo.gl/hWDDY4vue1a3YA9P7";
 // toy başlayandan sonra mahnılar və şəkillər ən əvvəldədir
@@ -413,12 +419,15 @@ addEventListener("click",e=>{if(!ac&&!e.target.closest("#mus,#yaz,#book,a"))musi
 
 // cavab və xoş sözlər
 const call=async o=>{const r=await fetch(W.api,{method:"POST",body:new URLSearchParams(o)});const j=await r.json();if(!j.ok)throw Error(j.error||"x");return j};
+// göndərilibsə, səhifə yenilənəndə də təşəkkür qalır (hər adlı link üçün ayrıca)
+const thanks=d=>{$("okh").textContent="Təşəkkür edirik";$("okw").textContent=d.w;$("okw").hidden=!d.w;$("okn").textContent=W.api?(d.w?"Sözləriniz":"Səsli təbrikiniz")+" bəylə gəlinə çatdı.":"Bu nümunə versiyadır, sözləriniz hələ heç yerə yazılmadı.";$("f").hidden=true;$("ok").hidden=false};
+{const d=(box.get("sent")||{})[guest||""];if(d)thanks(d)}
 $("f").onsubmit=async e=>{e.preventDefault();const name=$("who").value.trim(),wish=$("wish").value.trim();$("err").textContent="";
  if(!name){$("err").textContent="Adınızı yazın ki, sözlərin kimdən gəldiyi bilinsin.";$("who").focus();return}
  if(!wish&&!voice){$("err").textContent="Bir neçə xoş söz yazın və ya səsinizi yazın.";$("wish").focus();return}
  $("send").disabled=true;$("send").textContent="Göndərilir";
  try{if(W.api&&!$("hp").value)await call({action:"add",name,wish,answer:"Təbrik",count:0,voice:voice?await b64(voice):"",mime:voice?voice.type:""});
-  $("okh").textContent="Təşəkkür edirik";$("okw").textContent=wish;$("okn").textContent=W.api?"Sözləriniz bəylə gəlinə çatdı.":"Bu nümunə versiyadır, sözləriniz hələ heç yerə yazılmadı.";$("f").hidden=true;$("ok").hidden=false;$("ok").focus({preventScroll:true});$("yaz").scrollIntoView({behavior:still?"auto":"smooth"})}
+  const d={w:wish,v:!!voice};box.set("sent",{...box.get("sent"),[guest||""]:d});thanks(d);$("ok").focus({preventScroll:true});$("yaz").scrollIntoView({behavior:still?"auto":"smooth"})}
  catch(x){$("err").textContent="Göndərmək alınmadı. İnterneti yoxlayıb yenidən cəhd edin, yazdıqlarınız itməyib."}
  $("send").disabled=false;$("send").textContent="Göndər"};
 
@@ -434,8 +443,12 @@ let qi=0,qn=0;const ask=()=>{const z=$("qz"),Q=QUIZ.items;z.textContent="";const
  const[t,o,k]=Q[qi];mk("p","s",t);const v=mk("div","v");o.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>{[...v.children].forEach((c,j)=>{c.disabled=true;if(j==k)c.className="y"});if(i==k)qn++;else b.className="n";setTimeout(()=>{qi++;ask()},1100)};v.append(b)})};ask();
 
 // mahnı siyahısı: link, bəyənmə, DJ
-let SG=[],djKey="",me="";try{me=localStorage.getItem("me")||"";if(!me){me=Math.random().toString(36).slice(2,10);localStorage.setItem("me",me)}}catch(e){me=Math.random().toString(36).slice(2,10)}
-if(!W.api){SG=[["Vağzalı",7],["Uzundərə",5],["Yallı",3]].map(([title,likes],i)=>({id:"n"+i,v:"",title,by:"Nümunə qonaq",likes,mine:false,played:0}));$("ss").hidden=false}
+let SG=[],djKey="";const me=box.get("me")||Math.random().toString(36).slice(2,10).padEnd(8,"0");box.set("me",me);
+// bəyənmələr cihazda da yadda qalır: səhifə yenilənsə belə ikinci dəfə bəyənmək olmur
+const lk=box.get("lk")||{},busy={},mark1=(id,v)=>{lk[id]=v;box.set("lk",lk)};
+const vote=async id=>{busy[id]=(busy[id]||0)+1;try{await call({action:"like",id,me,on:lk[id]?1:0})}finally{busy[id]--}};
+const merge=L=>{for(const g of L){const w=lk[g.id];if(w==null||!!w==g.mine)continue;g.mine=!!w;g.likes=Math.max(0,g.likes+(w?1:-1));if(W.api&&!busy[g.id])vote(g.id).catch(()=>{})}return L};
+if(!W.api){SG=[["Vağzalı",7],["Uzundərə",5],["Yallı",3]].map(([title,likes],i)=>({id:"n"+i,v:"",title,by:"Nümunə qonaq",likes,mine:false,played:0}));merge(SG);$("ss").hidden=false}
 const ytId=t=>(t.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)||[])[1];
 const NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>',HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5C5 15.6 2.5 12 2.5 8.4 2.5 5.6 4.700 3.500 7.300 3.500c1.900 0 3.600 1 4.700 2.700 1.100-1.700 2.800-2.700 4.700-2.700 2.600 0 4.800 2.100 4.800 4.900 0 3.600-2.500 7.200-9.500 12.100z"/></svg>';
 const row=(g,act)=>{const li=document.createElement("li"),t=document.createElement("div"),d=document.createElement("div"),b=document.createElement("b"),m=document.createElement("small");t.className="th";t.innerHTML=NOTE;if(/^[\w-]{11}$/.test(g.v)){const i=new Image;i.onload=()=>{t.style.backgroundImage=`url(${i.src})`;t.textContent=""};i.src=`https://i.ytimg.com/vi/${g.v}/mqdefault.jpg`}
@@ -444,15 +457,15 @@ const songs=()=>{const by=(a,b)=>b.likes-a.likes||(a.id<b.id?-1:1),wait=SG.filte
  $("sg").textContent="";for(const g of wait){const b=document.createElement("button");b.className="lk";b.innerHTML=HEART;b.append(g.likes);b.setAttribute("aria-pressed",!!g.mine);b.setAttribute("aria-label",`${g.title}: bəyən, ${g.likes} bəyənmə`);b.onclick=()=>like(g);$("sg").append(row(g,b))}for(const g of old.slice(0,5))$("sg").append(row(g));
  if(!$("db").hidden){$("dl").textContent=$("dp").textContent="";for(const g of wait){const a=document.createElement("a");a.className="btn";a.textContent="Qoş";a.href=g.v?"https://www.youtube.com/watch?v="+g.v:"https://www.youtube.com/results?search_query="+encodeURIComponent(g.title);a.target="_blank";a.rel="noopener";a.onclick=()=>setTimeout(()=>played(g,true),0);const li=row(g,a);li.querySelector("small").textContent=g.likes+" bəyənmə"+(g.by?", "+g.by:"");$("dl").append(li)}
   for(const g of old){const u=document.createElement("button");u.className="lk";u.textContent="Geri qaytar";u.onclick=()=>played(g,false);$("dp").append(row(g,u))}$("dn").hidden=!!wait.length;$("dh").hidden=!old.length}};
-const load=async()=>{if(!W.api)return songs();try{SG=(await call({action:"songs",me})).songs;songs()}catch(e){if(!SG.length)$("sm").textContent="Siyahı açılmadı, bir azdan yenidən yoxlanacaq."}};
-const like=async g=>{g.mine=!g.mine;g.likes+=g.mine?1:-1;songs();if(W.api)try{await call({action:"like",id:g.id,me,on:g.mine?1:0})}catch(e){g.mine=!g.mine;g.likes+=g.mine?1:-1;songs();$("sm").textContent="Bəyənmə getmədi, yenidən toxunun."}};
+const load=async()=>{if(!W.api)return songs();try{SG=merge((await call({action:"songs",me})).songs);songs()}catch(e){if(!SG.length)$("sm").textContent="Siyahı açılmadı, bir azdan yenidən yoxlanacaq."}};
+const like=async g=>{g.mine=!g.mine;g.likes+=g.mine?1:-1;mark1(g.id,g.mine?1:0);songs();if(W.api)vote(g.id).catch(()=>{})}; // getməsə, növbəti yükləmədə özü yenidən göndərilir
 const played=async(g,on)=>{const was=g.played;g.played=on?Date.now():0;songs();if(W.api)try{await call({action:"played",id:g.id,on:on?1:0,key:djKey})}catch(e){g.played=was;songs();$("de").textContent="";alertDj()}};
 const alertDj=()=>{$("dn").hidden=false;$("dn").textContent="Dəyişiklik yazılmadı. İnterneti yoxlayıb yenidən basın."};
 $("sf").onsubmit=async e=>{e.preventDefault();const v=ytId($("su").value),say=t=>$("sm").textContent=t;if(!v)return say("Bu, YouTube linkinə oxşamır. YouTube-da Paylaş düyməsindən linki kopyalayın.");
  const had=SG.find(g=>g.v==v);if(had){say(had.played?"Bu mahnı artıq çalınıb.":"Bu mahnı siyahıda var, səsiniz ona əlavə olundu.");if(!had.played&&!had.mine)like(had);$("su").value="";return}
  let title=$("sn").value.trim();if(!title){say("Mahnı tapılır");try{const c=new AbortController;setTimeout(()=>c.abort(),5000);title=(await(await fetch("https://noembed.com/embed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+v),{signal:c.signal})).json()).title||""}catch(x){}}
  if(!title){$("sn").hidden=false;$("sn").focus();return say("Mahnının adını yazıb yenidən Əlavə et basın.")}
- const by=$("who").value.trim();try{if(W.api){await call({action:"song",v,title,by,me});await load()}else{SG.push({id:"u"+Date.now(),v,title,by,likes:1,mine:true,played:0});songs()}say("Mahnı siyahıya düşdü.");$("su").value=$("sn").value="";$("sn").hidden=true}catch(x){say("Əlavə olunmadı. İnterneti yoxlayıb yenidən basın.")}};
+ const by=$("who").value.trim();try{if(W.api){await call({action:"song",v,title,by,me});await load();const n=SG.find(g=>g.v==v);if(n&&n.mine)mark1(n.id,1)}else{SG.push({id:"u"+Date.now(),v,title,by,likes:1,mine:true,played:0});songs()}say("Mahnı siyahıya düşdü.");$("su").value=$("sn").value="";$("sn").hidden=true}catch(x){say("Əlavə olunmadı. İnterneti yoxlayıb yenidən basın.")}};
 let sv=false;new IntersectionObserver(e=>{const w=sv;sv=e[0].isIntersecting;if(sv&&!w)load()}).observe($("djs"));setInterval(()=>{if(!document.hidden&&(sv||!$("dj").hidden))load()},20000);songs();
 $("df").onsubmit=async e=>{e.preventDefault();$("de").textContent="Açılır";try{if(W.api){djKey=$("dk").value.trim();await call({action:"djkey",key:djKey});await load()}$("df").hidden=true;$("db").hidden=false;songs()}catch(x){$("de").textContent=x.message=="key"?"Açar söz düz gəlmir. Yenidən yazın.":"Siyahı açılmadı. Bir az sonra yenidən cəhd edin."}};
 
