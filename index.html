@@ -66,20 +66,12 @@ section{padding:76px 26px}
 #nm h1 i{display:block;font-size:26px;font-weight:500;line-height:1.35}
 #hero .dt{position:absolute;z-index:1;inset:auto 0 26px;text-align:center;color:var(--silk);font:500 30px/1.2 var(--serif);font-feature-settings:"lnum"}
 #mus{position:fixed;right:14px;bottom:14px;z-index:7;width:46px;height:46px;padding:12px;border:0;border-radius:50%;background:rgba(28,6,9,.78);color:var(--silk);cursor:pointer}
-#ytb{position:fixed;z-index:7;left:50%;bottom:max(18px,env(safe-area-inset-bottom));margin-left:-100px;width:200px;height:200px;background:#120506;box-shadow:0 0 0 1px #b98d5c,0 12px 34px rgba(0,0,0,.5);visibility:hidden}
-#ytb iframe,#ytb>div{display:block;width:200px;height:200px;border:0}
-.yt #ytb{visibility:visible}#ytb.dk{position:absolute;bottom:auto;margin:0;z-index:1}
-#yts{display:none;width:200px;height:200px;margin:34px auto 0}.yt #yts{display:block}
-.yt #ask{inset:14% 0 200px}
-@media(min-width:900px){.yt #ask{inset:26% 0 0}#ytb:not(.dk){left:auto;right:74px;margin:0}}
-@media(max-height:560px){.yt #ask{inset:0 220px 0 0}#ytb:not(.dk){left:auto;right:74px;margin:0}}
 #mus svg{display:block;width:100%}#mus[aria-pressed=true] .off{display:none}
 @media(min-width:900px){
  #page{display:grid;grid-template-columns:min(56.2vh,48vw) minmax(0,1fr)}
  #pin{height:auto}#hero{height:100vh}main{padding-top:70vh}
 }
 </style>
-<div id="ytb"><div id="ytp"></div></div>
 <div id="page">
 <div id="pin"><header id="hero"><div class="ph" role="img" aria-label="Qürub vaxtı daş tağın altından əl-ələ keçən bəy və gəlin, milli geyimdə"></div><canvas id="mote" aria-hidden="true"></canvas>
 <div id="nm"><h1><span data-n="a">Nicat</span><i>və</i><span data-n="b">Mahizər</span></h1></div><p class="dt" data-f="long"></p></header></div>
@@ -98,7 +90,7 @@ section{padding:76px 26px}
 <h2 id="hi">Xoş gəlmisiniz</h2>
 <p class="t" id="wt">Həyatımızın ən xoşbəxt gününü sizinlə bölüşmək istəyirik. Süfrəmizin bərəkəti, məclisimizin yaraşığı olun.</p>
 <div id="day"><span data-f="wd"></span><b data-f="d"></b><span data-f="t"></span></div>
-<p class="m" data-f="my"></p><div id="yts"></div>
+<p class="m" data-f="my"></p>
 </div></section>
 
 <style>
@@ -330,7 +322,7 @@ const setMode=m=>{mode=m;document.body.dataset.mode=m;const wed=m=="live"||m=="a
  $("row").hidden=wed;$("oH").parentNode.hidden=m=="day";$("again").hidden=m!="live";$("album").hidden=!AL;$("gp").href=AL||"#";$("ah").textContent=m=="pre"?"Toy albomu":"Toydan şəkilləriniz";$("ap").textContent=m=="pre"?"Toyda çəkdiyiniz şəkil və videolar bu ümumi albomda toplanacaq. İndidən qoşula bilərsiniz.":"Çəkdiyiniz şəkil və videoları ümumi albomda paylaşın, başqalarının çəkdiklərinə də baxın.";$("djs").hidden=m=="after";$("wx").hidden=wed||!$("wx").dataset.ok;
  if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. Xoş sözlərinizi aşağıda yaza bilərsiniz."}else{$("hi").textContent=hiT;$("wt").textContent=wtT}};
 const tick=()=>{const n=now(),d=T-n,s=Math.max(0,Math.ceil(d/1e3)),p=n=>String(n).padStart(2,"0"),m=d>0?(bday(n)==bday(+T)?"day":"pre"):n<END?"live":"after";
- if(m!=mode){const was=mode;setMode(m);dock();if(m=="live"&&(was=="day"||was=="pre")){party();if(!$("wish").value&&!$("su").value&&scrollY>$("track").offsetHeight)jump()}}
+ if(m!=mode){const was=mode;setMode(m);if(m=="live"&&(was=="day"||was=="pre")){party();if(!$("wish").value&&!$("su").value&&scrollY>$("track").offsetHeight)jump()}}
  roll($("oD"),String(m=="after"?Math.max(1,bday(n)-bday(+T)):m=="live"?Math.floor(-d/6e4)+1:m=="day"?s/3600|0:s/86400|0));roll($("oH"),p((s/3600|0)%24));roll($("oM"),p((s/60|0)%60));roll($("oS"),p(s%60))};
 const hiT=$("hi").textContent,wtT=$("wt").textContent;
 
@@ -352,24 +344,11 @@ const CH=[[45,52,57,60],[41,53,57,60],[48,52,55,60],[43,50,55,59],[45,52,57,60],
  ML=[[76,0,0,74,72,74],[72,0,0,69,0,0],[67,0,72,74,0,72],[71,0,0,74,0,0],[76,0,77,76,74,72],[74,0,0,69,0,72],[71,0,68,71,0,74],[69,0,0,0,0,0]];
 const pump=()=>{while(nx<ac.currentTime+.5){const b=(st/6|0)%8,i=st%6,c=CH[b];note(c[[0,1,2,3,2,1][i]],nx,i?.2:.42);const m=ML[b][i];if(m&&st>=24)note(m,nx+.012,.5);nx+=.34;st++}};
 // musiqi açıq başlayır: brauzer icazə verirsə dərhal, vermirsə qonağın ilk toxunuşunda. Söndürən qonaqda sönülü qalır
-const SONG="f4c1adwIoDQ"; // açılış mahnısı (YouTube). Açılmasa, saytın öz melodiyası çalınır
-let wantM=!box.get("mute"),Y=null,yon=false,yTm=0,syn=false;
-const press=on=>$("mus").setAttribute("aria-pressed",!!on),plays=()=>yon||(syn&&ac.state=="running");
-const wake=()=>{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.gain.value=0;ac.onstatechange=()=>{if(ac.state=="running"){out.gain.setTargetAtTime(.55,ac.currentTime,.7);if(Y&&!yon&&wantM)Y.playVideo();wantM=false}};const v=room(),w=ac.createGain();w.gain.value=.35;out.connect(ac.destination);out.connect(v).connect(w).connect(ac.destination)}ac.resume().catch(()=>{})};
-const synth=on=>{try{if(on){wake();if(syn)return;syn=true;nx=ac.currentTime+.15;tm=setInterval(pump,150)}else{syn=false;clearInterval(tm)}}catch(e){}};
-const music=on=>{clearTimeout(yTm);press(on);if(!on){wantM=false;synth(false);try{ac&&ac.suspend()}catch(e){}if(Y)Y.pauseVideo();return}
- if(!Y)return synth(true);try{wake()}catch(e){}Y.playVideo();yTm=setTimeout(()=>{if(!yon&&ac&&ac.state=="running")synth(true)},3500)};
-if(!/^#(dj|xatire)/.test(location.hash)){window.onYouTubeIframeAPIReady=()=>{const y=new YT.Player("ytp",{host:"https://www.youtube-nocookie.com",width:200,height:200,videoId:SONG,playerVars:{playsinline:1,rel:0,loop:1,playlist:SONG,origin:location.origin},events:{
-  onReady:()=>{Y=y;document.body.classList.add("yt");dock();if(wantM||plays())music(true)},
-  onStateChange:e=>{yon=e.data==1||e.data==3&&yon;if(e.data==1){clearTimeout(yTm);synth(false);wantM=false;press(true)}else if(e.data==2)press(syn);else if(e.data==0)y.playVideo()},
-  onError:()=>{const on=!box.get("mute");Y=null;yon=false;document.body.classList.remove("yt");if(on)synth(true)}}})};
- const j=document.createElement("script");j.src="https://www.youtube.com/iframe_api";j.async=true;document.head.append(j)}
-// mahnı pəncərəsi əvvəl xalçanın üstündədir, xalça açılandan sonra "Xoş gəlmisiniz" hissəsinə keçir
-const dock=()=>{const b=$("ytb"),on=$("cover").style.visibility=="hidden";if(on!=b.classList.contains("dk"))b.classList.toggle("dk",on);if(on){const q=$("yts").getBoundingClientRect();b.style.left=q.left+scrollX+"px";b.style.top=q.top+scrollY+"px"}else b.style.left=b.style.top=""};
-new ResizeObserver(dock).observe(document.body);addEventListener("resize",dock);
+let wantM=!box.get("mute");const plays=()=>!!ac&&ac.state=="running"&&$("mus").getAttribute("aria-pressed")=="true";
+const music=on=>{try{if(on){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.gain.value=0;ac.onstatechange=()=>{if(ac.state=="running"){wantM=false;out.gain.setTargetAtTime(.55,ac.currentTime,.7)}};const v=room(),w=ac.createGain();w.gain.value=.35;out.connect(ac.destination);out.connect(v).connect(w).connect(ac.destination)}ac.resume().catch(()=>{});nx=ac.currentTime+.15;clearInterval(tm);tm=setInterval(pump,150)}else{wantM=false;clearInterval(tm);ac&&ac.suspend()}$("mus").setAttribute("aria-pressed",on)}catch(e){}};
 $("mus").onclick=()=>{const on=!plays();music(on);box.set("mute",on?0:1)};
 let away=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){away=plays();if(away)music(false)}else if(away&&!box.get("mute")){away=false;wantM=true;music(true)}});
-const kickM=e=>{if(!wantM||document.hidden||!$("dj").hidden||!$("book").hidden||(e&&e.target.closest&&e.target.closest("#mus,#rec,#au,a")))return;if(Y||!ac)music(true);else ac.resume().catch(()=>{})};
+const kickM=e=>{if(!wantM||document.hidden||!$("dj").hidden||!$("book").hidden||(e&&e.target.closest&&e.target.closest("#mus,#rec,#au,a")))return;if(ac)ac.resume().catch(()=>{});else music(true)};
 for(const k of["pointerdown","pointerup","touchend","click","keydown"])addEventListener(k,kickM,{passive:true,capture:true});
 if(!wantM)$("mus").setAttribute("aria-pressed",false);else setTimeout(kickM,0);
 
@@ -436,7 +415,7 @@ const step=()=>{const H=$("track").offsetHeight,vh=innerHeight,y=scrollY,aim=y/H
  $("ask").style.opacity=cl(1-e/.13);
  if(x<1&&ready&&(e+wv!=last||lw!=innerWidth*1e4+innerHeight)){weave=wv;draw(e);last=e+wv;lw=innerWidth*1e4+innerHeight}
  if(cov.classList.contains("nogl")){const f=$("flat"),q=8+92*e;f.children[0].style.clipPath=`inset(0 0 ${100-q}% 0)`;f.children[1].style.cssText=`top:calc(${q}% - 32px);opacity:${cl((1-e)*12)}`;f.children[2].style.opacity=wv;f.style.transform=`scale(${1+k*1.6})`}
- cov.style.visibility=x>=1?"hidden":"visible";cov.style.opacity=1-cl((x-.25)/.75);cv.style.transform=`scale(${1+k*2.2})`;ph.style.transform=x<1?`scale(${1.16-.16*k})`:"";if((x>=1)!=$("ytb").classList.contains("dk"))dock();
+ cov.style.visibility=x>=1?"hidden":"visible";cov.style.opacity=1-cl((x-.25)/.75);cv.style.transform=`scale(${1+k*2.2})`;ph.style.transform=x<1?`scale(${1.16-.16*k})`:"";
  if(cur!=aim)requestAnimationFrame(step);else run=false};
 const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
 im.onload=()=>{try{gl&&setup(im)}catch(e){console.error(e);ready=false}if(!ready){cov.classList.add("nogl");cv.hidden=true;$("flat").children[2].innerText=W.a+"\nvə\n"+W.b}last=-1;kick()};im.src="rug.jpg";
@@ -481,7 +460,7 @@ const yt=g=>g.v?"https://www.youtube.com/watch?v="+g.v:"https://www.youtube.com/
 const row=(g,act)=>{const li=document.createElement("li"),t=document.createElement("div"),d=document.createElement("div"),b=document.createElement("b"),m=document.createElement("small");t.className="th";t.innerHTML=NOTE;if(/^[\w-]{11}$/.test(g.v)){const i=new Image;i.onload=()=>{t.style.backgroundImage=`url(${i.src})`;t.textContent=""};i.src=`https://i.ytimg.com/vi/${g.v}/mqdefault.jpg`}
  b.textContent=g.title;m.textContent=g.by?"Təklif edən: "+g.by:"";d.append(b,m);li.append(t,d);if(act)li.append(act);return li};
 const songs=()=>{const by=(a,b)=>b.likes-a.likes||(a.id<b.id?-1:1),wait=SG.filter(g=>!g.played).sort(by),old=SG.filter(g=>g.played).sort((a,b)=>b.played-a.played);
- $("sg").textContent="";const lb=g=>{const b=document.createElement("button");b.className="lk";b.innerHTML=HEART;b.append(g.likes);b.setAttribute("aria-pressed",!!g.mine);b.setAttribute("aria-label",`${g.title}: bəyən, ${g.likes} bəyənmə`);b.onclick=()=>like(g);const li=row(g,b),a=document.createElement("a"),t=li.querySelector("b");li.className="go";a.textContent=g.title;a.href=yt(g);a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",g.title+": YouTube-da aç");a.onclick=()=>{if(plays())music(false)};t.textContent="";t.append(a);$("sg").append(li)};
+ $("sg").textContent="";const lb=g=>{const b=document.createElement("button");b.className="lk";b.innerHTML=HEART;b.append(g.likes);b.setAttribute("aria-pressed",!!g.mine);b.setAttribute("aria-label",`${g.title}: bəyən, ${g.likes} bəyənmə`);b.onclick=()=>like(g);const li=row(g,b),a=document.createElement("a"),t=li.querySelector("b");li.className="go";a.textContent=g.title;a.href=yt(g);a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",g.title+": YouTube-da aç");a.onclick=()=>{if(ac&&ac.state=="running")music(false)};t.textContent="";t.append(a);$("sg").append(li)};
  wait.forEach(lb);if(old.length){const h=document.createElement("li");h.className="hd";h.textContent="Səslənmiş mahnılar";$("sg").append(h);old.forEach(lb)}
  if(!$("db").hidden){$("dl").textContent=$("dp").textContent="";const pl=(g,to,t)=>{const a=document.createElement("a");a.className="btn";a.textContent=t;a.href=yt(g);a.target="_blank";a.rel="noopener";a.onclick=()=>setTimeout(()=>played(g,true),0);const li=row(g,a);li.querySelector("small").textContent=g.likes+" bəyənmə"+(g.by?", "+g.by:"");to.append(li);return li};
   for(const g of wait)pl(g,$("dl"),"Qoş");for(const g of old){const u=document.createElement("button");u.className="bk";u.textContent="Növbəyə qaytar";u.onclick=()=>played(g,false);pl(g,$("dp"),"Yenidən qoş").children[1].append(u)}$("dn").hidden=!!wait.length;$("dh").hidden=!old.length}};
@@ -573,7 +552,7 @@ const hush=()=>{if(snd){snd.pause();snd=null}};
 const hear=async(g,id,v)=>{if(snd){hush();v.textContent="Səsini dinlə";return}if(!id){v.textContent="Nümunədə səs yoxdur";return}
  const au=snd=new Audio("data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==");au.play().catch(()=>{});v.textContent="Səs açılır";const bar=document.createElement("i");
  try{if(!g.src){const j=await call({action:"voice",key:$("key").value,id}),u=Uint8Array.from(atob(j.data),c=>c.charCodeAt(0));g.src=URL.createObjectURL(new Blob([u],{type:j.mime}))}if(snd!=au)return;
-  if(plays())music(false);au.src=g.src;v.textContent="Dayandır";v.append(bar);au.ontimeupdate=()=>{if(isFinite(au.duration))bar.style.width=au.currentTime/au.duration*100+"%"};au.onended=()=>{if(snd==au)snd=null;v.textContent="Səsini dinlə"};await au.play()}
+  if(ac&&ac.state=="running")music(false);au.src=g.src;v.textContent="Dayandır";v.append(bar);au.ontimeupdate=()=>{if(isFinite(au.duration))bar.style.width=au.currentTime/au.duration*100+"%"};au.onended=()=>{if(snd==au)snd=null;v.textContent="Səsini dinlə"};await au.play()}
  catch(e){if(snd==au){snd=null;v.textContent=e.name=="NotAllowedError"?"Yenidən basın":"Səs açılmadı, yenidən basın"}}};
 const route=v=>{const h=(typeof v=="string"?v:location.hash).split("=")[0],on=h=="#xatire"||h=="#dj";$("book").hidden=h!="#xatire";$("dj").hidden=h!="#dj";if(h=="#dj")load();document.body.classList.toggle("shut",on)};
 addEventListener("hashchange",route);route();
