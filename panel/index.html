@@ -68,24 +68,23 @@ details>div{padding:4px 0 20px;color:var(--soft)}details>div+div{padding-top:20p
 <nav id="nav" aria-label="Bölmələr"><div>
 <button data-t="dev"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3.500 6.500 12 13l8.500-6.500"/></svg>Dəvət</button>
 <button data-t="soz"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 14.800 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 5.800-8.500 11-8.500 11z"/></svg>Ürək sözləri<i id="bdg" hidden></i></button>
-<button data-t="dj"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg>DJ</button>
+<button data-t="dj"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg>Mahnılar</button>
 <button data-t="sek"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 4"/><circle cx="16" cy="9.500" r="1.500"/></svg>Şəkillər</button>
 </div></nav>
 <main>
 <section class="sc in" data-s="dev">
 <form id="f"><h1><label for="n">Kimi dəvət edirsiniz?</label></h1>
-<textarea id="n" rows="1" enterkeyhint="done" placeholder="Qonağın adı və soyadı" autocomplete="off" aria-describedby="hint"></textarea>
+<textarea id="n" rows="1" enterkeyhint="done" placeholder="Qonağın adı və soyadı" autocomplete="off"></textarea>
 <fieldset id="hs" aria-label="Müraciət"><label><input type="radio" name="h" value="" checked><span>Hörmətli</span></label><label><input type="radio" name="h" value="e"><span>Əziz</span></label><label><input type="radio" name="h" value="x"><span>Yalnız ad</span></label></fieldset>
 <p id="pv" hidden>Qonaq belə görəcək:<b id="pn"></b></p>
 <button id="go" class="c w">Dəvət hazırla</button></form>
 <div id="ls"><h2>Qonaqlar</h2><p id="st"></p><div id="tl" hidden><input id="q" type="search" placeholder="Siyahıda ad axtar" aria-label="Siyahıda ad axtar"></div><ul id="g"></ul><p id="em" hidden></p></div>
 <details><summary>Digər imkanlar</summary>
 <div><b>Hamıya eyni dəvət</b>Ad yazmadan, məsələn, qrupa atmaq üçün.<br><button id="gen">Ümumi linki kopyala</button></div>
-<div><b>Bir neçə adı birdən əlavə etmək</b><span id="hint">Adları yuxarıdakı xanaya alt-alta yapışdırın, hər sətir ayrıca qonaq olur.</span><br><button id="all">Bütün linkləri kopyala</button></div>
 <div><b>Paneli bir-birinizlə bölüşün</b>Linki yalnız ikiniz bilin: onu açan hər kəs ürək sözlərini oxuya bilər.<br><button id="pc">Panelin linkini kopyala</button></div>
 </details></section>
 <section class="sc in" data-s="soz" hidden><h1>Ürək sözləri</h1><p class="lead">Qonaqların sizə yazdığı və səslə dediyi sözlər. Bunları yalnız siz görürsünüz.</p><div id="sz"></div></section>
-<section class="sc in" data-s="dj" hidden><h1>DJ üçün mahnılar</h1><p class="lead">Qonaqlar dəvətnamədə mahnı təklif edir və bəyənir. Bu siyahını DJ-yə göndərin, toyda oradan çalacaq.</p><p class="big" id="dc"></p><div class="acts"><a class="b c w" id="dw" target="_blank" rel="noopener">DJ-yə WhatsApp-la göndər</a><div class="two"><button id="dk">Linki kopyala</button><a class="b" id="dl">Bax və ya sil</a></div></div></section>
+<section class="sc in" data-s="dj" hidden><h1>Toyda səslənəcək mahnılar</h1><p class="lead">Qonaqların dəvətnamədə istədiyi mahnılar. Siyahını toyda musiqiyə baxan adama göndərin: DJ, müğənni və ya dostunuz.</p><p class="big" id="dc"></p><div class="acts"><a class="b c w" id="dw" target="_blank" rel="noopener">WhatsApp-la göndər</a><div class="two"><button id="dk">Linki kopyala</button><a class="b" id="dl">Bax və ya sil</a></div></div></section>
 <section class="sc in" data-s="sek" hidden><h1>Toy şəkilləri</h1><div id="al"></div></section>
 </main></div>
 <div id="ms" role="status" hidden><span id="mt"></span><button id="un" hidden>Geri qaytar</button></div>
@@ -114,7 +113,7 @@ const draw=()=>{const q=$("q").value.trim().toLocaleLowerCase("az"),L=G.filter(g
   if(openId==g.id){const m=el("div","m"),c=el("button","","Linki kopyala"),o=el("a","b","Dəvətə bax"),s=el("button","",g.sent?"Göndərməmişəm":"Göndərdim"),x=el("button","x","Sil");c.onclick=()=>copy(link(g),g.name+" üçün link kopyalandı");o.href=link(g);o.target="_blank";o.rel="noopener";s.onclick=()=>put({...g,sent:!g.sent});x.onclick=()=>del(g);
    m.append(...(g.sent?[wa(g,"b","Yenidən göndər")]:[]),c,o,s,x);li.append(m)}
   $("g").append(li)}
- fresh.clear();$("tl").hidden=G.length<6;$("all").hidden=!G.length;const load=!synced&&!G.length&&K.k;
+ fresh.clear();$("tl").hidden=G.length<6;const load=!synced&&!G.length&&K.k;
  $("st").textContent=load?"":(G.length?n==G.length?G.length>1?`${n} qonağın hamısına göndərilib.`:"Göndərilib.":n?`${G.length} qonaq, ${n} nəfərə göndərilib.`:`${G.length} qonaq, hələ heç kimə göndərilməyib.`:"")+(bad?" "+bad:"");
  $("em").hidden=!!L.length;if(load){if(!$("em").querySelector(".ld")){$("em").textContent="";$("em").append(ilme("Qonaq siyahısı yüklənir"))}}else $("em").textContent=G.length?"Bu adda qonaq tapılmadı.":"Hələ qonaq yoxdur. İlk adı yuxarıda yazın."};
 const wa=(g,c,t)=>{const w=el("a",c,t);w.href="https://wa.me/?text="+encodeURIComponent(text(g));w.target="_blank";w.rel="noopener";w.setAttribute("aria-label",g.name+": WhatsApp-la göndər");w.onclick=()=>{if(!g.sent)setTimeout(()=>{put({...g,sent:true});say(g.name+" göndərilib kimi qeyd olundu",()=>put({...g,sent:false}))},300)};return w};
@@ -126,7 +125,7 @@ $("f").onsubmit=e=>{e.preventDefault();if(!loaded)return say("Siyahı yüklənir
  const names=$("n").value.split(/\n/).map(x=>x.replace(/_/g," ").replace(/\s+/g," ").trim().slice(0,60)).filter(Boolean);if(!names.length)return $("n").focus();
  const t=Date.now(),k=h();let add=0,dup=0;names.forEach((name,i)=>{if(G.some(g=>g.name.toLocaleLowerCase("az")==name.toLocaleLowerCase("az")&&g.h==k)){dup++;return}const g={id:"g"+(t-i).toString(36)+Math.random().toString(36).slice(2,7),name,h:k,t:t-i,sent:false};fresh.add(g.id);add++;const keep=new Set(fresh);put(g);keep.forEach(x=>fresh.add(x))});
  $("q").value="";draw();$("n").value="";pv();$("n").blur();{const g=G.find(g=>g.h==k&&g.name.toLocaleLowerCase("az")==names[0].toLocaleLowerCase("az")),li=g&&[...$("g").children].find(x=>x.dataset.id==g.id);if(li)setTimeout(()=>{li.classList.remove("new");void li.offsetWidth;li.classList.add("new");li.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})},250)}say(add?(add>1?add+" dəvət hazırdır":names[0]+" üçün dəvət hazırdır")+(dup?`, ${dup} ad artıq var idi`:""):"Bu ad artıq siyahıdadır")};
-$("q").oninput=draw;$("all").onclick=()=>copy(G.map(g=>g.name+": "+link(g)).join("\n"),G.length+" link kopyalandı");
+$("q").oninput=draw;
 pv();draw();
 try{G=JSON.parse(localStorage.getItem("guests"))||[]}catch(e){}loaded=true;draw();
 try{if(!localStorage.getItem("gsync"))for(const g of G)Q.push({o:"put",...g})}catch(e){} // köhnə, yalnız telefonda qalan siyahı da bazaya keçir
@@ -158,7 +157,7 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
   catch(e){if(wc==null){Z.textContent="";const b=el("button","","Yenidən yoxla"),a=el("div","acts");b.onclick=()=>{Z.textContent="";words()};a.append(b);Z.append(el("p","big",e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Yüklənmədi. İnterneti yoxlayın."),a)}}};
  // DJ
  const count=async()=>{try{const j=await ask({action:"songs",me:"panel"}),n=j.songs.filter(s=>!s.played).length;$("dc").textContent=n?`Siyahıda ${n} mahnı var.`:"Siyahı hələ boşdur."}catch(e){}};
- $("dw").href="https://wa.me/?text="+encodeURIComponent("Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı səslənmişlər siyahısına keçir, oradan yenidən qoşa bilərsiniz.");$("dk").onclick=()=>copy(dj,"DJ linki kopyalandı");$("dl").href=dj;$("dl").onclick=from;
+ $("dw").href="https://wa.me/?text="+encodeURIComponent("Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı səslənmişlər siyahısına keçir, oradan yenidən qoşa bilərsiniz.");$("dk").onclick=()=>copy(dj,"Siyahının linki kopyalandı");$("dl").href=dj;$("dl").onclick=from;
  // foto albom: e-poçtla qeydiyyat, sonra dəvətnamədə görünür
  const A=$("al"),head=p=>{A.textContent="";A.append(el("p","lead",p))};
  const have=j=>{head("Qonaqlar toyda çəkdikləri şəkilləri bu ümumi alboma yığır. Albom dəvətnamədə görünür.");const a=el("div","acts"),o=el("a","b c w","Alboma bax"),t=el("div","two"),w=el("a","b","WhatsApp"),c=el("button","","Linki kopyala"),d=el("details"),s=el("summary","","Albomu dəyişmək"),v=el("div","","Google hesabı: "+j.mail),br=el("div","two"),e=el("button","","Başqa albom"),x=el("button","","Dəvətnamədən çıxar");
