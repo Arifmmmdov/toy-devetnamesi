@@ -55,7 +55,7 @@ section{padding:76px 26px}
 #nxt{position:absolute;left:50%;bottom:22px;width:52px;height:52px;margin-left:-26px;padding:13px 15px;border-radius:50%;background:rgba(28,6,9,.8);color:var(--silk);opacity:0;transition:opacity .35s}#nxt svg{display:block;width:22px;height:26px;animation:cue 1.9s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(-8px);opacity:0}45%{opacity:1}100%{transform:translateY(14px);opacity:0}}
 #pin{height:170vh;height:170svh}
-.in #track{display:none}.in #pin{height:auto}html:has(.in){overscroll-behavior-y:contain}
+.opn #track{display:none}.opn #pin{height:auto}html:has(body.opn){overscroll-behavior-y:contain}
 </style>
 <div id="cover">
   <canvas id="gl" aria-hidden="true"></canvas><div id="flat" aria-hidden="true"><i></i><u></u><b></b></div>
@@ -78,7 +78,7 @@ section{padding:76px 26px}
 #mus svg{display:block;width:100%}#mus[aria-pressed=true] .off{display:none}
 @media(min-width:900px){
  #page{display:grid;grid-template-columns:min(56.2vh,48vw) minmax(0,1fr)}
- #pin{height:auto}#hero{height:100vh}main{padding-top:70vh}.in main{padding-top:0}
+ #pin{height:auto}#hero{height:100vh}main{padding-top:70vh}.opn main{padding-top:0}
 }
 </style>
 <div id="page">
@@ -421,8 +421,8 @@ const draw=e=>{if(ntx&&nland!=innerWidth>innerHeight)nameTex(); // e: 0 bükül�
 self.rug=draw;
 const im=new Image(),cov=$("cover"),ph=document.querySelector("#hero .ph");let cur=0,last=-1,lw=0,run=false;
 const cl=v=>Math.max(0,Math.min(1,v));
-// H: xalçanın sərilmə yolu, L: xalçadan şəklə keçid. "in" = dəvətnamə açılıb, xalça səhifənin üstündə yoxdur
-let gH=0,gL=0;const inn=()=>document.body.classList.contains("in"),geo=()=>{if(!inn()||!gH){gH=$("track").offsetHeight||innerHeight*3.5;gL=innerWidth<900?Math.max(1,$("pin").offsetHeight-$("hero").offsetHeight):Math.round(innerHeight*.7)}return[0,gH,gH+gL]};
+// H: xalçanın sərilmə yolu, L: xalçadan şəklə keçid. "opn" = dəvətnamə açılıb, xalça səhifənin üstündə yoxdur
+let gH=0,gL=0;const inn=()=>document.body.classList.contains("opn"),geo=()=>{if(!inn()||!gH){gH=$("track").offsetHeight||innerHeight*3.5;gL=innerWidth<900?Math.max(1,$("pin").offsetHeight-$("hero").offsetHeight):Math.round(innerHeight*.7)}return[0,gH,gH+gL]};
 const step=()=>{const E=geo()[2],H=gH,y=inn()?E+scrollY:scrollY,aim=y/H;cur+=(aim-cur)*(still?1:.16);if(Math.abs(aim-cur)<.0004)cur=aim;
  const e=cl(cur/.98),wv=1,x0=cl((cur-1)*H/gL),x=x0>.9995?1:x0,k=x*x*(3-2*x);
  $("ask").style.opacity=cl(1-e/.13);$("nxt").style.opacity=e>=1&&x<.05?1:0;
@@ -436,8 +436,8 @@ addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);k
 // açılış üç dayanacaqdan ibarətdir: bükülü xalça, adlar toxunmuş sərilmiş xalça, dəvətnamə. Barmaq səhnəni aparır, buraxanda sabit
 // sürətlə növbəti dayanacağa çatır: çəkişin sürəti yox, yalnız harada olmaq vacibdir. Dəvətnamə açılandan sonra
 // xalça səhifədən çıxır, ona görə aşağıdan nə qədər tez çəkilsə də səhifə şəkildə dayanır, xalçaya yalnız yeni çəkişlə qayıdılır
-const enter=y=>{if(inn())return;const E=geo()[2],h=document.documentElement,z=y??Math.max(0,scrollY-E);h.style.overflowAnchor="none";document.body.classList.add("in");scrollTo(0,z);kick();requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.overflowAnchor=""))};
-const leave=()=>{document.documentElement.style.overflowAnchor="none";document.body.classList.remove("in");scrollTo(0,geo()[2]);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.style.overflowAnchor=""))};
+const enter=y=>{if(inn())return;const E=geo()[2],h=document.documentElement,z=y??Math.max(0,scrollY-E);h.style.overflowAnchor="none";document.body.classList.add("opn");scrollTo(0,z);kick();requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.overflowAnchor=""))};
+const leave=()=>{document.documentElement.style.overflowAnchor="none";document.body.classList.remove("opn");scrollTo(0,geo()[2]);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.style.overflowAnchor=""))};
 {let ly=scrollY,dir=1,held=false,tm=0,an=0,T=null,lw=0,burst=false,top=true,mv=0;
  const shut=()=>document.body.classList.contains("shut"),next=(y,d)=>{const S=geo();return d>0?S.find(v=>v>y+2):[...S].reverse().find(v=>v<y-2)};
  const stop=()=>{cancelAnimationFrame(an);an=0};
