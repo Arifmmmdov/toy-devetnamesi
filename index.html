@@ -46,6 +46,7 @@ section{padding:76px 26px}
 #dear b{display:block;font:500 clamp(28px,7.6vw,38px)/1.12 var(--serif);color:var(--brass);margin-bottom:8px;text-wrap:balance;overflow-wrap:anywhere}
 #ask .cue{margin-top:34px;color:var(--silk);font-weight:500}
 #ask svg{width:26px;height:44px;animation:cue 1.9s ease-in-out infinite}
+#nxt{position:absolute;left:50%;bottom:22px;width:52px;height:52px;margin-left:-26px;padding:13px 15px;border-radius:50%;background:rgba(28,6,9,.8);color:var(--silk);opacity:0;transition:opacity .35s}#nxt svg{display:block;width:22px;height:26px;animation:cue 1.9s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(-8px);opacity:0}45%{opacity:1}100%{transform:translateY(14px);opacity:0}}
 #pin{height:170vh;height:170svh}
 .in #track{display:none}.in #pin{height:auto}html:has(.in){overscroll-behavior-y:contain}
@@ -53,6 +54,7 @@ section{padding:76px 26px}
 <div id="cover">
   <canvas id="gl" aria-hidden="true"></canvas><div id="flat" aria-hidden="true"><i></i><u></u><b></b></div>
   <div id="ask"><p id="dear">Toyumuza dəvətlisiniz</p><div class="s" data-n="both">Nicat və Mahizər</div><p class="cue">Xalçanı sərmək üçün sürüşdürün</p><svg viewBox="0 0 26 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 2v38M4 31l9 9 9-9"/></svg></div>
+  <div id="nxt" aria-hidden="true"><svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3v23M4 17l9 9 9-9"/></svg></div>
 </div>
 <div id="track" aria-hidden="true"></div>
 
@@ -412,10 +414,10 @@ self.rug=draw;
 const im=new Image(),cov=$("cover"),ph=document.querySelector("#hero .ph");let cur=0,last=-1,lw=0,run=false;
 const cl=v=>Math.max(0,Math.min(1,v));
 // H: xalçanın sərilmə yolu, L: xalçadan şəklə keçid. "in" = dəvətnamə açılıb, xalça səhifənin üstündə yoxdur
-let gH=0,gL=0;const inn=()=>document.body.classList.contains("in"),geo=()=>{if(!inn()||!gH){gH=$("track").offsetHeight||innerHeight*3.5;gL=innerWidth<900?Math.max(1,$("pin").offsetHeight-$("hero").offsetHeight):Math.round(innerHeight*.7)}return[0,gH,gH+gL]};
-const step=()=>{const E=geo()[2],H=gH,y=inn()?E+scrollY:scrollY,aim=y/H;cur+=(aim-cur)*(still?1:.16);if(Math.abs(aim-cur)<.0004)cur=aim;
+let gH=0,gL=0;const inn=()=>document.body.classList.contains("in"),geo=()=>{if(!inn()||!gH){gH=$("track").offsetHeight||innerHeight*3.5;gL=innerWidth<900?Math.max(1,$("pin").offsetHeight-$("hero").offsetHeight):Math.round(innerHeight*.7)}return[0,Math.round(gH*.67),gH,gH+gL]};
+const step=()=>{const E=geo()[3],H=gH,y=inn()?E+scrollY:scrollY,aim=y/H;cur+=(aim-cur)*(still?1:.16);if(Math.abs(aim-cur)<.0004)cur=aim;
  const e=cl(cur/.66),wv=cl((cur-.68)/.22),x0=cl((cur-1)*H/gL),x=x0>.9995?1:x0,k=x*x*(3-2*x);
- $("ask").style.opacity=cl(1-e/.13);
+ $("ask").style.opacity=cl(1-e/.13);$("nxt").style.opacity=e>=1&&(wv<.02||wv>.98)&&x<.05?1:0;
  if(x<1&&ready&&(e+wv!=last||lw!=innerWidth*1e4+innerHeight)){weave=wv;draw(e);last=e+wv;lw=innerWidth*1e4+innerHeight}
  if(cov.classList.contains("nogl")){const f=$("flat"),q=8+92*e;f.children[0].style.clipPath=`inset(0 0 ${100-q}% 0)`;f.children[1].style.cssText=`top:calc(${q}% - 32px);opacity:${cl((1-e)*12)}`;f.children[2].style.opacity=wv;f.style.transform=`scale(${1+k*1.6})`}
  cov.style.visibility=x>=1?"hidden":"visible";cov.style.opacity=1-cl((x-.25)/.75);cv.style.transform=`scale(${1+k*2.2})`;ph.style.transform=x<1?`scale(${1.16-.16*k})`:"";
@@ -423,26 +425,26 @@ const step=()=>{const E=geo()[2],H=gH,y=inn()?E+scrollY:scrollY,aim=y/H;cur+=(ai
 const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
 im.onload=()=>{try{gl&&setup(im)}catch(e){console.error(e);ready=false}if(!ready){cov.classList.add("nogl");cv.hidden=true;$("flat").children[2].innerText=W.a+"\nvə\n"+W.b}last=-1;kick()};im.src="rug.jpg";
 addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);kick();
-// açılış üç dayanacaqdan ibarətdir: bükülü xalça, sərilmiş xalça, dəvətnamə. Barmaq səhnəni aparır, buraxanda sabit
+// açılış dörd dayanacaqdan ibarətdir: bükülü xalça, sərilmiş xalça, adlar toxunmuş xalça, dəvətnamə. Barmaq səhnəni aparır, buraxanda sabit
 // sürətlə növbəti dayanacağa çatır: çəkişin sürəti yox, yalnız harada olmaq vacibdir. Dəvətnamə açılandan sonra
 // xalça səhifədən çıxır, ona görə aşağıdan nə qədər tez çəkilsə də səhifə şəkildə dayanır, xalçaya yalnız yeni çəkişlə qayıdılır
-const enter=y=>{if(inn())return;const E=geo()[2],h=document.documentElement,z=y??Math.max(0,scrollY-E);h.style.overflowAnchor="none";document.body.classList.add("in");scrollTo(0,z);kick();requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.overflowAnchor=""))};
-const leave=()=>{document.documentElement.style.overflowAnchor="none";document.body.classList.remove("in");scrollTo(0,geo()[2]);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.style.overflowAnchor=""))};
+const enter=y=>{if(inn())return;const E=geo()[3],h=document.documentElement,z=y??Math.max(0,scrollY-E);h.style.overflowAnchor="none";document.body.classList.add("in");scrollTo(0,z);kick();requestAnimationFrame(()=>requestAnimationFrame(()=>h.style.overflowAnchor=""))};
+const leave=()=>{document.documentElement.style.overflowAnchor="none";document.body.classList.remove("in");scrollTo(0,geo()[3]);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.style.overflowAnchor=""))};
 {let ly=scrollY,dir=1,held=false,tm=0,an=0,T=null,lw=0,burst=false,top=true,mv=0;
  const shut=()=>document.body.classList.contains("shut"),next=(y,d)=>{const S=geo();return d>0?S.find(v=>v>y+2):[...S].reverse().find(v=>v<y-2)};
  const stop=()=>{cancelAnimationFrame(an);an=0};
- const arrive=()=>{if(!inn()&&scrollY>=geo()[2]-2){enter();ly=scrollY}};
+ const arrive=()=>{if(!inn()&&scrollY>=geo()[3]-2){enter();ly=scrollY}};
  const glide=(to,quick)=>{stop();clearTimeout(tm);if(to==null)return;const y0=scrollY,d=to-y0,S=geo();if(Math.abs(d)<2)return arrive();if(still){scrollTo(0,to);arrive();return}
-  const a=Math.min(y0,to),b=Math.max(y0,to),part=(p,q,ms)=>Math.max(0,Math.min(b,q)-Math.max(a,p))/(q-p)*ms,ms=Math.max(420,280+part(0,S[1],2000)+part(S[1],S[2],850))*(quick?.6:1);
+  const a=Math.min(y0,to),b=Math.max(y0,to),part=(p,q,ms)=>Math.max(0,Math.min(b,q)-Math.max(a,p))/(q-p)*ms,ms=Math.max(420,280+part(0,S[1],1700)+part(S[1],S[2],1250)+part(S[2],S[3],850))*(quick?.6:1);
   let t0=0,want=y0;const go=t=>{t0=t0||t;if(Math.abs(scrollY-want)>4){an=0;later();return}const k=Math.min(1,(t-t0)/ms),q=(1-Math.cos(Math.PI*k**.82))/2;want=Math.round(y0+d*q);scrollTo(0,want);if(k<1)an=requestAnimationFrame(go);else{an=0;arrive()}};an=requestAnimationFrame(go)};
- const settle=()=>{if(held||an||T||shut()||inn())return;const y=scrollY,S=geo();if(y>=S[2]-2)return arrive();if(y>2&&Math.abs(y-S[1])>2)glide(next(y,dir))};
+ const settle=()=>{if(held||an||T||shut()||inn())return;const y=scrollY,S=geo();if(y>=S[3]-2)return arrive();if(!S.some(q=>Math.abs(q-y)<=2))glide(next(y,dir))};
  const later=()=>{clearTimeout(tm);tm=setTimeout(settle,110)};
  addEventListener("scroll",()=>{const y=scrollY;if(y!=ly&&!an&&!T)dir=y>ly?1:-1;ly=y;mv=performance.now();if(!an)later()},{passive:true});
  // barmağın arxasınca gedir, amma məhdud sürətlə: ani çəkiş sıçrayış yaratmır
  const follow=t=>{const k=T;if(!k||!k.on)return;const dt=Math.min(40,k.t?t-k.t:16);k.t=t;const m=innerHeight*.0022*dt,v=(k.to-k.p)*Math.min(1,dt/60);k.p+=Math.max(-m,Math.min(m,v));scrollTo(0,k.p);requestAnimationFrame(follow)};
  addEventListener("touchstart",e=>{held=true;const was=an;stop();T=null;if(shut()||e.touches.length>1||(inn()&&(scrollY>2||performance.now()-mv<260)))return;const y=e.touches[0].clientY;T={y0:y,ly:y,d:0,act:false,quick:!!was}},{passive:true});
  addEventListener("touchmove",e=>{if(!T||e.touches.length>1){T=null;return}const y=e.touches[0].clientY,dy=T.y0-y;
-  if(!T.act){if(!dy)return;if(dy>0?inn():!inn()&&scrollY<=2){T=null;return}if(!e.cancelable){T=null;return}if(inn())leave();T.act=true;T.s0=scrollY;const S=geo();T.lo=next(T.s0,-1)??0;T.hi=S[2];T.g=T.s0<S[1]-2||(T.s0<S[1]+2&&dy<0)?1.7:1}
+  if(!T.act){if(!dy)return;if(dy>0?inn():!inn()&&scrollY<=2){T=null;return}if(!e.cancelable){T=null;return}if(inn())leave();T.act=true;T.s0=scrollY;const S=geo();T.lo=next(T.s0,-1)??0;T.hi=next(T.s0,1)??S[3];T.g=T.s0<S[2]-2||(T.s0<S[2]+2&&dy<0)?1.7:1}
   e.preventDefault();if(Math.abs(y-T.ly)>1){T.d=y<T.ly?1:-1;T.ly=y}T.to=Math.max(T.lo,Math.min(T.hi,T.s0+dy*T.g));if(!T.on){T.on=true;T.p=T.s0;T.t=0;requestAnimationFrame(follow)}},{passive:false});
  for(const n of["touchend","touchcancel"])addEventListener(n,e=>{held=e.touches.length>0;if(held)return;const k=T;T=null;if(k&&k.act){dir=k.d||dir;const y=scrollY,S=geo();if(S.some(q=>Math.abs(q-y)<=2)&&Math.abs(y-k.s0)>2)return arrive();glide(next(y,dir),k.quick);return}later()},{passive:true});
  addEventListener("wheel",e=>{if(e.ctrlKey||shut()||!e.deltaY)return;const t=e.timeStamp,cont=t-lw<220||!!an,d=e.deltaY>0?1:-1;lw=t;if(!cont){burst=false;top=scrollY<=2}else if(an&&d==dir)burst=true;
