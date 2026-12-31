@@ -148,13 +148,14 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
    const f=L=>JSON.stringify(L.map(g=>[g.id,g.name,g.h,!!g.sent]));if(f(N)!=f(G)||bad){G=N;local();bad="";draw()}else G=N}
   catch(e){nb=e.message=="key"?"Panelin linki düz deyil, siyahı yenilənmir.":Q.length?"Bağlantı yoxdur, dəyişikliklər internet gələndə özü göndəriləcək.":"Bağlantı yoxdur, siyahı köhnə ola bilər.";if(nb!=bad){bad=nb;draw()}}
   going=false;if(!synced){synced=true;draw()}if(again){again=false;push()}};
- setInterval(()=>{if(!document.hidden)push()},15000);for(const n of["focus","online"])addEventListener(n,()=>push());document.addEventListener("visibilitychange",()=>{if(!document.hidden)push()});
-
+ // açıq bölmə 5 saniyədən bir, digərləri 20 saniyədən bir yenilənir; səhifəyə qayıdanda dərhal
+ let tab="dev",bt=0;const beat=all=>{if(document.hidden)return;if(all||tab=="dev")push();if(all||tab=="soz")words();if(tab=="dj")count()};
+ setInterval(()=>beat(++bt%4==0),5000);addEventListener("online",()=>beat(true));document.addEventListener("visibilitychange",()=>beat(true));
 
  // ürək sözləri: neçə nəfər yazıb, neçəsi yenidir
- let wc=null;const words=async()=>{const Z=$("sz");if(wc==null&&!Z.firstChild)Z.append(ilme("Ürək sözləri yüklənir"));try{const j=await ask({action:"list"});wc=j.rows.filter(r=>r.wish||r.voice).length;let seen=0;try{seen=+localStorage.getItem("seen")||0}catch(e){}const nw=Math.max(0,wc-seen);$("bdg").hidden=!nw;$("bdg").textContent=nw;$("bdg").setAttribute("aria-label",nw+" yeni");
+ let wc=null,wk="";const words=async()=>{const Z=$("sz");if(wc==null&&!Z.firstChild)Z.append(ilme("Ürək sözləri yüklənir"));try{const j=await ask({action:"list"});wc=j.rows.filter(r=>r.wish||r.voice).length;let seen=0;try{seen=+localStorage.getItem("seen")||0}catch(e){}const nw=Math.max(0,wc-seen);$("bdg").hidden=!nw;$("bdg").textContent=nw;$("bdg").setAttribute("aria-label",nw+" yeni");if(wk==wc+"/"+nw&&Z.querySelector(".big"))return;wk=wc+"/"+nw;
    Z.textContent="";Z.append(el("p","big",!wc?"Hələ heç kim yazmayıb. Qonaqlar dəvətnamədə yazan kimi burada görünəcək.":`${wc} təbrik gəlib`+(nw?nw==wc?".":`, ${nw} yenisi var.`:", hamısını oxumusunuz.")));if(wc){const a=el("div","acts"),o=el("a","b c w",nw?"Oxu":"Yenidən oxu");o.href=bk;o.onclick=from;a.append(o);Z.append(a)}}
-  catch(e){if(wc==null){Z.textContent="";const b=el("button","","Yenidən yoxla"),a=el("div","acts");b.onclick=()=>{Z.textContent="";words()};a.append(b);Z.append(el("p","big",e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Yüklənmədi. İnterneti yoxlayın."),a)}}};
+  catch(e){if(wc==null){Z.textContent="";const b=el("button","","Yenidən yoxla"),a=el("div","acts");b.onclick=()=>{Z.textContent="";wk="";words()};a.append(b);Z.append(el("p","big",e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Yüklənmədi. İnterneti yoxlayın."),a)}}};
  // DJ
  const count=async()=>{try{const j=await ask({action:"songs",me:"panel"}),n=j.songs.filter(s=>!s.played).length;$("dc").textContent=n?`Siyahıda ${n} mahnı var.`:"Siyahı hələ boşdur."}catch(e){}};
  $("dw").href="https://wa.me/?text="+encodeURIComponent("Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı səslənmişlər siyahısına keçir, oradan yenidən qoşa bilərsiniz.");$("dk").onclick=()=>copy(dj,"Siyahının linki kopyalandı");$("dl").href=dj;$("dl").onclick=from;
@@ -174,7 +175,7 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
  const get=async()=>{A.textContent="";A.append(ilme("Albom yoxlanır"));try{const j=await ask({action:"album"});j.url?have(j):form(j)}catch(e){head(e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Albom yoxlanmadı.");const b=el("button","","Yenidən yoxla"),a=el("div","a");b.onclick=get;a.append(b);A.append(a)}};
  $("gen").onclick=()=>copy(BASE,"Ümumi dəvət linki kopyalandı");$("pc").onclick=()=>copy(BASE+"panel/#"+new URLSearchParams(K),"Panelin linki kopyalandı");
  // bölmələr
- const T=[...document.querySelectorAll("#nav button")],show=(t,top)=>{for(const b of T)b.dataset.t==t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");for(const s of document.querySelectorAll("[data-s]"))s.hidden=s.dataset.s!=t;try{sessionStorage.setItem("tab",t)}catch(e){}if(top){scrollTo(0,0);$("ms").hidden=true}if(t=="soz")words();if(t=="dj")count()};
+ const T=[...document.querySelectorAll("#nav button")],show=(t,top)=>{tab=t;for(const b of T)b.dataset.t==t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");for(const s of document.querySelectorAll("[data-s]"))s.hidden=s.dataset.s!=t;try{sessionStorage.setItem("tab",t)}catch(e){}if(top){scrollTo(0,0);$("ms").hidden=true}if(t=="soz")words();if(t=="dj")count()};
  for(const b of T)b.onclick=()=>show(b.dataset.t,true);let t0="dev";try{t0=sessionStorage.getItem("tab")||t0}catch(e){}show(T.some(b=>b.dataset.t==t0)?t0:"dev");if(t0!="soz")words();draw();get();push();pv()}
 }
 </script>
