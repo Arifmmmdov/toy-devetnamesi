@@ -121,7 +121,7 @@ const H=new URLSearchParams(location.hash.slice(1));if(H.get("k")&&H.get("d")){K
 $("pg").hidden=!K.k;$("no").hidden=!!K.k;
 if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeURIComponent(K.k);
  for(const[t,p,u,m,msg]of[["Ümumi dəvət","Hamıya göndərilən link, qonağın adı yazılmır.",BASE,"Dəvət linki kopyalandı","Sizi toyumuza dəvət edirik. Dəvətnaməniz: "+BASE],
-  ["DJ üçün mahnı siyahısı","DJ-yə göndərin. Açar söz soruşulmadan açılır.",dj,"DJ linki kopyalandı","Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı siyahıdan çıxır."],
+  ["DJ üçün mahnı siyahısı","DJ-yə göndərin, link birbaşa açılır.",dj,"DJ linki kopyalandı","Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı səslənmişlər siyahısına keçir, oradan yenidən qoşa bilərsiniz."],
   ["Xatirə dəftəri","Hər təbrik xalçanıza bir naxış toxuyur. Yalnız sizin üçündür.",bk]]){
   const li=el("li"),d=el("div"),a=el("div","a"),o=el("a",m?"b":"b c","Aç");d.append(el("h2","",t),el("p","",p));o.href=u;o.target="_blank";o.rel="noopener";
   if(m){const c=el("button","c","Kopyala"),w=el("a","b","WhatsApp");c.onclick=()=>copy(u,m);w.href="https://wa.me/?text="+encodeURIComponent(msg);w.target="_blank";w.rel="noopener";a.append(c,w)}a.append(o);li.append(d,a);$("rows").append(li)}
