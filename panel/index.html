@@ -90,18 +90,21 @@ const TO={"ə":"e_","ı":"i_","ö":"o_","ü":"u_","ş":"s_","ç":"c_","ğ":"g_",
 const enc=s=>encodeURIComponent([...s.replace(/_/g," ").replace(/\s+/g," ").trim()].map(c=>c==" "?"-":c=="-"?"--":TO[c]||c).join(""));
 const link=g=>site.base+"?q="+enc(g.name)+(g.h?"&h="+g.h:""),call=g=>(({"":"Hörmətli ",e:"Əziz ",x:""})[g.h]??"")+g.name;
 const text=g=>`${call(g)}, sizi toyumuza dəvət edirik. Dəvətnaməniz: ${link(g)}`;
+// dəyişikliklər əvvəl növbəyə düşür, sonra bazaya gedir: internet kəsilsə də itmir
+let Q=[],bad="",push=()=>{};try{Q=JSON.parse(localStorage.getItem("gq"))||[]}catch(e){}
+const queue=op=>{Q=[...Q.filter(x=>x.id!=op.id),op];try{localStorage.setItem("gq",JSON.stringify(Q))}catch(e){}push()};
 const local=()=>{try{localStorage.setItem("guests",JSON.stringify(G))}catch(e){}};
 let mt;const say=(t,undo)=>{$("mt").textContent=t;$("un").hidden=!undo;$("un").onclick=()=>{undo();$("ms").hidden=true};$("ms").hidden=false;clearTimeout(mt);mt=setTimeout(()=>$("ms").hidden=true,undo?7000:2600)};
-const put=async g=>{G=[g,...G.filter(x=>x.id!=g.id)].sort((a,b)=>b.t-a.t);draw();local()};
-const del=async g=>{G=G.filter(x=>x.id!=g.id);draw();local();say(g.name+" silindi",()=>put(g))};
+const put=async g=>{G=[g,...G.filter(x=>x.id!=g.id)].sort((a,b)=>b.t-a.t);draw();local();queue({o:"put",...g})};
+const del=async g=>{G=G.filter(x=>x.id!=g.id);draw();local();queue({o:"del",id:g.id});say(g.name+" silindi",()=>put(g))};
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m)}catch(e){say("Kopyalamaq alınmadı. Linki basıb saxlayaraq seçin.")}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const draw=()=>{const q=$("q").value.trim().toLocaleLowerCase("az"),L=G.filter(g=>g.name.toLocaleLowerCase("az").includes(q));$("g").textContent="";
  for(const g of L){const li=el("li",fresh.has(g.id)?"new":""),d=el("div");li.dataset.id=g.id;d.append(el("div","nm",call(g)),el("div","u",link(g)));
   const a=el("div","a"),c=el("button","c","Linki kopyala"),w=el("a","b","WhatsApp"),o=el("a","b","Bax"),s=el("label","s"),i=el("input"),x=el("button","","Sil");
-  c.onclick=()=>copy(link(g),g.name+" üçün link kopyalandı");w.href="https://wa.me/?text="+encodeURIComponent(text(g));o.href=link(g);w.target=o.target="_blank";w.rel=o.rel="noopener";o.hidden=!site.live;
+  c.onclick=()=>copy(link(g),g.name+" üçün link kopyalandı");w.onclick=()=>{if(!g.sent)setTimeout(()=>put({...g,sent:true}),300)};w.href="https://wa.me/?text="+encodeURIComponent(text(g));o.href=link(g);w.target=o.target="_blank";w.rel=o.rel="noopener";o.hidden=!site.live;
   i.type="checkbox";i.checked=!!g.sent;i.onchange=()=>put({...g,sent:i.checked});s.append(i,"Göndərildi");x.setAttribute("aria-label",g.name+": sil");x.onclick=()=>del(g);a.append(c,w,o,s,x);li.append(d,a);$("g").append(li)}
- fresh.clear();$("st").textContent=G.length?`${G.length} qonaq, ${G.filter(g=>g.sent).length} nəfərə göndərilib. Siyahı yalnız bu cihazda saxlanır.`:"";$("q").hidden=G.length<6;$("all").hidden=!G.length;
+ fresh.clear();$("st").textContent=G.length?`${G.length} qonaq, ${G.filter(g=>g.sent).length} nəfərə göndərilib. ${bad||"Paneli açan hər telefon eyni siyahını görür."}`:"";$("q").hidden=G.length<6;$("all").hidden=!G.length;
  $("em").hidden=!!L.length;$("em").textContent=!loaded?"Siyahı açılır":G.length?"Bu adda qonaq tapılmadı.":"Hələ qonaq yoxdur. Yuxarıda ilk adı yazın, linki burada görünəcək."};
 const h=()=>document.querySelector("[name=h]:checked").value;
 const pv=()=>{const n=$("n").value.split("\n").find(x=>x.trim())||"Arif Məmmədov";$("pn").textContent=call({name:n.trim(),h:h()});$("n").style.height="auto";$("n").style.height=Math.min(260,$("n").scrollHeight+2)+"px"};
@@ -114,6 +117,7 @@ $("f").onsubmit=e=>{e.preventDefault();if(!loaded)return say("Siyahı açılır,
 $("q").oninput=draw;$("all").onclick=()=>copy(G.map(g=>g.name+": "+link(g)).join("\n"),G.length+" link kopyalandı");
 pv();draw();
 try{G=JSON.parse(localStorage.getItem("guests"))||[]}catch(e){}loaded=true;draw();
+try{if(!localStorage.getItem("gsync"))for(const g of G)Q.push({o:"put",...g})}catch(e){} // köhnə, yalnız telefonda qalan siyahı da bazaya keçir
 
 // açar sözlər linkin # hissəsindən gəlir, serverə və koda düşmür
 let K={};try{K=JSON.parse(localStorage.getItem("panel"))||{}}catch(e){}
@@ -125,6 +129,15 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
   ["Xatirə dəftəri","Hər təbrik xalçanıza bir naxış toxuyur. Yalnız sizin üçündür.",bk]]){
   const li=el("li"),d=el("div"),a=el("div","a"),o=el("a",m?"b":"b c","Aç");d.append(el("h2","",t),el("p","",p));o.href=u;if(u.includes("#"))o.onclick=()=>{try{localStorage.setItem("fromPanel",Date.now())}catch(e){}};else{o.target="_blank";o.rel="noopener"}
   if(m){const c=el("button","c","Kopyala"),w=el("a","b","WhatsApp");c.onclick=()=>copy(u,m);w.href="https://wa.me/?text="+encodeURIComponent(msg);w.target="_blank";w.rel="noopener";a.append(c,w)}a.append(o);li.append(d,a);$("rows").append(li)}
+
+ // qonaq siyahısının sinxronu
+ let going=false,again=false;push=async()=>{if(going){again=true;return}going=true;const S=Q.slice();let nb="";
+  try{const j=await ask({action:"guests",ops:JSON.stringify(S)});Q=Q.filter(x=>!S.includes(x));let N=j.guests;for(const o of Q){N=N.filter(g=>g.id!=o.id);if(o.o=="put"){const{o:_,...g}=o;N.push(g)}}N.sort((a,b)=>b.t-a.t);
+   try{localStorage.setItem("gq",JSON.stringify(Q));localStorage.setItem("gsync","1")}catch(e){}
+   const f=L=>JSON.stringify(L.map(g=>[g.id,g.name,g.h,!!g.sent]));if(f(N)!=f(G)||bad){G=N;local();bad="";draw()}else G=N}
+  catch(e){nb=e.message=="key"?"Panelin linki düz deyil, siyahı yenilənmir.":Q.length?"Bağlantı yoxdur, dəyişikliklər internet gələndə özü göndəriləcək.":"Bağlantı yoxdur, siyahı köhnə ola bilər.";if(nb!=bad){bad=nb;draw()}}
+  going=false;if(again){again=false;push()}};
+ setInterval(()=>{if(!document.hidden)push()},15000);for(const n of["focus","online"])addEventListener(n,()=>push());document.addEventListener("visibilitychange",()=>{if(!document.hidden)push()});
 
  // foto albom: e-poçtla qeydiyyat, sonra dəvətnamədə görünür
  const API="https://script.google.com/macros/s/AKfycbwExQ56ItbbNOnPx4JThf3q4hlUfmzBMIP1gdBRNkNJ5vU_bKKX2-srkvjE7TjLRjy9Ig/exec",ask=async o=>{const j=await(await fetch(API,{method:"POST",body:new URLSearchParams({...o,key:K.k})})).json();if(!j.ok)throw Error(j.error);return j};
@@ -140,7 +153,7 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
   f.onsubmit=async e=>{e.preventDefault();const v=(u.value.match(/https:\/\/(?:photos\.app\.goo\.gl\/[\w-]{8,}|photos\.google\.com\/share\/[\w-]{10,}(?:\?key=[\w-]+)?)/)||[])[0];if(!okm()){er.textContent="E-poçtunuzu düzgün yazın.";m.focus();return}if(!v){er.textContent="Bu, Google Photos albomunun paylaşma linkinə oxşamır.";u.focus();return}
    k.disabled=true;k.textContent="Əlavə olunur";try{have(await ask({action:"albumset",url:v,mail:m.value.trim()}));say("Albom dəvətnamədə görünür")}catch(x){er.textContent=x.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Əlavə olunmadı. İnterneti yoxlayıb yenidən basın.";k.disabled=false;k.textContent="Dəvətnaməyə əlavə et"}};
   l.append(s1,s2,s3);f.append(l);if(j.url){const b=el("button","","Ləğv et");b.type="button";b.onclick=()=>have(j);const a=el("div","a");a.append(b);f.append(a)}A.append(f)};
- const get=async()=>{head("Albom yoxlanır");try{const j=await ask({action:"album"});j.url?have(j):form(j)}catch(e){head(e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Albom yoxlanmadı.");const b=el("button","","Yenidən yoxla"),a=el("div","a");b.onclick=get;a.append(b);A.append(a)}};get();
+ const get=async()=>{head("Albom yoxlanır");try{const j=await ask({action:"album"});j.url?have(j):form(j)}catch(e){head(e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Albom yoxlanmadı.");const b=el("button","","Yenidən yoxla"),a=el("div","a");b.onclick=get;a.append(b);A.append(a)}};get();push();
  $("pc").onclick=()=>copy(BASE+"panel/#"+new URLSearchParams(K),"Panelin linki kopyalandı");pv()}
 }
 </script>
