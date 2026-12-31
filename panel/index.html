@@ -142,6 +142,9 @@ pv();draw();
 try{G=JSON.parse(localStorage.getItem("guests"))||[]}catch(e){}loaded=true;draw();
 try{if(!localStorage.getItem("gsync"))for(const g of G)Q.push({o:"put",...g})}catch(e){} // köhnə, yalnız telefonda qalan siyahı da bazaya keçir
 
+// barmaqla sürüşdürəndə klaviatura bağlanır. Yazılan xananın öz içində sürüşdürmək bağlamır
+{let y0=null;addEventListener("touchstart",e=>{const a=document.activeElement;y0=e.touches.length==1&&a&&a.matches("input:not([type=radio]):not([type=checkbox]),textarea")&&!a.contains(e.target)?e.touches[0].clientY:null},{passive:true});
+addEventListener("touchmove",e=>{if(y0!=null&&Math.abs(e.touches[0].clientY-y0)>24){y0=null;document.activeElement.blur()}},{passive:true})}
 // açar sözlər linkin # hissəsindən gəlir, serverə və koda düşmür
 try{K=JSON.parse(localStorage.getItem("panel"))||{}}catch(e){}
 const H=new URLSearchParams(location.hash.slice(1));if(H.get("k")&&H.get("d")){K={k:H.get("k"),d:H.get("d")};try{localStorage.setItem("panel",JSON.stringify(K))}catch(e){}}

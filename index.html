@@ -641,6 +641,9 @@ let opened=false;try{opened=!!localStorage.getItem("opened")}catch(e){}
 addEventListener("scroll",()=>{if(!opened&&(inn()||scrollY>=gH)){opened=true;try{localStorage.setItem("opened",1)}catch(e){}}},{passive:true});
 if(mode=="live"&&opened&&!kept&&!location.hash)setTimeout(jump,60);
 
+// barmaqla sürüşdürəndə klaviatura bağlanır. Yazılan xananın öz içində sürüşdürmək bağlamır
+{let y0=null;addEventListener("touchstart",e=>{const a=document.activeElement;y0=e.touches.length==1&&a&&a.matches("input:not([type=radio]):not([type=checkbox]),textarea")&&!a.contains(e.target)?e.touches[0].clientY:null},{passive:true});
+addEventListener("touchmove",e=>{if(y0!=null&&Math.abs(e.touches[0].clientY-y0)>24){y0=null;document.activeElement.blur()}},{passive:true})}
 // kod yazılmır: dəftər və DJ siyahısı paneldəki linklə birbaşa açılır
 const auto=v=>{const[h,k]=(typeof v=="string"?v:location.hash).split("="),no="Bu səhifə yalnız sizə göndərilən linklə açılır.",go=(i,f,e)=>{if(W.api&&!k){$(e).textContent=no;return}$(i).value=decodeURIComponent(k||"");$(f).requestSubmit()};if(h=="#dj"&&$("db").hidden)go("dk","df","de");if(h=="#xatire"&&!$("bf").hidden)go("key","bf","be")};
 addEventListener("hashchange",auto);auto();
