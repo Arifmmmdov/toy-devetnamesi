@@ -235,7 +235,7 @@ section{padding:76px 26px}
 #dj h3{font:500 27px/1.2 var(--serif);margin:38px 0 0}#dj .sl .btn{min-height:50px;padding:10px 18px}#dj .em{margin-top:26px;font:500 24px/1.35 var(--serif)}
 @media(max-width:520px){#dj .sl li{grid-template-columns:72px minmax(0,1fr) auto;gap:11px}#dj .sl .th{width:72px}}
 </style>
-<div id="dj" hidden role="dialog" aria-label="DJ siyahısı"><div class="in"><button class="btn x" id="dx">Dəvətnaməyə qayıt</button><h2>DJ siyahısı</h2>
+<div id="dj" hidden role="dialog" aria-label="DJ siyahısı"><div class="in"><button class="btn x" id="dx" hidden>Dəvətnaməyə qayıt</button><h2>DJ siyahısı</h2>
 <form id="df"><input id="dk" type="hidden"><p id="de" role="alert" style="margin-top:14px"></p></form>
 <div id="db" hidden><p style="margin-top:12px">"Qoş" mahnını YouTube-da açır. Səslənən mahnı aşağıdakı siyahıya keçir, oradan yenidən qoşmaq olar.</p><ol class="sl" id="dl"></ol><p class="em" id="dn" hidden>Növbədə mahnı yoxdur. Qonaqlar əlavə edəndə burada görünəcək.</p><h3 id="dh" hidden>Səslənmiş mahnılar</h3><ol class="sl" id="dp"></ol></div></div></div>
 
@@ -278,7 +278,7 @@ section{padding:76px 26px}
 #bk .nv span{font-feature-settings:"lnum","tnum"}
 @media(max-width:800px){#bl .two{grid-template-columns:minmax(0,1fr);gap:40px}#bk{position:relative;top:0}#pg,#bk .leaf{padding:26px 22px 20px 32px}}
 </style>
-<div id="book" hidden role="dialog" aria-label="Xatirə dəftəri"><div class="in"><button class="btn x" id="bx">Dəvətnaməyə qayıt</button><h2>Xatirə dəftəri</h2>
+<div id="book" hidden role="dialog" aria-label="Xatirə dəftəri"><div class="in"><button class="btn x" id="bx" hidden>Dəvətnaməyə qayıt</button><h2>Xatirə dəftəri</h2>
 <form id="bf"><input id="key" type="hidden"><p id="be" role="alert" style="margin-top:14px"></p></form><div id="bl"></div></div></div>
 
 <script>
@@ -546,7 +546,10 @@ const hear=async(g,id,v)=>{if(snd){hush();v.textContent="Səsini dinlə";return}
  catch(e){if(snd==au){snd=null;v.textContent=e.name=="NotAllowedError"?"Yenidən basın":"Səs açılmadı, yenidən basın"}}};
 const route=v=>{const h=(typeof v=="string"?v:location.hash).split("=")[0],on=h=="#xatire"||h=="#dj";$("book").hidden=h!="#xatire";$("dj").hidden=h!="#dj";if(h=="#dj")load();document.body.classList.toggle("shut",on)};
 addEventListener("hashchange",route);route();
-$("bx").onclick=$("dx").onclick=()=>{hush();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}route("")};
+// qayıtma düyməsi yalnız paneldən gələndə var, linklə girən (DJ) panelin varlığını görmür
+let panel=false;if(W.api)try{panel=sessionStorage.getItem("panel")=="1"||Date.now()-localStorage.getItem("fromPanel")<3e4;localStorage.removeItem("fromPanel");if(panel)sessionStorage.setItem("panel","1")}catch(e){}
+for(const i of["bx","dx"]){$(i).hidden=W.api&&!panel;if(panel)$(i).textContent="Panelə qayıt"}
+$("bx").onclick=$("dx").onclick=()=>{hush();if(panel){location.href="panel/";return}try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}route("")};
 $("bf").onsubmit=async e=>{e.preventDefault();$("be").textContent="Açılır";
  if(!W.api){$("be").textContent="";show([["Sevginiz hər gün bir az da böyüsün. Ömür boyu xoşbəxt olun!",0],["Uzaqda olsam da, ürəyim sizinlədir. Ağ günlərə çıxın!",0],["",1],["Oğullu-qızlı olun, qoşa qarıyın.",0],["Eviniz həmişə gülüş səsi ilə dolsun. Bir-birinizin həm yoldaşı, həm də ən yaxın dostu olun. Çətin günlərdə bir-birinizə dayaq, xoş günlərdə sevinc olun. Toyunuz mübarək!",1],["Mübarəkdir! Toyda ən çox mən oynayacağam.",0],["Allah xoşbəxt eləsin.",0]].map(([wish,v],i)=>({name:"Nümunə qonaq "+(7-i),wish,demo:v,voice:v?"x":"",t:Date.now()-i*47e5})));return}
  try{const j=await call({action:"list",key:$("key").value});$("be").textContent="";show(j.rows)}catch(x){$("be").textContent=x.message=="key"?"Link düz deyil. Sizə göndərilən linki bütöv açın.":"Dəftər açılmadı. Bir az sonra yenidən cəhd edin."}};
