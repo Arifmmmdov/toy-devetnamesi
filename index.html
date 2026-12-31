@@ -141,7 +141,13 @@ section{padding:76px 26px}
 #num button{width:46px;height:46px;border:0;border-radius:50%;background:#e6cbb6;color:#3b0d15;font:500 24px/1 "Noto Sans",sans-serif;cursor:pointer}
 #num output{width:46px;text-align:center;font:600 32px/1 var(--serif);font-feature-settings:"lnum"}
 #vo{display:grid;grid-template-columns:1fr auto;gap:12px 18px;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid #d9b8a2}
-#rec{min-height:46px;padding:8px 18px;border:0;border-radius:3px;background:#e6cbb6;color:#3b0d15;font:600 15px "Noto Sans",sans-serif;cursor:pointer}#rec.on{background:var(--red);color:#fff}#au{grid-column:1/-1;width:100%}
+#vo{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+#rec{min-height:48px;padding:8px 20px;border:0;border-radius:3px;background:#e6cbb6;color:#3b0d15;font:600 15px "Noto Sans",sans-serif;cursor:pointer}#rec:disabled{opacity:.6;cursor:default}[data-s=rec] #rec{background:var(--red);color:#fff}
+.va{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}.ln{min-height:48px;padding:0 4px;border:0;background:none;color:#7a2a34;font:600 15px "Noto Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.vw{display:none;align-items:center;gap:12px;min-height:56px;padding:6px 14px 6px 8px;border-radius:3px;background:#fbf1e2}[data-s=rec] .vw,[data-s=ready] .vw{display:flex}
+#vc{flex:1;min-width:0;width:100%;height:36px}#vn{font-feature-settings:"lnum","tnum";font-size:15px;color:#3b0d15;min-width:2.6em;text-align:right}
+#vp{flex:none;display:none;width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:var(--red);color:#fff;cursor:pointer}#vp svg{display:block}[data-s=ready] #vp{display:block}#vp .pa,#vp.on .pl{display:none}#vp.on .pa{display:block}
+.dot{display:none;flex:none;width:12px;height:12px;margin:0 8px;border-radius:50%;background:var(--red);animation:dt 1s infinite alternate}[data-s=rec] .dot{display:block}@keyframes dt{to{opacity:.25}}
 #yaz .btn{width:100%;margin-top:32px;background:var(--red);color:#fff}#yaz .btn:hover{background:#a92638}
 #err{color:#a01226;font-weight:500;margin-top:14px;min-height:1.6em}
 #ok{text-align:center;padding:24px 0}
@@ -153,7 +159,9 @@ section{padding:76px 26px}
 <form id="f" novalidate><h2>Xoş sözünüzü yazın</h2><p class="l">Yazdıqlarınız birbaşa bəylə gəlinə çatır, yalnız onlar oxuyur.</p>
 <label class="f" for="who">Adınız və soyadınız<input id="who" maxlength="80" autocomplete="name"></label>
 <label class="f" for="wish">Xoş sözləriniz<textarea id="wish" maxlength="1000"></textarea></label>
-<div id="vo" data-x="voice"><p><b>Səsli təbrik</b><br><span id="vs">İstəsəniz, 30 saniyəlik səs də yazın.</span></p><button type="button" id="rec">Səs yaz</button><audio id="au" controls hidden></audio></div>
+<div id="vo" data-x="voice" data-s="idle"><p><b>Səsli təbrik</b><br><span id="vs" role="status">İstəsəniz, 30 saniyəlik səs də yazın.</span></p>
+<div class="vw"><button type="button" id="vp" aria-label="Dinlə"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><i class="dot"></i><canvas id="vc" aria-hidden="true"></canvas><span id="vn">0:00</span></div>
+<div class="va"><button type="button" id="rec">Səs yaz</button><button type="button" id="vx" class="ln" hidden></button></div></div>
 <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p id="err" role="alert"></p><button class="btn" id="send">Göndər</button></form>
 <div id="ok" hidden tabindex="-1"><h2 id="okh"></h2><blockquote id="okw"></blockquote><p class="n" id="okn"></p></div>
@@ -340,7 +348,7 @@ const music=on=>{$("mus").setAttribute("aria-pressed",on);clearInterval(fd);if(!
  song.volume=.05;song.play().then(()=>{wantM=false;clearInterval(fd);fd=setInterval(()=>{song.volume=Math.min(.8,song.volume+.05);if(song.volume>=.8)clearInterval(fd)},120)}).catch(()=>{})};
 $("mus").onclick=()=>{const on=!plays();music(on);box.set("mute",on?0:1)};
 let away=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){away=plays();if(away)music(false)}else if(away&&!box.get("mute")){away=false;wantM=true;music(true)}});
-const kickM=e=>{if(!wantM||document.hidden||!$("dj").hidden||!$("book").hidden||(e&&e.target.closest&&e.target.closest("#mus,#rec,#au,a")))return;music(true)};
+const kickM=e=>{if(!wantM||document.hidden||!$("dj").hidden||!$("book").hidden||(e&&e.target.closest&&e.target.closest("#mus,#vo,a")))return;music(true)};
 for(const k of["pointerdown","pointerup","touchend","click","keydown"])addEventListener(k,kickM,{passive:true,capture:true});
 if(!wantM)$("mus").setAttribute("aria-pressed",false);else setTimeout(kickM,0);
 
@@ -419,12 +427,12 @@ const call=async o=>{const r=await fetch(W.api,{method:"POST",body:new URLSearch
 // göndərilibsə, səhifə yenilənəndə də təşəkkür qalır (hər adlı link üçün ayrıca)
 const thanks=d=>{$("okh").textContent="Təşəkkür edirik";$("okw").textContent=d.w;$("okw").hidden=!d.w;$("okn").textContent=W.api?(d.w?"Sözləriniz":"Səsli təbrikiniz")+" bəylə gəlinə çatdı.":"Bu nümunə versiyadır, sözləriniz hələ heç yerə yazılmadı.";$("f").hidden=true;$("ok").hidden=false};
 {const d=(box.get("sent")||{})[guest||""];if(d)thanks(d)}
-$("f").onsubmit=async e=>{e.preventDefault();const name=$("who").value.trim(),wish=$("wish").value.trim();$("err").textContent="";
+$("f").onsubmit=async e=>{e.preventDefault();if(vs=="ask")return;if(take)await take.stop(true);va.pause();const name=$("who").value.trim(),wish=$("wish").value.trim();$("err").textContent="";
  if(!name){$("err").textContent="Adınızı yazın ki, sözlərin kimdən gəldiyi bilinsin.";$("who").focus();return}
  if(!wish&&!voice){$("err").textContent="Bir neçə xoş söz yazın və ya səsinizi yazın.";$("wish").focus();return}
  $("send").disabled=true;$("send").textContent="Göndərilir";
- try{if(W.api&&!$("hp").value)await call({action:"add",name,wish,answer:"Təbrik",count:0,voice:voice?await b64(voice):"",mime:voice?voice.type:""});
-  const d={w:wish,v:!!voice};box.set("sent",{...box.get("sent"),[guest||""]:d});thanks(d);$("ok").focus({preventScroll:true});document.activeElement.blur();setTimeout(()=>$("ok").scrollIntoView({behavior:still?"auto":"smooth",block:$("ok").offsetHeight<innerHeight?"center":"start"}),250)}
+ try{if(W.api&&!$("hp").value)await call({action:"add",name,wish,answer:"Təbrik",count:0,voice:voice?await b64(voice.b):"",mime:voice?voice.b.type:""});
+  const d={w:wish,v:!!voice};box.set("sent",{...box.get("sent"),[guest||""]:d});thanks(d);if(bgm){bgm=false;music(true)}$("ok").focus({preventScroll:true});document.activeElement.blur();setTimeout(()=>$("ok").scrollIntoView({behavior:still?"auto":"smooth",block:$("ok").offsetHeight<innerHeight?"center":"start"}),250)}
  catch(x){$("err").textContent="Göndərmək alınmadı. İnterneti yoxlayıb yenidən cəhd edin, yazdıqlarınız itməyib."}
  $("send").disabled=false;$("send").textContent="Göndər"};
 
@@ -487,12 +495,32 @@ const endParty=()=>{fw.classList.remove("on");clearTimeout(ft);setTimeout(()=>{i
 fw.onclick=endParty;$("again").onclick=party;tick();setInterval(tick,1000);
 
 // səsli təbrik
-let mr,voice=null,vt;const b64=b=>new Promise((ok,no)=>{const f=new FileReader;f.onload=()=>ok(f.result.split(",")[1]);f.onerror=no;f.readAsDataURL(b)});
-$("rec").onclick=async()=>{if(mr&&mr.state=="recording")return mr.stop();
- try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[];music(false);mr=new MediaRecorder(st,{audioBitsPerSecond:48000});mr.ondataavailable=e=>ch.push(e.data);
-  mr.onstop=()=>{clearInterval(vt);st.getTracks().forEach(t=>t.stop());voice=new Blob(ch,{type:mr.mimeType});$("au").src=URL.createObjectURL(voice);$("au").hidden=false;$("rec").textContent="Yenidən yaz";$("rec").className="";$("vs").textContent="Səsiniz hazırdır, dinləyib göndərə bilərsiniz."};
-  mr.start();let n=30;$("rec").textContent="Dayandır";$("rec").className="on";$("vs").textContent="Yazılır, 30 saniyə qalıb";vt=setInterval(()=>{$("vs").textContent=`Yazılır, ${--n} saniyə qalıb`;if(n<=0)mr.stop()},1000)}
- catch(e){$("vs").textContent=W.api?"Mikrofona icazə verilmədi. Brauzerdə icazəni açıb yenidən basın.":"Səs yazmaq açıq saytda işləyəcək, bu baxış versiyasıdır."}};
+// səsli təbrik: boş, yazılır, hazırdır. Yenidən yazanda köhnə səs yalnız "Ləğv et" üçün saxlanır
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader;f.onload=()=>ok(f.result.split(",")[1]);f.onerror=no;f.readAsDataURL(b)});
+let voice=null,old=null,take=null,vs="idle",bgm=false;const va=new Audio(),mmss=t=>"0:"+String(Math.min(59,Math.floor(t))).padStart(2,"0");
+const wave=(pk,done)=>{const c=$("vc"),d=Math.min(2,devicePixelRatio||1),w=c.clientWidth*d,h=c.clientHeight*d,x=c.getContext("2d");if(!w)return;c.width=w;c.height=h;const n=Math.max(12,w/d/6|0),live=done<0;for(let i=0;i<n;i++){let v;if(live)v=pk[pk.length-n+i]||0;else{const a=i*pk.length/n|0,b=Math.max(a+1,(i+1)*pk.length/n|0);v=Math.max(0,...pk.slice(a,b))}const y=Math.max(3*d,Math.min(1,v)*h);x.fillStyle=live||i/n<done?"#8e1b2e":"#cfae95";x.fillRect(i*w/n,(h-y)/2,3*d,y)}};
+const vset=(s,t)=>{vs=s;$("vo").dataset.s=s;$("rec").disabled=s=="ask";$("rec").textContent=s=="rec"?"Bitir":s=="ask"?"Mikrofon açılır":s=="ready"?"Yenidən yaz":"Səs yaz";
+ const x=s=="rec"?"Ləğv et":s=="ready"?"Sil":s=="idle"&&old?"Geri qaytar":"";$("vx").hidden=!x;$("vx").textContent=x;$("vs").textContent=t;
+ if(s=="ready"){$("vn").textContent=mmss(voice.sec);wave(voice.pk,0)}};
+const READY="Səsiniz hazırdır, \"Göndər\" basanda təbriklə birgə gedəcək.",IDLE="İstəsəniz, 30 saniyəlik səs də yazın.";
+const back=t=>{if(old){voice=old;old=null;vset("ready",t||READY)}else vset("idle",t||IDLE);if(bgm&&!voice){bgm=false;music(true)}};
+va.ontimeupdate=()=>{if(vs=="ready"&&!va.paused){$("vn").textContent=mmss(va.currentTime);wave(voice.pk,va.currentTime/voice.sec)}};
+va.onplay=va.onpause=va.onended=e=>{const on=e.type=="play";$("vp").classList.toggle("on",on);$("vp").setAttribute("aria-label",on?"Dayandır":"Dinlə");if(e.type=="ended"){va.currentTime=0;if(vs=="ready"){$("vn").textContent=mmss(voice.sec);wave(voice.pk,0)}}};
+$("vp").onclick=()=>{if(!va.paused)return va.pause();if(plays()){bgm=true;music(false)}if(va.src!=voice.url)va.src=voice.url;va.play().catch(()=>{$("vs").textContent="Səs oxunmadı, yenidən yazın."})};
+const record=async()=>{va.pause();$("err").textContent="";const had=voice;vset("ask","Brauzer soruşsa, mikrofona icazə verin.");let st;
+ try{if(!window.MediaRecorder)throw 0;st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){vset(had?"ready":"idle",W.api?"Mikrofon açılmadı. Brauzerdə icazəni yoxlayıb yenidən basın.":"Səs yazmaq açıq saytda işləyəcək, bu baxış versiyasıdır.");return}
+ if(plays()){bgm=true;music(false)}old=had;voice=null;const k=take={ch:[],pk:[],keep:true,t0:performance.now()};let cx,an,bf;
+ try{cx=new(window.AudioContext||webkitAudioContext)();an=cx.createAnalyser();an.fftSize=1024;bf=new Uint8Array(1024);cx.createMediaStreamSource(st).connect(an);cx.resume().catch(()=>{})}catch(e){an=null}
+ const mr=new MediaRecorder(st,{audioBitsPerSecond:48000});mr.ondataavailable=e=>e.data.size&&k.ch.push(e.data);
+ k.end=new Promise(done=>{mr.onstop=()=>{clearInterval(k.tm);st.getTracks().forEach(t=>t.stop());cx&&cx.close().catch(()=>{});const sec=Math.min(30,(performance.now()-k.t0)/1e3);take=null;
+  if(!k.keep)back();else if(sec<1||!k.ch.length)back(old?"Yazı çox qısa oldu, əvvəlki səsiniz qaldı.":"Yazı çox qısa oldu, yenidən basıb danışın.");
+  else{const b=new Blob(k.ch,{type:mr.mimeType});voice={b,sec,pk:k.pk,url:URL.createObjectURL(b)};old=null;vset("ready",READY)}done()}});
+ k.stop=keep=>{k.keep=keep;if(mr.state!="inactive")mr.stop();return k.end};
+ mr.start();vset("rec","Yazılır, danışın. Ən çoxu 30 saniyə.");$("vn").textContent="0:00";
+ k.tm=setInterval(()=>{let m=.12;if(an){an.getByteTimeDomainData(bf);m=0;for(const v of bf)m=Math.max(m,Math.abs(v-128)/128);m=Math.sqrt(m)}k.pk.push(m);const t=(performance.now()-k.t0)/1e3;$("vn").textContent=mmss(t);wave(k.pk,-1);if(t>=30)k.stop(true)},100)};
+$("rec").onclick=()=>take?take.stop(true):record();
+$("vx").onclick=()=>{if(take)return take.stop(false);if(vs=="ready"){va.pause();old=voice;voice=null;vset("idle","Səs silindi.");if(bgm){bgm=false;music(true)}$("rec").focus({preventScroll:true})}else back()};
+addEventListener("resize",()=>{if(vs=="ready")wave(voice.pk,va.paused?0:va.currentTime/voice.sec)});
 
 // baxış paneli yalnız nümunə versiyada
 if(!W.api){$("lab0").hidden=false;$("lab0").onclick=()=>{$("pan").hidden=false;$("lab0").hidden=true};$("px").onclick=()=>{$("pan").hidden=true;$("lab0").hidden=false};
