@@ -427,7 +427,7 @@ $("f").onsubmit=async e=>{e.preventDefault();const name=$("who").value.trim(),wi
  if(!wish&&!voice){$("err").textContent="Bir neçə xoş söz yazın və ya səsinizi yazın.";$("wish").focus();return}
  $("send").disabled=true;$("send").textContent="Göndərilir";
  try{if(W.api&&!$("hp").value)await call({action:"add",name,wish,answer:"Təbrik",count:0,voice:voice?await b64(voice):"",mime:voice?voice.type:""});
-  const d={w:wish,v:!!voice};box.set("sent",{...box.get("sent"),[guest||""]:d});thanks(d);$("ok").focus({preventScroll:true});$("yaz").scrollIntoView({behavior:still?"auto":"smooth"})}
+  const d={w:wish,v:!!voice};box.set("sent",{...box.get("sent"),[guest||""]:d});thanks(d);$("ok").focus({preventScroll:true});document.activeElement.blur();setTimeout(()=>$("ok").scrollIntoView({behavior:still?"auto":"smooth",block:$("ok").offsetHeight<innerHeight?"center":"start"}),250)}
  catch(x){$("err").textContent="Göndərmək alınmadı. İnterneti yoxlayıb yenidən cəhd edin, yazdıqlarınız itməyib."}
  $("send").disabled=false;$("send").textContent="Göndər"};
 

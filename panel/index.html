@@ -57,7 +57,7 @@ button:hover,.b:hover{background:#dcb99f}
 <div id="pg" hidden><section id="pl" class="in"><h1>Nicat və Mahizər, toy paneli</h1><p>Lazım olan hər link buradadır. Kopyalayıb göndərmək kifayətdir.</p><ul id="rows"></ul><div id="al"></div></section>
 <header id="top"><div class="in"><form id="f"><h2>Adlı dəvət linki</h2>
 <label for="n">Adı yazın və Enter basın. Siyahını birdən yapışdırsanız, hər sətir bir qonaq olur.</label>
-<textarea id="n" rows="1" enterkeyhint="done" placeholder="Elvin Məmmədov" autocomplete="off"></textarea>
+<textarea id="n" rows="1" enterkeyhint="done" placeholder="Arif Məmmədov" autocomplete="off"></textarea>
 <fieldset id="hs" aria-label="Müraciət"><label><input type="radio" name="h" id="h0" value="" checked><span>Hörmətli</span></label><label><input type="radio" name="h" id="h1" value="e"><span>Əziz</span></label><label><input type="radio" name="h" id="h2" value="x"><span>Yalnız ad</span></label></fieldset>
 <button id="go">Link yarat</button></form>
 <div id="pv" aria-hidden="true"><div><b id="pn"></b><p>toyumuza dəvətlisiniz</p><i>Nicat və Mahizər</i></div></div></div></header>
@@ -97,20 +97,20 @@ const del=async g=>{G=G.filter(x=>x.id!=g.id);draw();local();say(g.name+" silind
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m)}catch(e){say("Kopyalamaq alınmadı. Linki basıb saxlayaraq seçin.")}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const draw=()=>{const q=$("q").value.trim().toLocaleLowerCase("az"),L=G.filter(g=>g.name.toLocaleLowerCase("az").includes(q));$("g").textContent="";
- for(const g of L){const li=el("li",fresh.has(g.id)?"new":""),d=el("div");d.append(el("div","nm",call(g)),el("div","u",link(g)));
+ for(const g of L){const li=el("li",fresh.has(g.id)?"new":""),d=el("div");li.dataset.id=g.id;d.append(el("div","nm",call(g)),el("div","u",link(g)));
   const a=el("div","a"),c=el("button","c","Linki kopyala"),w=el("a","b","WhatsApp"),o=el("a","b","Bax"),s=el("label","s"),i=el("input"),x=el("button","","Sil");
   c.onclick=()=>copy(link(g),g.name+" üçün link kopyalandı");w.href="https://wa.me/?text="+encodeURIComponent(text(g));o.href=link(g);w.target=o.target="_blank";w.rel=o.rel="noopener";o.hidden=!site.live;
   i.type="checkbox";i.checked=!!g.sent;i.onchange=()=>put({...g,sent:i.checked});s.append(i,"Göndərildi");x.setAttribute("aria-label",g.name+": sil");x.onclick=()=>del(g);a.append(c,w,o,s,x);li.append(d,a);$("g").append(li)}
  fresh.clear();$("st").textContent=G.length?`${G.length} qonaq, ${G.filter(g=>g.sent).length} nəfərə göndərilib. Siyahı yalnız bu cihazda saxlanır.`:"";$("q").hidden=G.length<6;$("all").hidden=!G.length;
  $("em").hidden=!!L.length;$("em").textContent=!loaded?"Siyahı açılır":G.length?"Bu adda qonaq tapılmadı.":"Hələ qonaq yoxdur. Yuxarıda ilk adı yazın, linki burada görünəcək."};
 const h=()=>document.querySelector("[name=h]:checked").value;
-const pv=()=>{const n=$("n").value.split("\n").find(x=>x.trim())||"Elvin Məmmədov";$("pn").textContent=call({name:n.trim(),h:h()});$("n").style.height="auto";$("n").style.height=Math.min(260,$("n").scrollHeight+2)+"px"};
+const pv=()=>{const n=$("n").value.split("\n").find(x=>x.trim())||"Arif Məmmədov";$("pn").textContent=call({name:n.trim(),h:h()});$("n").style.height="auto";$("n").style.height=Math.min(260,$("n").scrollHeight+2)+"px"};
 $("n").oninput=$("hs").onchange=pv;
 $("n").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("f").requestSubmit()}};
 $("f").onsubmit=e=>{e.preventDefault();if(!loaded)return say("Siyahı açılır, bir saniyə gözləyin");
  const names=$("n").value.split(/\n/).map(x=>x.replace(/_/g," ").replace(/\s+/g," ").trim().slice(0,60)).filter(Boolean);if(!names.length)return $("n").focus();
  const t=Date.now(),k=h();let add=0,dup=0;names.forEach((name,i)=>{if(G.some(g=>g.name.toLocaleLowerCase("az")==name.toLocaleLowerCase("az")&&g.h==k)){dup++;return}const g={id:"g"+(t-i).toString(36)+Math.random().toString(36).slice(2,7),name,h:k,t:t-i,sent:false};fresh.add(g.id);add++;const keep=new Set(fresh);put(g);keep.forEach(x=>fresh.add(x))});
- draw();$("n").value="";pv();$("n").focus();say(add?(add>1?add+" link hazırdır":names[0]+" üçün link hazırdır")+(dup?`, ${dup} ad artıq var idi`:""):"Bu ad artıq siyahıdadır")};
+ $("q").value="";draw();$("n").value="";pv();$("n").blur();{const g=G.find(g=>g.h==k&&g.name.toLocaleLowerCase("az")==names[0].toLocaleLowerCase("az")),li=g&&[...$("g").children].find(x=>x.dataset.id==g.id);if(li)setTimeout(()=>{li.classList.remove("new");void li.offsetWidth;li.classList.add("new");li.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})},250)}say(add?(add>1?add+" link hazırdır":names[0]+" üçün link hazırdır")+(dup?`, ${dup} ad artıq var idi`:""):"Bu ad artıq siyahıdadır")};
 $("q").oninput=draw;$("all").onclick=()=>copy(G.map(g=>g.name+": "+link(g)).join("\n"),G.length+" link kopyalandı");
 pv();draw();
 try{G=JSON.parse(localStorage.getItem("guests"))||[]}catch(e){}loaded=true;draw();
