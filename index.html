@@ -75,7 +75,7 @@ section{padding:76px 26px}
 <div id="page">
 <div id="pin"><header id="hero"><div class="ph" role="img" aria-label="Qürub vaxtı daş tağın altından əl-ələ keçən bəy və gəlin, milli geyimdə"></div><canvas id="mote" aria-hidden="true"></canvas>
 <div id="nm"><h1><span data-n="a">Nicat</span><i>və</i><span data-n="b">Mahizər</span></h1></div><p class="dt" data-f="long"></p></header></div>
-<button id="mus" aria-pressed="false" aria-label="Musiqi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="off" d="M3 3l18 18"/></svg></button>
+<button id="mus" aria-pressed="true" aria-label="Musiqi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="off" d="M3 3l18 18"/></svg></button>
 <main>
 
 <style>
@@ -343,9 +343,14 @@ const note=(m,t,g)=>{const s=ac.createBufferSource(),a=ac.createGain();s.buffer=
 const CH=[[45,52,57,60],[41,53,57,60],[48,52,55,60],[43,50,55,59],[45,52,57,60],[38,50,53,57],[40,52,56,59],[45,52,57,60]],
  ML=[[76,0,0,74,72,74],[72,0,0,69,0,0],[67,0,72,74,0,72],[71,0,0,74,0,0],[76,0,77,76,74,72],[74,0,0,69,0,72],[71,0,68,71,0,74],[69,0,0,0,0,0]];
 const pump=()=>{while(nx<ac.currentTime+.5){const b=(st/6|0)%8,i=st%6,c=CH[b];note(c[[0,1,2,3,2,1][i]],nx,i?.2:.42);const m=ML[b][i];if(m&&st>=24)note(m,nx+.012,.5);nx+=.34;st++}};
-const music=on=>{try{if(on){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.gain.value=.55;const v=room(),w=ac.createGain();w.gain.value=.35;out.connect(ac.destination);out.connect(v).connect(w).connect(ac.destination)}ac.resume();nx=ac.currentTime+.15;clearInterval(tm);tm=setInterval(pump,150)}else{clearInterval(tm);ac&&ac.suspend()}$("mus").setAttribute("aria-pressed",on)}catch(e){}};
-$("mus").onclick=()=>music($("mus").getAttribute("aria-pressed")!="true");
-document.addEventListener("visibilitychange",()=>document.hidden&&ac&&music(false));
+// musiqi açıq başlayır: brauzer icazə verirsə dərhal, vermirsə qonağın ilk toxunuşunda. Söndürən qonaqda sönülü qalır
+let wantM=!box.get("mute");const plays=()=>!!ac&&ac.state=="running"&&$("mus").getAttribute("aria-pressed")=="true";
+const music=on=>{try{if(on){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.gain.value=0;ac.onstatechange=()=>{if(ac.state=="running"){wantM=false;out.gain.setTargetAtTime(.55,ac.currentTime,.7)}};const v=room(),w=ac.createGain();w.gain.value=.35;out.connect(ac.destination);out.connect(v).connect(w).connect(ac.destination)}ac.resume().catch(()=>{});nx=ac.currentTime+.15;clearInterval(tm);tm=setInterval(pump,150)}else{wantM=false;clearInterval(tm);ac&&ac.suspend()}$("mus").setAttribute("aria-pressed",on)}catch(e){}};
+$("mus").onclick=()=>{const on=!plays();music(on);box.set("mute",on?0:1)};
+let away=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){away=plays();if(away)music(false)}else if(away&&!box.get("mute")){away=false;wantM=true;music(true)}});
+const kickM=e=>{if(!wantM||document.hidden||!$("dj").hidden||!$("book").hidden||(e&&e.target.closest&&e.target.closest("#mus,#rec,#au,a")))return;if(ac)ac.resume().catch(()=>{});else music(true)};
+for(const k of["pointerdown","pointerup","touchend","click","keydown"])addEventListener(k,kickM,{passive:true,capture:true});
+if(!wantM)$("mus").setAttribute("aria-pressed",false);else setTimeout(kickM,0);
 
 // xalça 3D-də açılır
 const cv=$("gl"),gl=cv.getContext("webgl2",{antialias:true,alpha:false});
@@ -416,7 +421,6 @@ const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
 im.onload=()=>{try{gl&&setup(im)}catch(e){console.error(e);ready=false}if(!ready){cov.classList.add("nogl");cv.hidden=true;$("flat").children[2].innerText=W.a+"\nvə\n"+W.b}last=-1;kick()};im.src="rug.jpg";
 addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);kick();
 // brauzer səsə yalnız ilk toxunuşdan sonra icazə verir
-addEventListener("click",e=>{if(!ac&&!e.target.closest("#mus,#yaz,#book,a"))music(true)});
 
 // cavab və xoş sözlər
 const call=async o=>{const r=await fetch(W.api,{method:"POST",body:new URLSearchParams(o)});const j=await r.json();if(!j.ok)throw Error(j.error||"x");return j};
