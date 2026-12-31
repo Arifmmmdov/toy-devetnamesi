@@ -50,6 +50,11 @@ button:hover,.b:hover{background:#dcb99f}
 #al li{display:block;border:0;padding:0 0 0 44px;position:relative;counter-increment:s}#al li::before{content:counter(s);position:absolute;left:0;top:-4px;font:600 34px/1 var(--serif);font-feature-settings:"lnum";color:var(--red)}
 #al input{width:100%;max-width:460px;min-height:50px;margin:8px 0 10px;padding:10px 14px;border:1px solid #a8796a;border-radius:3px;background:#fff;color:var(--ink);font:16px "Noto Sans",sans-serif;display:block}
 #al .er{color:var(--red);font-weight:600;min-height:1.6em}
+/* yüklənmə: kiçik xalça ilmə-ilmə toxunur */
+.ld{display:flex;align-items:center;gap:18px;padding:22px 0;color:inherit;font:500 23px/1.25 var(--serif);opacity:0;animation:ldin .3s .2s forwards}@keyframes ldin{to{opacity:1}}
+.ld canvas{flex:none;width:68px;height:80px;border-top:7px solid #8a5a32;border-radius:4px 4px 0 0;background:repeating-linear-gradient(90deg,#d9bf9c 0 1px,transparent 1px 4px)}
+.wait{position:relative;overflow:hidden;opacity:1!important}.wait::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;background:repeating-linear-gradient(90deg,#1d2b47 0 6px,#f4e4d2 6px 9px,#8a1c28 9px 15px,#f4e4d2 15px 18px);animation:wv 1.5s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes wv{0%{clip-path:inset(0 100% 0 0)}55%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
 #no{min-height:100svh;display:grid;align-content:center;gap:12px}#no h1{font-size:40px}
 #own{border-top:1px solid #d9b8a2;padding:26px 0 0;margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
 </style>
@@ -85,7 +90,25 @@ button:hover,.b:hover{background:#dcb99f}
 <script>
 {
 const $=i=>document.getElementById(i),BASE=new URL("../",location.href.split(/[?#]/)[0]).href;
-let G=[],site={base:BASE,live:true},fresh=new Set,loaded=false;
+const MOT=[
+ "......a|.....aa|....aaa|..aaabb|..abbbb|.aabbcc|aaabbcc",
+ ".aaa...|a...a..|a.a.a.a|a.aaa.a|.a...aa|..aaaab|....abc",
+ "......a|.....aa|....aba|...abca|..abcaa|.abcaab|abcaabc",
+ "....c.c|....ccc|.....cc|...aaaa|..aaaaa|.aaabba|.aabbcb|.aabcbc|.aabbcb|.aaabba|..aaaaa|...aaaa|.....aa",
+ "......b|.....bb|....bba|...bbcb|..bbabb|.bbbbba|..bbcbb|.bbbbba|bbabbcb|.bbbbba|......a|.....aa|...cccc",
+ ".aa....|aaca...|..aa...|..aaa..|.aaaaa.|aaabba.|aabbaa.|.aaaa..|..b.b..|..b.b..|.bb.bb.|.......|ccccccc",
+ "......a|...a.aa|..aa.ab|..aaabb|..aabbc|...aabb|....aaa|......b|..b...b|...bb.b|....bbb|......b|.....bb",
+ ".......|..aa...|.aaaa..|aaabaa.|aabbbaa|aabcbba|aaabbcb|.aaabbb|..aaabb|...aaab|....aaa|.....aa|......a",
+ "........aaa..|.......a...a.|.......a..aa.|......aa.....|.....aaaa....|....aabbaa...|...aabccbaa..|...abccccba..|...abcbbcba..|...aabccbaa..|....aabbaa...|.....aaaa....|......aa....."
+].map(t=>{let q=t.split("|").map(x=>x.length==7?x+[...x.slice(0,6)].reverse().join(""):x);if(q.length==7)q=[...q,...q.slice(0,6).reverse()];return q});
+const INK=[["#8a1c28","#e8cf9a","#1d2b47","#f4e4d2"],["#1d2b47","#d08a45","#f4e4d2","#b23a43"],["#bd883f","#6d1420","#1d2b47","#f8ead6"],["#4a5738","#e8cf9a","#8a1c28","#f4e4d2"]];
+const knots=(w,h,k,at)=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=w*k;c.height=h*k;for(let j=0;j<h;j++)for(let i=0;i<w;i++){x.fillStyle=at(i,j);x.fillRect(i*k,j*k,k,k);const v=(i*73+j*151+i*j*7)%10;x.fillStyle=v<5?`rgba(0,0,0,${v*.022})`:`rgba(255,240,210,${(v-5)*.02})`;x.fillRect(i*k,j*k,k,k);x.fillStyle="rgba(0,0,0,.2)";x.fillRect(i*k,j*k+k-1,k,1);x.fillRect(i*k,j*k,1,k)}return c};
+const tile=(g,k)=>{const m=MOT[g.m],p=INK[g.p];return knots(17,17,k,(i,j)=>{const ch=(m[j-2]||"")[i-2]||".",e=Math.min(i,j,16-i,16-j);return ch!="."?p["abc".indexOf(ch)+1]:e==0&&(i+j)%2?p[1]:p[0]})};
+const ilme=(label,at=0)=>{const d=document.createElement("div"),c=document.createElement("canvas"),t=document.createElement("span");d.className="ld";d.setAttribute("role","status");t.textContent=label;d.append(c,t);c.width=c.height=17*8;c.height=17*8;
+ const x=c.getContext("2d"),quiet=matchMedia("(prefers-reduced-motion:reduce)").matches;let g,im,n=0,t0=0,k=at;const pick=()=>{im=tile({m:k%MOT.length,p:(k*3+1)%4},8);k++;x.clearRect(0,0,136,136);n=0;t0=0};pick();if(quiet){x.drawImage(im,0,0);return d}
+ // aşağıdan yuxarı, bir sıra sola, bir sıra sağa: əsl toxuma kimi
+ let miss=0;const go=t=>{if(!d.isConnected){if(miss++>30)return}else{miss=0;t0=t0||t;const w=Math.min(289,Math.floor((t-t0)/5.2));for(;n<w;n++){const r=16-(n/17|0),i=n%17,col=r%2?16-i:i;x.drawImage(im,col*8,r*8,8,8,col*8,r*8,8,8)}if(t-t0>2100)pick()}requestAnimationFrame(go)};requestAnimationFrame(go);return d};
+let K={};let G=[],site={base:BASE,live:true},fresh=new Set,loaded=false,synced=false;
 const TO={"ə":"e_","ı":"i_","ö":"o_","ü":"u_","ş":"s_","ç":"c_","ğ":"g_","İ":"I_","Ə":"E_","Ö":"O_","Ü":"U_","Ş":"S_","Ç":"C_","Ğ":"G_"};
 const enc=s=>encodeURIComponent([...s.replace(/_/g," ").replace(/\s+/g," ").trim()].map(c=>c==" "?"-":c=="-"?"--":TO[c]||c).join(""));
 const link=g=>site.base+"?q="+enc(g.name)+(g.h?"&h="+g.h:""),call=g=>(({"":"Hörmətli ",e:"Əziz ",x:""})[g.h]??"")+g.name;
@@ -105,12 +128,12 @@ const draw=()=>{const q=$("q").value.trim().toLocaleLowerCase("az"),L=G.filter(g
   c.onclick=()=>copy(link(g),g.name+" üçün link kopyalandı");w.onclick=()=>{if(!g.sent)setTimeout(()=>put({...g,sent:true}),300)};w.href="https://wa.me/?text="+encodeURIComponent(text(g));o.href=link(g);w.target=o.target="_blank";w.rel=o.rel="noopener";o.hidden=!site.live;
   i.type="checkbox";i.checked=!!g.sent;i.onchange=()=>put({...g,sent:i.checked});s.append(i,"Göndərildi");x.setAttribute("aria-label",g.name+": sil");x.onclick=()=>del(g);a.append(c,w,o,s,x);li.append(d,a);$("g").append(li)}
  fresh.clear();$("st").textContent=G.length?`${G.length} qonaq, ${G.filter(g=>g.sent).length} nəfərə göndərilib. ${bad||"Paneli açan hər telefon eyni siyahını görür."}`:"";$("q").hidden=G.length<6;$("all").hidden=!G.length;
- $("em").hidden=!!L.length;$("em").textContent=!loaded?"Siyahı açılır":G.length?"Bu adda qonaq tapılmadı.":"Hələ qonaq yoxdur. Yuxarıda ilk adı yazın, linki burada görünəcək."};
+ $("em").hidden=!!L.length;if(!synced&&!G.length&&K.k){if(!$("em").querySelector(".ld")){$("em").textContent="";$("em").append(ilme("Qonaq siyahısı yüklənir",3))}return}$("em").textContent=!loaded?"Siyahı açılır":G.length?"Bu adda qonaq tapılmadı.":"Hələ qonaq yoxdur. Yuxarıda ilk adı yazın, linki burada görünəcək."};
 const h=()=>document.querySelector("[name=h]:checked").value;
 const pv=()=>{const n=$("n").value.split("\n").find(x=>x.trim())||"Arif Məmmədov";$("pn").textContent=call({name:n.trim(),h:h()});$("n").style.height="auto";$("n").style.height=Math.min(260,$("n").scrollHeight+2)+"px"};
 $("n").oninput=$("hs").onchange=pv;
 $("n").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("f").requestSubmit()}};
-$("f").onsubmit=e=>{e.preventDefault();if(!loaded)return say("Siyahı açılır, bir saniyə gözləyin");
+$("f").onsubmit=e=>{e.preventDefault();if(!loaded)return say("Siyahı yüklənir, bir saniyə gözləyin");
  const names=$("n").value.split(/\n/).map(x=>x.replace(/_/g," ").replace(/\s+/g," ").trim().slice(0,60)).filter(Boolean);if(!names.length)return $("n").focus();
  const t=Date.now(),k=h();let add=0,dup=0;names.forEach((name,i)=>{if(G.some(g=>g.name.toLocaleLowerCase("az")==name.toLocaleLowerCase("az")&&g.h==k)){dup++;return}const g={id:"g"+(t-i).toString(36)+Math.random().toString(36).slice(2,7),name,h:k,t:t-i,sent:false};fresh.add(g.id);add++;const keep=new Set(fresh);put(g);keep.forEach(x=>fresh.add(x))});
  $("q").value="";draw();$("n").value="";pv();$("n").blur();{const g=G.find(g=>g.h==k&&g.name.toLocaleLowerCase("az")==names[0].toLocaleLowerCase("az")),li=g&&[...$("g").children].find(x=>x.dataset.id==g.id);if(li)setTimeout(()=>{li.classList.remove("new");void li.offsetWidth;li.classList.add("new");li.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})},250)}say(add?(add>1?add+" link hazırdır":names[0]+" üçün link hazırdır")+(dup?`, ${dup} ad artıq var idi`:""):"Bu ad artıq siyahıdadır")};
@@ -120,13 +143,13 @@ try{G=JSON.parse(localStorage.getItem("guests"))||[]}catch(e){}loaded=true;draw(
 try{if(!localStorage.getItem("gsync"))for(const g of G)Q.push({o:"put",...g})}catch(e){} // köhnə, yalnız telefonda qalan siyahı da bazaya keçir
 
 // açar sözlər linkin # hissəsindən gəlir, serverə və koda düşmür
-let K={};try{K=JSON.parse(localStorage.getItem("panel"))||{}}catch(e){}
+try{K=JSON.parse(localStorage.getItem("panel"))||{}}catch(e){}
 const H=new URLSearchParams(location.hash.slice(1));if(H.get("k")&&H.get("d")){K={k:H.get("k"),d:H.get("d")};try{localStorage.setItem("panel",JSON.stringify(K))}catch(e){}}
 $("pg").hidden=!K.k;$("no").hidden=!!K.k;
 if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeURIComponent(K.k);
  for(const[t,p,u,m,msg]of[["Ümumi dəvət","Hamıya göndərilən link, qonağın adı yazılmır.",BASE,"Dəvət linki kopyalandı","Sizi toyumuza dəvət edirik. Dəvətnaməniz: "+BASE],
   ["DJ üçün mahnı siyahısı","DJ-yə göndərin, link birbaşa açılır.",dj,"DJ linki kopyalandı","Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı səslənmişlər siyahısına keçir, oradan yenidən qoşa bilərsiniz."],
-  ["Xatirə dəftəri","Hər təbrik xalçanıza bir naxış toxuyur. Yalnız sizin üçündür.",bk]]){
+  ["Ürək sözləri","Qonaqların sizə yazdığı və səslə dediyi sözlər. Yalnız sizin üçündür.",bk]]){
   const li=el("li"),d=el("div"),a=el("div","a"),o=el("a",m?"b":"b c","Aç");d.append(el("h2","",t),el("p","",p));o.href=u;if(u.includes("#"))o.onclick=()=>{try{localStorage.setItem("fromPanel",Date.now())}catch(e){}};else{o.target="_blank";o.rel="noopener"}
   if(m){const c=el("button","c","Kopyala"),w=el("a","b","WhatsApp");c.onclick=()=>copy(u,m);w.href="https://wa.me/?text="+encodeURIComponent(msg);w.target="_blank";w.rel="noopener";a.append(c,w)}a.append(o);li.append(d,a);$("rows").append(li)}
 
@@ -136,7 +159,7 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
    try{localStorage.setItem("gq",JSON.stringify(Q));localStorage.setItem("gsync","1")}catch(e){}
    const f=L=>JSON.stringify(L.map(g=>[g.id,g.name,g.h,!!g.sent]));if(f(N)!=f(G)||bad){G=N;local();bad="";draw()}else G=N}
   catch(e){nb=e.message=="key"?"Panelin linki düz deyil, siyahı yenilənmir.":Q.length?"Bağlantı yoxdur, dəyişikliklər internet gələndə özü göndəriləcək.":"Bağlantı yoxdur, siyahı köhnə ola bilər.";if(nb!=bad){bad=nb;draw()}}
-  going=false;if(again){again=false;push()}};
+  going=false;if(!synced){synced=true;draw()}if(again){again=false;push()}};
  setInterval(()=>{if(!document.hidden)push()},15000);for(const n of["focus","online"])addEventListener(n,()=>push());document.addEventListener("visibilitychange",()=>{if(!document.hidden)push()});
 
  // foto albom: e-poçtla qeydiyyat, sonra dəvətnamədə görünür
@@ -151,9 +174,9 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
   const okm=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
   g.onclick=()=>{if(!okm()){er.textContent="Əvvəlcə e-poçtunuzu düzgün yazın.";m.focus();return}er.textContent="";open("https://accounts.google.com/AccountChooser?Email="+encodeURIComponent(m.value.trim())+"&continue="+encodeURIComponent("https://photos.google.com/albums"),"_blank","noopener")};
   f.onsubmit=async e=>{e.preventDefault();const v=(u.value.match(/https:\/\/(?:photos\.app\.goo\.gl\/[\w-]{8,}|photos\.google\.com\/share\/[\w-]{10,}(?:\?key=[\w-]+)?)/)||[])[0];if(!okm()){er.textContent="E-poçtunuzu düzgün yazın.";m.focus();return}if(!v){er.textContent="Bu, Google Photos albomunun paylaşma linkinə oxşamır.";u.focus();return}
-   k.disabled=true;k.textContent="Əlavə olunur";try{have(await ask({action:"albumset",url:v,mail:m.value.trim()}));say("Albom dəvətnamədə görünür")}catch(x){er.textContent=x.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Əlavə olunmadı. İnterneti yoxlayıb yenidən basın.";k.disabled=false;k.textContent="Dəvətnaməyə əlavə et"}};
+   k.disabled=true;k.classList.add("wait");k.textContent="Əlavə olunur";try{have(await ask({action:"albumset",url:v,mail:m.value.trim()}));say("Albom dəvətnamədə görünür")}catch(x){er.textContent=x.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Əlavə olunmadı. İnterneti yoxlayıb yenidən basın.";k.disabled=false;k.classList.remove("wait");k.textContent="Dəvətnaməyə əlavə et"}};
   l.append(s1,s2,s3);f.append(l);if(j.url){const b=el("button","","Ləğv et");b.type="button";b.onclick=()=>have(j);const a=el("div","a");a.append(b);f.append(a)}A.append(f)};
- const get=async()=>{head("Albom yoxlanır");try{const j=await ask({action:"album"});j.url?have(j):form(j)}catch(e){head(e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Albom yoxlanmadı.");const b=el("button","","Yenidən yoxla"),a=el("div","a");b.onclick=get;a.append(b);A.append(a)}};get();push();
+ const get=async()=>{head("");A.lastChild.remove();A.append(ilme("Albom yoxlanır",7));try{const j=await ask({action:"album"});j.url?have(j):form(j)}catch(e){head(e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Albom yoxlanmadı.");const b=el("button","","Yenidən yoxla"),a=el("div","a");b.onclick=get;a.append(b);A.append(a)}};draw();get();push();
  $("pc").onclick=()=>copy(BASE+"panel/#"+new URLSearchParams(K),"Panelin linki kopyalandı");pv()}
 }
 </script>
