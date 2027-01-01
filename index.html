@@ -254,12 +254,12 @@ section{padding:76px 26px}
 #dl:first-of-type{margin-top:24px}#dj .sl li{grid-template-columns:104px minmax(0,1fr) auto}#dj .sl .th{width:104px}#dj .sl b{font-size:18px}
 #dl li:first-child{background:#3d1219;padding:16px 12px;margin-inline:-12px}
 #dj h3{font:500 27px/1.2 var(--serif);margin:38px 0 0}#dj .sl .btn{min-height:50px;padding:10px 18px}#dj .em{margin-top:26px;font:500 24px/1.35 var(--serif)}
-#dj .ax{display:flex;gap:8px}#dj .sl .rm{background:none;color:#f0a89a;box-shadow:inset 0 0 0 1px #7d3a3d}#dj .sl .rm:hover{background:#4a1a20}#ud{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);padding:10px 12px 10px 18px;border-radius:3px;background:var(--silk);color:#3b0d15;font-size:15px}#ud[hidden]{display:none}#ud button{flex:none;min-height:44px;padding:4px 8px;border:0;background:none;color:#8f1d2c;font:600 15px "Noto Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#dj .ax{display:flex;gap:8px}#dj .sl .rm{background:none;color:#f0a89a;box-shadow:inset 0 0 0 1px #7d3a3d}#dj .sl .rm:hover{background:#4a1a20}#ud{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);padding:10px 12px 10px 18px;border-radius:3px;background:var(--silk);color:#3b0d15;font-size:15px}#ud[hidden]{display:none}#ud button{flex:none;min-height:44px;padding:4px 8px;border:0;background:none;color:#8f1d2c;font:600 15px "Noto Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(max-width:520px){#dj .sl li{grid-template-columns:72px minmax(0,1fr) auto;gap:11px}#dj .sl .th{width:72px}#dj .ax{grid-column:2/-1}#dj .ax .btn{flex:1}#dj .ax .rm{flex:0 0 84px}#dj .sl li:has(.ax)>div:nth-child(2){grid-column:2/-1}}
 </style>
 <div id="dj" hidden role="dialog" aria-label="Toyda səslənəcək mahnılar"><div class="in"><button class="btn x" id="dx" hidden>Dəvətnaməyə qayıt</button><h2>Toyda səslənəcək mahnılar</h2>
 <form id="df"><input id="dk" type="hidden"><p id="de" role="alert" style="margin-top:14px"></p></form>
-<div id="db" hidden><p id="di" style="margin-top:12px">"Qoş" mahnını YouTube-da açır. Səslənən mahnı aşağıdakı siyahıya keçir, oradan yenidən qoşmaq olar.</p><p id="dw" role="status" hidden style="margin-top:12px;color:var(--brass)">İnternet zəifdir. Dəyişiklik yadda saxlanıb, özü göndəriləcək.</p><ol class="sl" id="dl"></ol><p class="em" id="dn" hidden>Növbədə mahnı yoxdur. Qonaqlar əlavə edəndə burada görünəcək.</p><h3 id="dh" hidden>Səslənmiş mahnılar</h3><ol class="sl" id="dp"></ol></div></div><div id="ud" role="status" hidden><span id="ut"></span><button id="ub">Geri qaytar</button></div></div>
+<div id="db" hidden><p id="di" style="margin-top:12px">"Qoş" mahnını YouTube-da açır. Səslənən mahnı aşağıdakı siyahıya keçir, oradan yenidən qoşmaq olar.</p><p id="dw" role="status" hidden style="margin-top:12px;color:var(--brass)">İnternet zəifdir. Dəyişiklik yadda saxlanıb, özü göndəriləcək.</p><ol class="sl" id="dl"></ol><p class="em" id="dn" hidden>Növbədə mahnı yoxdur. Qonaqlar əlavə edəndə burada görünəcək.</p><h3 id="dh" hidden>Səslənmiş mahnılar</h3><ol class="sl" id="dp"></ol></div></div></div>
 
 <style>
 #book{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--wine);color:var(--silk);padding:22px 24px 80px}
@@ -297,9 +297,11 @@ section{padding:76px 26px}
 .vb i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--brass)}
 #bk .nv{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}
 #bk .nv button{min-height:48px;padding:8px 18px;border:0;border-radius:3px;background:#4a1a20;color:var(--silk);font:600 15px "Noto Sans",sans-serif;cursor:pointer}#bk .nv button:hover{background:#642730}#bk .nv button:disabled{opacity:.35;cursor:default}
+#bk .dl{display:flex;min-height:48px;margin:14px auto 0;padding:8px 14px;align-items:center;gap:9px;border:0;background:none;color:#f0a89a;font:500 15px "Noto Sans",sans-serif;cursor:pointer}#bk .dl:hover{color:#ffc9bd}#bk .dl svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#loom.qk .rw button{animation:none}
 #bk .nv span{font-feature-settings:"lnum","tnum"}
 @media(max-width:800px){#bl .two{grid-template-columns:minmax(0,1fr);gap:40px}#bk{position:relative;top:0}#pg,#bk .leaf{padding:26px 22px 20px 32px}}
 </style>
+<div id="ud" role="status" hidden><span id="ut"></span><button id="ub">Geri qaytar</button></div>
 <div id="book" hidden role="dialog" aria-label="Ürək sözləri"><div class="in"><button class="btn x" id="bx" hidden>Dəvətnaməyə qayıt</button><h2>Ürək sözləri</h2>
 <form id="bf"><input id="key" type="hidden"><p id="be" role="alert" style="margin-top:14px"></p></form><div id="bl"></div></div></div>
 
@@ -618,17 +620,24 @@ const knots=(w,h,k,at)=>{const c=document.createElement("canvas"),x=c.getContext
 const tile=(g,k)=>{const m=MOT[g.m],p=INK[g.p];return knots(17,17,k,(i,j)=>{const ch=(m[j-2]||"")[i-2]||".",e=Math.min(i,j,16-i,16-j);return ch!="."?p["abc".indexOf(ch)+1]:e==0&&(i+j)%2?p[1]:p[0]})};
 const ilme=label=>{const d=document.createElement("div");d.className="ld";d.setAttribute("role","status");d.innerHTML='<svg viewBox="0 0 200 36" aria-hidden="true"><path pathLength="100" d="M0 32H93a13 13 0 1 0-.1 0"/><path class="b" pathLength="100" d="M200 32H107a13 13 0 1 1 .1 0"/></svg><span></span>';d.lastChild.textContent=label;return d};
 if($("cl"))$("cl").append(ilme("Xalça gətirilir"));
-let bs=[],bi=0,snd=null;
-const show=L=>{$("bf").hidden=true;const b=$("bl");b.textContent="";const mk=(p,t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.append(e);return e};
+let bs=[],bi=0,snd=null,rows=[];
+// uyğunsuz təbriki silmək: görünən düymə, dərhal silinir, bir neçə saniyə geri qaytarmaq olur
+const seenN=v=>{try{if(v==null)return+localStorage.getItem("seen")||0;localStorage.setItem("seen",v)}catch(e){return 0}};
+const note=(t,undo,ms)=>{clearTimeout(ut);$("ut").textContent=t;$("ub").hidden=!undo;$("ub").onclick=undo;$("ud").hidden=false;ut=setTimeout(()=>{$("ud").hidden=true;$("ub").hidden=false},ms)};
+const wishDel=async(g,off)=>{hush();const at=off?bs.indexOf(g):g.at,old=rows,s0=seenN();if(off){g.at=at;g.ix=rows.indexOf(g);g.sn=s0;rows=rows.filter(x=>x!=g);if(at<s0)seenN(s0-1)}else{rows=rows.slice();rows.splice(Math.min(g.ix,rows.length),0,g);seenN(g.sn)}
+ show(rows,off?Math.max(0,Math.min(at,bs.length-2)):at);if(off)note(g.name+": təbrik silindi",()=>wishDel(g,false),9000);else $("ud").hidden=true;
+ if(W.api)try{await call({action:"wishdel",key:$("key").value,t:g.t,name:g.name,on:off?1:0},true)}catch(e){rows=old;seenN(s0);show(rows,Math.max(0,at));note(off?"Silinmədi. İnterneti yoxlayıb yenidən basın.":"Geri qaytarılmadı. İnterneti yoxlayıb yenidən basın.",off?null:()=>wishDel(g,false),8000)}};
+const show=(L,at)=>{rows=L;$("bf").hidden=true;const b=$("bl");b.textContent="";const mk=(p,t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.append(e);return e};
  bs=[...L].reverse().filter(r=>r.wish||r.voice);const N=bs.length,C=N>120?9:N>40?7:N>4?5:4,V=bs.filter(r=>r.voice).length,W1=bs.filter(r=>r.wish).length;
- bs.forEach((r,i)=>{r.m=hsh(r.name+i)%MOT.length;if(i&&r.m==bs[i-1].m)r.m=(r.m+1)%MOT.length;r.p=((i/C|0)+i%C)%4});
+ bs.forEach((r,i)=>{r.m??=hsh(r.name+i)%MOT.length;if(i&&r.m==bs[i-1].m)r.m=(r.m+1)%MOT.length;r.p=((i/C|0)+i%C)%4});
  mk(b,"p","",N?`${[W1&&W1+" xoş söz",V&&V+" səsli təbrik"].filter(Boolean).join(" və ")} bu xalçaya toxunub. Hər naxış bir qonağın təbrikidir, toxunun və oxuyun.`:"Dəzgah hazırdır. İlk xoş söz gələn kimi xalçanızın ilk naxışı burada toxunacaq.");
- const two=mk(b,"div","two"),lo=mk(two,"div");lo.id="loom";mk(lo,"div","beam");const wp=mk(lo,"div","warp"),wv=mk(wp,"div","wv");
+ const two=mk(b,"div","two"),lo=mk(two,"div");lo.id="loom";if(at!=null)lo.className="qk";mk(lo,"div","beam");const wp=mk(lo,"div","warp"),wv=mk(wp,"div","wv");
  const B=knots(9,9,4,(i,j)=>{const d=Math.abs(i-4)+Math.abs(j-4);return d<2?"#f4e4d2":d<4?"#8a1c28":d<5?"#e8cf9a":"#1d2b47"});lo.style.setProperty("--bd",`url(${B.toDataURL()})`);
  if(!N)wp.style.paddingTop="210px";
  for(let i=0;i<N;i+=C){const R=mk(wv,"div","rw");R.style.gridTemplateColumns=`repeat(${C},minmax(0,1fr))`;bs.slice(i,i+C).forEach((g,j)=>{const t=mk(R,"button");t.append(tile(g,6));t.setAttribute("aria-label",g.name+": təbriki oxu");t.style.animationDelay=Math.min(2.4,(i+j)*.07)+"s";g.el=t;t.onclick=()=>{turn(i+j);if(innerWidth<=800)$("bk").scrollIntoView({behavior:still?"auto":"smooth"})}})}
  mk(wv,"div","bt");mk(lo,"div","fr");if(!N)return;
  const k=mk(two,"div");k.id="bk";const st=mk(k,"div","st"),pg=mk(st,"div");pg.id="pg";pg.setAttribute("aria-live","polite");const nv=mk(k,"div","nv"),pr=mk(nv,"button","","Əvvəlki"),no=mk(nv,"span"),nx=mk(nv,"button","","Növbəti");
+ const dl=mk(k,"button","dl");dl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>Bu təbriki sil';dl.onclick=()=>wishDel(bs[bi],true);
  const fill=(e,g)=>{e.textContent="";const c=tile(g,10);c.className="m";e.append(c);const z=(g.wish||"").length;mk(e,"div","q"+(z>420?" lng":z>150?" mid":""));const qq=e.lastChild;qq.tabIndex=0;mk(qq,"span","",g.wish||"Səsi ilə təbrik edib.");
   const id=((g.voice||"").match(/\/d\/([\w-]+)\//)||[])[1];if(id||g.demo){const v=mk(e,"button","vb","Səsini dinlə");v.onclick=()=>hear(g,id,v)}
   mk(e,"div","by",g.name);if(g.t)mk(e,"div","dt",new Date(g.t).toLocaleString("en-GB",{timeZone:"Asia/Baku",hour:"2-digit",minute:"2-digit",day:"numeric",month:"numeric"}).replace(/(\d+)\/(\d+), (.*)/,(_,d,m,h)=>`${d} ${AY[m-1]}, ${h}`))};
@@ -636,7 +645,7 @@ const show=L=>{$("bf").hidden=true;const b=$("bl");b.textContent="";const mk=(p,
  const turn=i=>{if(i<0||i>=N||i==bi)return;hush();st.querySelectorAll(".leaf").forEach(x=>x.remove());const fw=i>bi,lf=document.createElement("div");lf.className="leaf"+(fw?"":" r");lf.setAttribute("aria-hidden",true);fill(lf,bs[fw?bi:i]);
   if(still)fill(pg,bs[i]);else{st.append(lf);if(fw)fill(pg,bs[i]);lf.onanimationend=()=>{if(!fw)fill(pg,bs[bi]);lf.remove()}}bi=i;mark()};
  pr.onclick=()=>turn(bi-1);nx.onclick=()=>turn(bi+1);let sx=null;st.ontouchstart=e=>{sx=[e.touches[0].clientX,e.touches[0].clientY]};st.ontouchend=e=>{if(!sx)return;const t=e.changedTouches[0],d=t.clientX-sx[0];if(Math.abs(d)>50&&Math.abs(d)>2*Math.abs(t.clientY-sx[1]))turn(bi+(d<0?1:-1));sx=null};
- let seen=0;try{seen=+localStorage.getItem("seen")||0}catch(e){}bi=seen<N?seen:0;fill(pg,bs[bi]);mark()};
+ let seen=0;try{seen=+localStorage.getItem("seen")||0}catch(e){}bi=at!=null?Math.min(at,N-1):seen<N?seen:0;fill(pg,bs[bi]);mark()};
 const AY=["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"];
 const hush=()=>{if(snd){snd.pause();snd=null}};
 const hear=async(g,id,v)=>{if(snd){hush();v.textContent="Səsini dinlə";return}if(!id){v.textContent="Nümunədə səs yoxdur";return}
