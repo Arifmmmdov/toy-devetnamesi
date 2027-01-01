@@ -27,7 +27,7 @@ section{padding:76px 26px}
 @keyframes sap{0%{stroke-dashoffset:100;opacity:1}46%{stroke-dashoffset:0}54%{stroke-dashoffset:0}76%{stroke-dashoffset:-53.1}88%{stroke-dashoffset:-53.1;opacity:1}98%,100%{stroke-dashoffset:-53.1;opacity:0}}
 .ld span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .wait{position:relative;overflow:hidden;opacity:1!important}.wait::after{content:"";position:absolute;left:0;bottom:0;width:34%;height:2px;background:currentColor;opacity:.75;animation:wv 1.5s cubic-bezier(.45,.1,.55,.9) infinite}@keyframes wv{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
-@media(prefers-reduced-motion:reduce){.ld path{stroke-dashoffset:-53.1;animation:nf 1.6s infinite alternate}@keyframes nf{from{opacity:.2}}}
+@media(prefers-reduced-motion:reduce){.ld{opacity:1}.ld path{stroke-dashoffset:-53.1}.ld span{position:static;display:block;width:auto;height:auto;margin-top:14px;clip-path:none;text-align:center;font-size:15px}}
 .btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:3px;background:var(--brass);color:#260a0d;font:600 16px/1.2 "Noto Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
 .btn:hover{background:#ecc07a}.btn:disabled{opacity:.55;cursor:wait}
 .line{background:none;color:var(--silk);box-shadow:inset 0 0 0 1px #8a5a50}.line:hover{background:#4a1a20}
@@ -479,7 +479,10 @@ let kept=false;try{history.scrollRestoration="manual";const k=JSON.parse(session
 // brauzer səsə yalnız ilk toxunuşdan sonra icazə verir
 
 // cavab və xoş sözlər
-const call=async(o,ka)=>{const r=await fetch(W.api,{method:"POST",keepalive:!!ka,body:new URLSearchParams(o)});const j=await r.json();if(!j.ok)throw Error(j.error||"x");return j};
+// zəif şəbəkədə sorğu asılı qalmır: vaxtı bitir, oxuma sorğuları isə özü yenidən cəhd edir
+const call=async(o,ka)=>{const rd=/^(list|album|djkey|voice)$/.test(o.action),ms=o.action=="add"?9e4:o.action=="voice"?4e4:15e3;for(let i=0;;i++){const c=new AbortController,tm=setTimeout(()=>c.abort(),ms);let j;
+ try{j=await(await fetch(W.api,{method:"POST",keepalive:!!ka,body:new URLSearchParams(o),signal:c.signal})).json()}catch(e){if(!rd||i>1)throw e;await new Promise(r=>setTimeout(r,1e3*(i+1)));continue}finally{clearTimeout(tm)}
+ if(!j.ok)throw Error(j.error||"x");return j}};
 // göndərilibsə, səhifə yenilənəndə də təşəkkür qalır (hər adlı link üçün ayrıca)
 const thanks=d=>{$("okh").textContent="Təşəkkür edirik";$("okw").textContent=d.w;$("okw").hidden=!d.w;$("okn").textContent=W.api?(d.w?"Sözləriniz":"Səsli təbrikiniz")+" bəylə gəlinə çatdı.":"Bu nümunə versiyadır, sözləriniz hələ heç yerə yazılmadı.";$("f").hidden=true;$("ok").hidden=false};
 {const d=(box.get("sent")||{})[guest||""];if(d)thanks(d)}
@@ -665,7 +668,8 @@ $("bf").onsubmit=async e=>{e.preventDefault();$("be").textContent="";$("be").app
  try{const j=await call({action:"list",key:$("key").value});$("be").textContent="";show(j.rows);if(panel)try{localStorage.setItem("seen",j.rows.filter(r=>r.wish||r.voice).length)}catch(e){}}catch(x){$("be").textContent=x.message=="key"?"Link düz deyil. Sizə göndərilən linki bütöv açın.":"Ürək sözləri açılmadı. Bir az sonra yenidən cəhd edin."}};
 
 // foto albom paneldə qeydiyyatdan keçibsə, dəvətnamədə görünür
-if(W.api)call({action:"album"}).then(j=>{if(/^https:\/\/photos\./.test(j.url)){AL=j.url;setMode(mode);if(mode=="after"&&opened&&!location.hash&&scrollY<9)jump()}}).catch(()=>{});
+if(W.api){const put=u=>{if(u==AL)return;AL=/^https:\/\/photos\./.test(u)?u:"";setMode(mode);if(AL&&mode=="after"&&opened&&!location.hash&&scrollY<9)jump()};
+ const ga=k=>call({action:"album"}).then(j=>{put(j.url||"");try{localStorage.setItem("alb",j.url||"")}catch(e){}}).catch(()=>{if(k<5)setTimeout(ga,2e4,k+1)});setTimeout(()=>{try{put(localStorage.getItem("alb")||"")}catch(e){}ga(0)},0)}
 
 // xalçanı bir dəfə açan qonaq toy vaxtı birbaşa mahnılara düşür
 let opened=false;try{opened=!!localStorage.getItem("opened")}catch(e){}
