@@ -50,6 +50,7 @@ details>div{padding:4px 0 20px;color:var(--soft)}details>div+div{padding-top:20p
 #al ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:28px}#al li{position:relative;padding-left:46px;counter-increment:s}#al li::before{content:counter(s);position:absolute;left:0;top:-5px;font:600 36px/1 var(--serif);color:var(--red)}
 #al input{display:block;width:100%;min-height:52px;margin:8px 0 10px;padding:10px 14px;border:1px solid #b98a76;border-radius:4px;background:#fffaf3;color:var(--ink);font:16px "Noto Sans",sans-serif}#al .er{margin-top:10px;color:var(--red);font-weight:600}
 #ms{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:4px;background:#1c0609;color:#fff;font-size:15px}#ms button{min-height:36px;padding:4px 10px;background:none;color:var(--brass);text-decoration:underline;text-underline-offset:4px}
+#nw{background:#f0cf9c;padding:13px 0;font-size:15px;line-height:1.5}
 #no{min-height:100svh;display:grid;align-content:center;gap:12px}
 @media(min-width:760px){#nav{position:static}#nav button{min-height:70px}.sc{padding-block:48px 80px}#ms{bottom:28px}}
 /* yüklənmə: iki sap iki tərəfdən gəlir və bir-birinə keçmiş iki üzüyə çevrilir */
@@ -71,6 +72,7 @@ details>div{padding:4px 0 20px;color:var(--soft)}details>div+div{padding-top:20p
 <button data-t="dj"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg>Mahnılar</button>
 <button data-t="sek"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 4"/><circle cx="16" cy="9.500" r="1.500"/></svg>Şəkillər</button>
 </div></nav>
+<div id="nw" role="status" hidden><p class="in"></p></div>
 <main>
 <section class="sc in" data-s="dev">
 <form id="f"><h1><label for="n">Kimi dəvət edirsiniz?</label></h1>
@@ -142,7 +144,9 @@ const left=Math.ceil((new Date("2027-01-10T00:00:00+04:00")-Date.now())/864e5);$
 if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeURIComponent(K.k),from=()=>{try{localStorage.setItem("fromPanel",Date.now())}catch(e){}};
  const API="https://script.google.com/macros/s/AKfycbwExQ56ItbbNOnPx4JThf3q4hlUfmzBMIP1gdBRNkNJ5vU_bKKX2-srkvjE7TjLRjy9Ig/exec";
  // zəif şəbəkədə sorğu asılı qalmır: 12 saniyədən sonra kəsilir və özü yenidən cəhd edir
- const ask=async(o,tries=3)=>{for(let i=1;;i++){const c=new AbortController,tm=setTimeout(()=>c.abort(),12e3);let j;try{j=await(await fetch(API,{method:"POST",body:new URLSearchParams({...o,key:K.k}),signal:c.signal})).json()}catch(e){if(i>=tries)throw e;await new Promise(r=>setTimeout(r,1e3*i));continue}finally{clearTimeout(tm)}if(!j.ok)throw Error(j.error);return j}};
+ let nf=0;const why=()=>navigator.onLine===false?"İnternet bağlantısı yoxdur.":"Google serverinə qoşulmaq alınmadı. Bəzi ölkələrdə, məsələn, Rusiyada bu xidmət məhdudlaşdırıla bilər. Başqa internetlə (Wi-Fi, mobil) və ya VPN ilə yoxlayın.",netW=()=>{const t=nf>1?why()+" Məlumatlar köhnə ola bilər, panel özü yenidən yoxlayır.":"";if($("nw").firstChild.textContent!=t)$("nw").firstChild.textContent=t;$("nw").hidden=!t};
+ addEventListener("offline",()=>{nf=2;netW()});
+ const ask=async(o,tries=3)=>{for(let i=1;;i++){const c=new AbortController,tm=setTimeout(()=>c.abort(),12e3);let j;try{j=await(await fetch(API,{method:"POST",body:new URLSearchParams({...o,key:K.k}),signal:c.signal})).json();if(nf){nf=0;netW()}}catch(e){nf++;netW();if(i>=tries)throw e;await new Promise(r=>setTimeout(r,1e3*i));continue}finally{clearTimeout(tm)}if(!j.ok)throw Error(j.error);return j}};
  // qonaq siyahısının sinxronu
  let going=false,again=false;push=async()=>{if(going){again=true;return}going=true;const S=Q.slice();let nb="";
   try{const j=await ask({action:"guests",ops:JSON.stringify(S)});Q=Q.filter(x=>!S.includes(x));let N=j.guests;for(const o of Q){N=N.filter(g=>g.id!=o.id);if(o.o=="put"){const{o:_,...g}=o;N.push(g)}}N.sort((a,b)=>b.t-a.t);
@@ -151,13 +155,13 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
   catch(e){nb=e.message=="key"?"Panelin linki düz deyil, siyahı yenilənmir.":Q.length?"Bağlantı yoxdur, dəyişikliklər internet gələndə özü göndəriləcək.":"Bağlantı yoxdur, siyahı köhnə ola bilər.";if(nb!=bad){bad=nb;draw()}}
   going=false;if(!synced){synced=true;draw()}if(again){again=false;push()}};
  // açıq bölmə 5 saniyədən bir, digərləri 20 saniyədən bir yenilənir; səhifəyə qayıdanda dərhal
- let tab="dev",bt=0;const beat=all=>{if(document.hidden)return;if(all||tab=="dev")push();if(all||tab=="soz")words();if(tab=="dj")count()};
+ let tab="dev",bt=0;const beat=all=>{if(document.hidden)return;if(all||tab=="dev")push();if(all||tab=="soz")words();if(tab=="dj")count();if(all&&!al)get()};
  setInterval(()=>beat(++bt%4==0),5000);addEventListener("online",()=>beat(true));document.addEventListener("visibilitychange",()=>beat(true));
 
  // ürək sözləri: neçə nəfər yazıb, neçəsi yenidir
  let wc=null,wk="";let wb=false;const words=async()=>{if(wb)return;wb=true;const Z=$("sz");if(wc==null&&!Z.firstChild)Z.append(ilme("Ürək sözləri yüklənir"));try{const j=await ask({action:"list"});wc=j.rows.filter(r=>r.wish||r.voice).length;let seen=0;try{seen=+localStorage.getItem("seen")||0}catch(e){}const nw=Math.max(0,wc-seen);$("bdg").hidden=!nw;$("bdg").textContent=nw;$("bdg").setAttribute("aria-label",nw+" yeni");if(wk==wc+"/"+nw&&Z.querySelector(".big"))return;wk=wc+"/"+nw;
    Z.textContent="";Z.append(el("p","big",!wc?"Hələ heç kim yazmayıb. Qonaqlar dəvətnamədə yazan kimi burada görünəcək.":`${wc} təbrik gəlib`+(nw?nw==wc?".":`, ${nw} yenisi var.`:", hamısını oxumusunuz.")));if(wc){const a=el("div","acts"),o=el("a","b c w",nw?"Oxu":"Yenidən oxu");o.href=bk;o.onclick=from;a.append(o);Z.append(a)}}
-  catch(e){if(wc==null){Z.textContent="";const b=el("button","","Yenidən yoxla"),a=el("div","acts");b.onclick=()=>{Z.textContent="";wk="";words()};a.append(b);Z.append(el("p","big",e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Yüklənmədi. İnterneti yoxlayın."),a)}}wb=false};
+  catch(e){if(wc==null){Z.textContent="";const b=el("button","","Yenidən yoxla"),a=el("div","acts");b.onclick=()=>{Z.textContent="";wk="";words()};a.append(b);Z.append(el("p","big",e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Ürək sözləri yüklənmədi. Səbəb yuxarıda yazılıb."),a)}}wb=false};
  // DJ
  let cb=false;const count=async()=>{if(cb)return;cb=true;try{const j=await ask({action:"songs",me:"panel"}),n=j.songs.filter(s=>!s.played).length;$("dc").textContent=n?`Siyahıda ${n} mahnı var.`:"Siyahı hələ boşdur."}catch(e){if(!$("dc").textContent)$("dc").textContent="Mahnıların sayı gəlmədi, yenidən yoxlanır."}cb=false};
  $("dw").href="https://wa.me/?text="+encodeURIComponent("Salam! Nicat və Mahizərin toyu, 10 yanvar 2027, Dostluq Şadlıq Sarayı. Qonaqların istədiyi mahnılar bu siyahıdadır: "+dj+"\nQoş düyməsinə basanda mahnı səslənmişlər siyahısına keçir, oradan yenidən qoşa bilərsiniz.");$("dk").onclick=()=>copy(dj,"Siyahının linki kopyalandı");$("dl").href=dj;$("dl").onclick=from;
@@ -178,9 +182,9 @@ if(K.k){const dj=BASE+"#dj="+encodeURIComponent(K.d),bk=BASE+"#xatire="+encodeUR
  let al=null,ab=false,slow;const keep=j=>{al=j;try{localStorage.setItem("alb2",JSON.stringify({url:j.url||"",mail:j.mail||""}))}catch(e){}},busyForm=()=>!!A.querySelector("form")&&!!al&&!!al.url||[...A.querySelectorAll("input")].some(x=>x==document.activeElement||(x.value&&x.value!=(al&&(x.id=="am"?al.mail:al.url)||"")));
  const draw2=j=>{const d=A.querySelector("details"),o=d&&d.open;j.url?have(j):form(j);if(o&&A.querySelector("details"))A.querySelector("details").open=true};
  const get=async()=>{if(ab)return;ab=true;let c=al;if(!c)try{c=JSON.parse(localStorage.getItem("alb2"))}catch(e){}
-  if(c&&c.url){if(!A.firstChild||!al)draw2(c);al=c}else if(!al){A.textContent="";A.append(ilme("Albom yoxlanır"));clearTimeout(slow);slow=setTimeout(()=>{if(A.querySelector(".ld"))A.append(el("p","lead","Google cavabı gecikir, yenidən yoxlanır."))},5e3)}
+  if(c&&c.url){if(!A.firstChild||!al)draw2(c);al=c}else if(!al&&!A.firstChild){A.append(ilme("Albom yoxlanır"));clearTimeout(slow);slow=setTimeout(()=>{if(A.querySelector(".ld"))A.append(el("p","lead","Google cavabı gecikir, yenidən yoxlanır."))},5e3)}
   try{const j=await ask({action:"album"}),same=al&&A.firstChild&&!A.querySelector(".ld")&&(al.url||"")==(j.url||"")&&(al.mail||"")==(j.mail||"");if(!same&&!busyForm()){keep(j);draw2(j)}else if(same)keep(j)}
-  catch(e){if(!al||!al.url&&!A.querySelector("form")){A.textContent="";A.append(el("p","lead",e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Google serveri cavab vermədi. İnterneti dəyişib (Wi-Fi və ya mobil) yenidən yoxlayın."));const b=el("button","c w","Yenidən yoxla"),a=el("div","acts");b.onclick=()=>{al=null;get()};a.append(b);A.append(a)}}
+  catch(e){if(!al||!al.url&&!A.querySelector("form")){A.textContent="";A.append(el("p","lead",e.message=="key"?"Panelin linki düz deyil. Tam linklə yenidən açın.":"Albom yüklənmədi. Səbəb yuxarıda yazılıb."));const b=el("button","c w","Yenidən yoxla"),a=el("div","acts");b.onclick=()=>{al=null;A.textContent="";get()};a.append(b);A.append(a)}}
   clearTimeout(slow);ab=false};
 
  $("gen").onclick=()=>copy(BASE,"Ümumi dəvət linki kopyalandı");$("pc").onclick=()=>copy(BASE+"panel/#"+new URLSearchParams(K),"Panelin linki kopyalandı");

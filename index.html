@@ -194,7 +194,7 @@ section{padding:76px 26px}
 .sl .hd{display:block;border:0;padding:30px 0 4px;font:500 27px/1.2 var(--serif);color:var(--brass)}.sl .bk{display:block;min-height:44px;margin-top:2px;padding:0;border:0;background:none;color:var(--dim);font:500 14px "Noto Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 </style>
 <section id="djs" data-x="song"><div class="in"><h2>Toyda nə çalınsın?</h2><p style="margin-top:14px">YouTube-dan mahnının linkini yapışdırın və ya siyahıdakıları bəyənin. Ən çox bəyənilən mahnı birinci çalınır.</p>
-<form id="sf"><input id="su" inputmode="url" autocomplete="off" placeholder="YouTube linki" aria-label="YouTube linki"><button class="btn">Əlavə et</button><input id="sn" maxlength="100" placeholder="Mahnının adı" aria-label="Mahnının adı" hidden></form><p id="sm" role="status"></p><ol class="sl" id="sg"></ol></div></section>
+<form id="sf"><input id="su" inputmode="url" autocomplete="off" placeholder="YouTube linki" aria-label="YouTube linki"><button class="btn">Əlavə et</button><input id="sn" maxlength="100" placeholder="Mahnının adı" aria-label="Mahnının adı" hidden></form><p id="sm" role="status"></p><p class="nw" role="status" hidden></p><ol class="sl" id="sg"></ol></div></section>
 
 <style>
 #his ol{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:34px}
@@ -254,11 +254,12 @@ section{padding:76px 26px}
 #dl:first-of-type{margin-top:24px}#dj .sl li{grid-template-columns:104px minmax(0,1fr) auto}#dj .sl .th{width:104px}#dj .sl b{font-size:18px}
 #dl li:first-child{background:#3d1219;padding:16px 12px;margin-inline:-12px}
 #dj h3{font:500 27px/1.2 var(--serif);margin:38px 0 0}#dj .sl .btn{min-height:50px;padding:10px 18px}#dj .em{margin-top:26px;font:500 24px/1.35 var(--serif)}
+.nw{margin:14px 0 4px;padding:13px 16px;border-radius:3px;background:#3d1219;color:#f4dcc0;font-size:15px;line-height:1.5}
 #dj .ax{display:flex;gap:8px}#dj .sl .rm{background:none;color:#f0a89a;box-shadow:inset 0 0 0 1px #7d3a3d}#dj .sl .rm:hover{background:#4a1a20}#ud{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);padding:10px 12px 10px 18px;border-radius:3px;background:var(--silk);color:#3b0d15;font-size:15px}#ud[hidden]{display:none}#ud button{flex:none;min-height:44px;padding:4px 8px;border:0;background:none;color:#8f1d2c;font:600 15px "Noto Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(max-width:520px){#dj .sl li{grid-template-columns:72px minmax(0,1fr) auto;gap:11px}#dj .sl .th{width:72px}#dj .ax{grid-column:2/-1}#dj .ax .btn{flex:1}#dj .ax .rm{flex:0 0 84px}#dj .sl li:has(.ax)>div:nth-child(2){grid-column:2/-1}}
 </style>
 <div id="dj" hidden role="dialog" aria-label="Toyda səslənəcək mahnılar"><div class="in"><button class="btn x" id="dx" hidden>Dəvətnaməyə qayıt</button><h2>Toyda səslənəcək mahnılar</h2>
-<form id="df"><input id="dk" type="hidden"><p id="de" role="alert" style="margin-top:14px"></p></form>
+<form id="df"><input id="dk" type="hidden"><p id="de" role="alert" style="margin-top:14px"></p><p class="nw" role="status" hidden></p></form>
 <div id="db" hidden><p id="di" style="margin-top:12px">"Qoş" mahnını YouTube-da açır. Səslənən mahnı aşağıdakı siyahıya keçir, oradan yenidən qoşmaq olar.</p><p id="dw" role="status" hidden style="margin-top:12px;color:var(--brass)">İnternet zəifdir. Dəyişiklik yadda saxlanıb, özü göndəriləcək.</p><ol class="sl" id="dl"></ol><p class="em" id="dn" hidden>Növbədə mahnı yoxdur. Qonaqlar əlavə edəndə burada görünəcək.</p><h3 id="dh" hidden>Səslənmiş mahnılar</h3><ol class="sl" id="dp"></ol></div></div></div>
 
 <style>
@@ -303,7 +304,7 @@ section{padding:76px 26px}
 </style>
 <div id="ud" role="status" hidden><span id="ut"></span><button id="ub">Geri qaytar</button></div>
 <div id="book" hidden role="dialog" aria-label="Ürək sözləri"><div class="in"><button class="btn x" id="bx" hidden>Dəvətnaməyə qayıt</button><h2>Ürək sözləri</h2>
-<form id="bf"><input id="key" type="hidden"><p id="be" role="alert" style="margin-top:14px"></p></form><div id="bl"></div></div></div>
+<form id="bf"><input id="key" type="hidden"><p id="be" role="alert" style="margin-top:14px"></p><p class="nw" role="status" hidden></p></form><div id="bl"></div></div></div>
 
 <script>
 {
@@ -479,9 +480,13 @@ let kept=false;try{history.scrollRestoration="manual";const k=JSON.parse(session
 // brauzer səsə yalnız ilk toxunuşdan sonra icazə verir
 
 // cavab və xoş sözlər
+// server açılmırsa, qonaq səbəbini görür
+let nf=0,ytok=0,ytno=0;const why=()=>navigator.onLine===false?"İnternet bağlantısı yoxdur.":"Google serverinə qoşulmaq alınmadı. Bəzi ölkələrdə, məsələn, Rusiyada bu xidmət məhdudlaşdırıla bilər. Başqa internetlə (Wi-Fi, mobil) və ya VPN ilə yoxlayın.";
+const netW=()=>{const t=nf>1||(nf&&!got)?why()+(got?" Siyahı köhnə ola bilər, özü yenidən yoxlanır.":" Açılan kimi burada görünəcək."):"",y=!ytok&&ytno?"YouTube sizin internetdə açılmır. Mahnını dinləmək üçün başqa internetlə və ya VPN ilə yoxlayın.":"";for(const e of document.querySelectorAll(".nw")){e.textContent=t||y;e.hidden=!(t||y)}};
+addEventListener("online",()=>{ytno=0;netW()});addEventListener("offline",()=>{nf=2;netW()});
 // zəif şəbəkədə sorğu asılı qalmır: vaxtı bitir, oxuma sorğuları isə özü yenidən cəhd edir
 const call=async(o,ka)=>{const rd=/^(list|album|djkey|voice)$/.test(o.action),ms=o.action=="add"?9e4:o.action=="voice"?4e4:15e3;for(let i=0;;i++){const c=new AbortController,tm=setTimeout(()=>c.abort(),ms);let j;
- try{j=await(await fetch(W.api,{method:"POST",keepalive:!!ka,body:new URLSearchParams(o),signal:c.signal})).json()}catch(e){if(!rd||i>1)throw e;await new Promise(r=>setTimeout(r,1e3*(i+1)));continue}finally{clearTimeout(tm)}
+ try{j=await(await fetch(W.api,{method:"POST",keepalive:!!ka,body:new URLSearchParams(o),signal:c.signal})).json();if(nf){nf=0;netW()}}catch(e){nf++;if(o.action!="album")netW();if(!rd||i>1)throw e;await new Promise(r=>setTimeout(r,1e3*(i+1)));continue}finally{clearTimeout(tm)}
  if(!j.ok)throw Error(j.error||"x");return j}};
 // göndərilibsə, səhifə yenilənəndə də təşəkkür qalır (hər adlı link üçün ayrıca)
 const thanks=d=>{$("okh").textContent="Təşəkkür edirik";$("okw").textContent=d.w;$("okw").hidden=!d.w;$("okn").textContent=W.api?(d.w?"Sözləriniz":"Səsli təbrikiniz")+" bəylə gəlinə çatdı.":"Bu nümunə versiyadır, sözləriniz hələ heç yerə yazılmadı.";$("f").hidden=true;$("ok").hidden=false};
@@ -492,7 +497,7 @@ $("f").onsubmit=async e=>{e.preventDefault();if(vs=="ask")return;if(take)await t
  $("send").disabled=true;$("send").classList.add("wait");$("send").textContent="Göndərilir";
  try{if(W.api&&!$("hp").value)await call({action:"add",name,wish,answer:"Təbrik",count:0,voice:voice?await b64(voice.b):"",mime:voice?voice.b.type:""});
   const d={w:wish,v:!!voice};box.set("sent",{...box.get("sent"),[guest||""]:d});thanks(d);if(bgm){bgm=false;music(true)}$("ok").focus({preventScroll:true});document.activeElement.blur();setTimeout(()=>$("ok").scrollIntoView({behavior:still?"auto":"smooth",block:$("ok").offsetHeight<innerHeight?"center":"start"}),250)}
- catch(x){$("err").textContent="Göndərmək alınmadı. İnterneti yoxlayıb yenidən cəhd edin, yazdıqlarınız itməyib."}
+ catch(x){$("err").textContent="Göndərmək alınmadı, amma yazdıqlarınız itməyib. "+why()}
  $("send").disabled=false;$("send").classList.remove("wait");$("send").textContent="Göndər"};
 
 // hekayə və test (nümunə mətnlər)
@@ -517,7 +522,7 @@ const ytId=t=>(t.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|s
 const NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>',HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5C5 15.6 2.5 12 2.5 8.4 2.5 5.6 4.700 3.500 7.300 3.500c1.900 0 3.600 1 4.700 2.700 1.100-1.700 2.800-2.700 4.700-2.700 2.600 0 4.800 2.100 4.800 4.900 0 3.600-2.500 7.200-9.500 12.100z"/></svg>';
 const yt=g=>g.v?"https://www.youtube.com/watch?v="+g.v:"https://www.youtube.com/results?search_query="+encodeURIComponent(g.title);
 const pics=new Set;let got=!W.api; // got: mahnı siyahısı ən azı bir dəfə gəlib
-const row=(g,act)=>{const li=document.createElement("li"),t=document.createElement("div"),d=document.createElement("div"),b=document.createElement("b"),m=document.createElement("small");t.className="th";t.innerHTML=NOTE;if(/^[\w-]{11}$/.test(g.v)){const u=`https://i.ytimg.com/vi/${g.v}/mqdefault.jpg`,ok=()=>{pics.add(u);t.classList.remove("wt");t.style.backgroundImage=`url(${u})`;t.textContent=""};if(pics.has(u))ok();else{t.classList.add("wt");const i=new Image;i.onload=ok;i.onerror=()=>t.classList.remove("wt");i.src=u}}
+const row=(g,act)=>{const li=document.createElement("li"),t=document.createElement("div"),d=document.createElement("div"),b=document.createElement("b"),m=document.createElement("small");t.className="th";t.innerHTML=NOTE;if(/^[\w-]{11}$/.test(g.v)){const u=`https://i.ytimg.com/vi/${g.v}/mqdefault.jpg`,ok=()=>{pics.add(u);if(!ytok){ytok=1;netW()}t.classList.remove("wt");t.style.backgroundImage=`url(${u})`;t.textContent=""};if(pics.has(u))ok();else{t.classList.add("wt");const i=new Image;const no=()=>{t.classList.remove("wt");if(!pics.has(u)){ytno=1;netW()}};i.onload=ok;i.onerror=no;setTimeout(()=>{if(!i.complete)no()},1e4);i.src=u}}
  b.textContent=g.title;m.textContent=g.by?"Təklif edən: "+g.by:"";d.append(b,m);li.append(t,d);if(act)li.append(act);return li};
 let shown="";const songs=()=>{shown=JSON.stringify(SG);const by=(a,b)=>b.likes-a.likes||(a.id<b.id?-1:1),wait=SG.filter(g=>!g.played).sort(by),old=SG.filter(g=>g.played).sort((a,b)=>b.played-a.played);
  $("sg").textContent="";const lb=g=>{const b=document.createElement("button");b.className="lk";b.innerHTML=HEART;b.append(g.likes);b.setAttribute("aria-pressed",!!g.mine);b.setAttribute("aria-label",`${g.title}: bəyən, ${g.likes} bəyənmə`);b.onclick=()=>like(g);const li=row(g,b),a=document.createElement("a"),t=li.querySelector("b");li.className="go";a.textContent=g.title;a.href=yt(g);a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",g.title+": YouTube-da aç");a.onclick=()=>{if(plays())music(false)};t.textContent="";t.append(a);$("sg").append(li)};
@@ -529,8 +534,8 @@ let shown="";const songs=()=>{shown=JSON.stringify(SG);const by=(a,b)=>b.likes-a
 let prs=false,late=false,ln=0,lt=null,gap=5e3;const fresh=()=>{const k=JSON.stringify(SG);if(k==shown)return;if(prs){late=true;return}songs()};
 addEventListener("pointerdown",()=>prs=true,true);for(const n of["pointerup","pointercancel"])addEventListener(n,()=>setTimeout(()=>{prs=false;if(late){late=false;fresh()}},60),true);
 const load=async()=>{if(!W.api)return songs();const n=++ln,first=!got;if(first&&!$("sg").firstChild){const l=document.createElement("li");l.className="none";l.append(ilme("Mahnılar yüklənir"));$("sg").append(l)}const t0=Date.now();
- try{const L=(await call({action:"songs",me})).songs;gap=Date.now()-t0>4e3?Math.min(3e4,gap*1.6):5e3;if(n!=ln)return;SG=merge(L).filter(g=>!gone.has(g.id)).map(g=>{const o=SG.find(x=>x.id==g.id);return o?Object.assign(o,g):g});for(const g of SG)if(g.id in pend)g.played=pend[g.id];if(first&&/açılmadı/.test($("sm").textContent))$("sm").textContent="";got=true;first?songs():fresh();resend()}
- catch(e){gap=Math.min(3e4,gap*1.6);if(n!=ln)return;if(!got)$("sg").textContent="";if(!SG.length)$("sm").textContent="Siyahı açılmadı, bir azdan yenidən yoxlanacaq."}};
+ try{const L=(await call({action:"songs",me})).songs;gap=Date.now()-t0>4e3?Math.min(3e4,gap*1.6):5e3;if(n!=ln)return;SG=merge(L).filter(g=>!gone.has(g.id)).map(g=>{const o=SG.find(x=>x.id==g.id);return o?Object.assign(o,g):g});for(const g of SG)if(g.id in pend)g.played=pend[g.id];got=true;first?songs():fresh();resend()}
+ catch(e){gap=Math.min(3e4,gap*1.6);if(n!=ln)return;if(!got)$("sg").textContent=""}};
 const like=async g=>{g.mine=!g.mine;g.likes+=g.mine?1:-1;mark1(g.id,g.mine?1:0);songs();if(W.api)vote(g.id).catch(()=>{})}; // getməsə, növbəti yükləmədə özü yenidən göndərilir
 // "Qoş" basılan kimi cihazda yadda qalır, serverə YouTube açılandan sonra da gedir. Getməsə, qayıdanda özü yenidən göndərilir
 const pend=box.get("pl")||{},fly={},keepP=()=>box.set("pl",pend);
@@ -545,11 +550,11 @@ $("sf").onsubmit=async e=>{e.preventDefault();const v=ytId($("su").value),say=t=
  const ab=$("sf").querySelector("button"),busy1=on=>{ab.disabled=on;ab.classList.toggle("wait",on)};if(ab.disabled)return;busy1(true);
  let title=$("sn").value.trim();if(!title){say("Mahnı tapılır");try{const c=new AbortController;setTimeout(()=>c.abort(),5000);title=(await(await fetch("https://noembed.com/embed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+v),{signal:c.signal})).json()).title||""}catch(x){}}
  if(!title){busy1(false);$("sn").hidden=false;$("sn").focus();return say("Mahnının adını yazıb yenidən Əlavə et basın.")}
- const by=$("who").value.trim();try{if(W.api){await call({action:"song",v,title,by,me});await load();const n=SG.find(g=>g.v==v);if(n&&n.mine)mark1(n.id,1)}else{SG.push({id:"u"+Date.now(),v,title,by,likes:1,mine:true,played:0});songs()}say("Mahnı siyahıya düşdü.");$("su").value=$("sn").value="";$("sn").hidden=true}catch(x){say(x.message=="removed"?"Bu mahnı siyahıdan çıxarılıb, başqasını seçin.":"Əlavə olunmadı. İnterneti yoxlayıb yenidən basın.")}busy1(false)};
+ const by=$("who").value.trim();try{if(W.api){await call({action:"song",v,title,by,me});await load();const n=SG.find(g=>g.v==v);if(n&&n.mine)mark1(n.id,1)}else{SG.push({id:"u"+Date.now(),v,title,by,likes:1,mine:true,played:0});songs()}say("Mahnı siyahıya düşdü.");$("su").value=$("sn").value="";$("sn").hidden=true}catch(x){say(x.message=="removed"?"Bu mahnı siyahıdan çıxarılıb, başqasını seçin.":"Mahnı əlavə olunmadı. "+why())}busy1(false)};
 let sv=false;new IntersectionObserver(e=>{const w=sv;sv=e[0].isIntersecting;if(sv&&!w)load()}).observe($("djs"));// ekranda mahnı siyahısı görünəndə 5 saniyədən bir, YouTube-dan qayıdanda isə dərhal yenilənir. Server yavaşlasa ara özü uzanır
 const vis=()=>!document.hidden&&(sv||!$("dj").hidden),beat=()=>{clearTimeout(lt);lt=setTimeout(async()=>{if(vis())await load();beat()},gap)};beat();
 document.addEventListener("visibilitychange",()=>{if(vis())load()});addEventListener("pageshow",e=>{if(e.persisted&&vis())load()});addEventListener("online",()=>{if(vis())load()});songs();
-$("df").onsubmit=async e=>{e.preventDefault();$("de").textContent="";$("de").append(ilme("Mahnı siyahısı yüklənir"));try{if(W.api){djKey=$("dk").value.trim();await call({action:"djkey",key:djKey});await load()}$("de").textContent="";$("df").hidden=true;$("db").hidden=false;songs()}catch(x){$("de").textContent=x.message=="key"?"Link düz deyil. Sizə göndərilən linki bütöv açın.":"Siyahı açılmadı. Bir az sonra yenidən cəhd edin."}};
+$("df").onsubmit=async e=>{e.preventDefault();$("de").textContent="";$("de").append(ilme("Mahnı siyahısı yüklənir"));try{if(W.api){djKey=$("dk").value.trim();await call({action:"djkey",key:djKey});await load()}$("de").textContent="";$("df").hidden=true;$("db").hidden=false;songs()}catch(x){$("de").textContent=x.message=="key"?"Link düz deyil. Sizə göndərilən linki bütöv açın.":"Siyahı açılmadı, özü yenidən yoxlanır.";if(x.message!="key")setTimeout(()=>{if($("db").hidden&&!$("dj").hidden)$("df").requestSubmit()},9e3)}};
 
 // hava: toya 14 gündən az qalanda
 const WX=c=>c<2?"günəşli":c<4?"buludlu":c<50?"dumanlı":c<68?"yağışlı":c<78?"qarlı":c<83?"leysanlı":c<87?"qarlı":"şimşəkli";
@@ -665,7 +670,7 @@ if(panel){try{del1=JSON.parse(localStorage.getItem("panel")).k||""}catch(e){}if(
 $("bx").onclick=$("dx").onclick=()=>{hush();if(panel){location.href="panel/";return}try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}route("")};
 $("bf").onsubmit=async e=>{e.preventDefault();$("be").textContent="";$("be").append(ilme("Ürək sözləri yüklənir"));
  if(!W.api){$("be").textContent="";show([["Sevginiz hər gün bir az da böyüsün. Ömür boyu xoşbəxt olun!",0],["Uzaqda olsam da, ürəyim sizinlədir. Ağ günlərə çıxın!",0],["",1],["Oğullu-qızlı olun, qoşa qarıyın.",0],["Eviniz həmişə gülüş səsi ilə dolsun. Bir-birinizin həm yoldaşı, həm də ən yaxın dostu olun. Çətin günlərdə bir-birinizə dayaq, xoş günlərdə sevinc olun. Toyunuz mübarək!",1],["Mübarəkdir! Toyda ən çox mən oynayacağam.",0],["Allah xoşbəxt eləsin.",0]].map(([wish,v],i)=>({name:"Nümunə qonaq "+(7-i),wish,demo:v,voice:v?"x":"",t:Date.now()-i*47e5})));return}
- try{const j=await call({action:"list",key:$("key").value});$("be").textContent="";show(j.rows);if(panel)try{localStorage.setItem("seen",j.rows.filter(r=>r.wish||r.voice).length)}catch(e){}}catch(x){$("be").textContent=x.message=="key"?"Link düz deyil. Sizə göndərilən linki bütöv açın.":"Ürək sözləri açılmadı. Bir az sonra yenidən cəhd edin."}};
+ try{const j=await call({action:"list",key:$("key").value});$("be").textContent="";show(j.rows);if(panel)try{localStorage.setItem("seen",j.rows.filter(r=>r.wish||r.voice).length)}catch(e){}}catch(x){$("be").textContent=x.message=="key"?"Link düz deyil. Sizə göndərilən linki bütöv açın.":"Ürək sözləri açılmadı, özü yenidən yoxlanır.";if(x.message!="key")setTimeout(()=>{if(!$("bf").hidden&&!$("book").hidden)$("bf").requestSubmit()},9e3)}};
 
 // foto albom paneldə qeydiyyatdan keçibsə, dəvətnamədə görünür
 if(W.api){const put=u=>{if(u==AL)return;AL=/^https:\/\/photos\./.test(u)?u:"";setMode(mode);if(AL&&mode=="after"&&opened&&!location.hash&&scrollY<9)jump()};
