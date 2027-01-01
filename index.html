@@ -12,6 +12,12 @@
 <link rel="preload" as="image" href="rug.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans:wght@400;500;600&display=swap">
 <style>
+/* sayt tətbiq kimi davranır: uzun basanda və ya toxunanda yazı seçilmir, Google axtarışı açılmır, toxunuşda mavi parıltı yoxdur, iki toxunuş böyütmür */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#pg .q{-webkit-user-select:text;user-select:text}
+body:not(.opn) #hero{pointer-events:none}
 :root{--wine:#2c0a10;--deep:#1c0609;--silk:#f4e4d2;--dim:#cfae9b;--brass:#d9a85c;--red:#8f1d2c;--serif:"Cormorant",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:dark;background:var(--wine);color:var(--silk);font:16px/1.65 "Noto Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
