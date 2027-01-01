@@ -98,7 +98,7 @@ section{padding:76px 26px}
 #wel .m{font:500 27px/1.2 var(--serif);font-feature-settings:"lnum";margin-top:22px}
 </style>
 <section id="wel"><div class="in">
-<h2 id="hi">Xoş gəlmisiniz</h2>
+<h2 id="hi">Toyumuza dəvətlisiniz</h2>
 <p class="t" id="wt">Həyatımızın ən xoşbəxt gününü sizinlə bölüşmək istəyirik. Süfrəmizin bərəkəti, məclisimizin yaraşığı olun.</p>
 <div id="day"><span data-f="wd"></span><b data-f="d"></b><span data-f="t"></span></div>
 <p class="m" data-f="my"></p>
@@ -317,7 +317,7 @@ $("plc").textContent=W.place;$("adr").textContent=`${W.addr}. ${F.long}, ${F.wd.
 // qonağın adı linkdən oxunur: e_ = ə, i_ = ı, "-" = boşluq
 const dec=q=>q.replace(/--/g,"\u0001").replace(/-/g," ").replace(/\u0001/g,"-").replace(/([eiouscgI])_/g,(m,c)=>({e:"ə",i:"ı",o:"ö",u:"ü",s:"ş",c:"ç",g:"ğ",I:"İ"})[c]).replace(/([EOUSCG])_/g,(m,c)=>({E:"Ə",O:"Ö",U:"Ü",S:"Ş",C:"Ç",G:"Ğ"})[c]);
 let guest="",hi="Hörmətli";try{const u=new URLSearchParams(location.search);guest=dec(u.get("q")||"").replace(/\s+/g," ").trim().slice(0,60);hi={e:"Əziz",x:""}[u.get("h")]??hi}catch(e){}
-if(guest){const g=(hi+" "+guest).trim();$("dear").className="g";$("dear").textContent="";const b=document.createElement("b");b.textContent=g;$("dear").append(b,"toyumuza dəvətlisiniz");$("hi").textContent=g+", xoş gəlmisiniz";$("who").value=guest}
+if(guest){const g=(hi+" "+guest).trim();$("dear").className="g";$("dear").textContent="";const b=document.createElement("b");b.textContent=g;$("dear").append(b,"toyumuza dəvətlisiniz");$("who").value=guest}
 const fit=()=>{const h=$("nm").querySelector("h1");h.style.fontSize="";const w=$("nm").clientWidth;let m=0;h.querySelectorAll("span").forEach(s=>{s.style.display="inline-block";m=Math.max(m,s.offsetWidth);s.style.display=""});
  const base=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.min($("hero").offsetHeight*.088,86,base*w*.94/m)+"px"};
 fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
@@ -342,11 +342,11 @@ const setMode=m=>{mode=m;document.body.dataset.mode=m;const wed=m=="live"||m=="a
  if(wed&&$("djs").nextElementSibling!=$("album"))$("wel").before($("djs"),$("album"));else if(!wed&&$("djs").nextElementSibling==$("album")){$("yaz").after($("djs"));$("quiz").after($("album"))}
  $("cdt").hidden=m=="pre";$("cdt").textContent={day:"Bu gün toyumuzdur!",live:"Toy başladı!",after:"Birlikdə ilk günlərimiz"}[m]||"";$("lab").textContent=m=="after"?"gündür ailəyik":m=="live"?"dəqiqədir şənlənirik":m=="day"?"saat qalıb":"gün qalıb";
  $("row").hidden=wed;$("oH").parentNode.hidden=m=="day";$("again").hidden=m!="live";$("album").hidden=!AL;$("gp").href=AL||"#";$("ah").textContent=m=="pre"?"Toy albomu":"Toydan şəkilləriniz";$("ap").textContent=m=="pre"?"Toyda çəkdiyiniz şəkil və videolar bu ümumi albomda toplanacaq. İndidən qoşula bilərsiniz.":"Çəkdiyiniz şəkil və videoları ümumi albomda paylaşın, başqalarının çəkdiklərinə də baxın.";$("djs").hidden=m=="after";$("wx").hidden=wed||!$("wx").dataset.ok;
- if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. Xoş sözlərinizi aşağıda yaza bilərsiniz."}else{$("hi").textContent=hiT;$("wt").textContent=wtT}};
+ if(m=="after"){$("hi").textContent="Təşəkkür edirik";$("wt").textContent="Bu günü bizimlə bölüşdüyünüz üçün sağ olun. Xoş sözlərinizi aşağıda yaza bilərsiniz."}else{const t=wed?"xoş gəlmisiniz":"toyumuza dəvətlisiniz";$("hi").textContent=guest?(hi+" "+guest).trim()+", "+t:t[0].toUpperCase()+t.slice(1);$("wt").textContent=wtT}};
 const tick=()=>{const n=now(),d=T-n,s=Math.max(0,Math.ceil(d/1e3)),p=n=>String(n).padStart(2,"0"),m=d>0?(bday(n)==bday(+T)?"day":"pre"):n<END?"live":"after";
  if(m!=mode){const was=mode;setMode(m);if(m=="live"&&(was=="day"||was=="pre")){party();if(!$("wish").value&&!$("su").value&&inn())jump()}}
  roll($("oD"),String(m=="after"?Math.max(1,bday(n)-bday(+T)):m=="live"?Math.floor(-d/6e4)+1:m=="day"?s/3600|0:s/86400|0));roll($("oH"),p((s/3600|0)%24));roll($("oM"),p((s/60|0)%60));roll($("oS"),p(s%60))};
-const hiT=$("hi").textContent,wtT=$("wt").textContent;
+const wtT=$("wt").textContent;
 
 // işıqda uçuşan toz
 const mo=$("mote"),mc=mo.getContext("2d"),P=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.6,v:.3+Math.random(),a:Math.random()*6}));let seen=true;
